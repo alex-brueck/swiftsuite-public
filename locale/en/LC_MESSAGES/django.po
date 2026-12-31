@@ -1,0 +1,2273 @@
+# Übersetzungen für Swiftsuite – English.
+#
+# Die msgid-Zeilen sind die deutschen Originaltexte aus den Templates und
+# aus erp/models.py. Übersetzt wird nur die msgstr-Zeile darunter.
+#
+# Nach jeder Änderung an dieser Datei ausführen:
+#     python manage.py uebersetzungen
+# Das erzeugt die daneben liegende django.mo, die Django tatsächlich liest.
+# Danach den Entwicklungsserver neu starten.
+#
+# Eine leere msgstr-Zeile bedeutet: Django zeigt den deutschen Text an.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Swiftsuite 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 15:50+0000\n"
+"PO-Revision-Date: 2026-10-29 15:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: erp/templates/erp/produkte.html:40
+msgid "%(anzahl)s Artikel unter Mindestbestand."
+msgstr "%(anzahl)s items below minimum stock."
+
+#: erp/constants.py:79
+msgid "API"
+msgstr "API"
+
+#: erp/templates/erp/lieferung_form.html:12
+#: erp/templates/erp/lieferung_form.html:92
+msgid "Abbrechen"
+msgstr "Cancel"
+
+#: erp/models.py:358
+msgid "Abrufzeitpunkt"
+msgstr "Retrieved at"
+
+#: erp/models.py:157
+msgid "Adresse"
+msgstr "Address"
+
+#: erp/models.py:92
+msgid "Adresszeile 1"
+msgstr "Address line 1"
+
+#: erp/models.py:93
+msgid "Adresszeile 2"
+msgstr "Address line 2"
+
+#: erp/constants.py:73
+#: erp/models.py:239
+#: erp/models.py:319
+msgid "Aktiv"
+msgstr "Active"
+
+#: erp/templates/erp/produkte.html:21
+msgid "Aktive Artikel"
+msgstr "Active items"
+
+#: erp/templates/erp/produkte.html:56
+msgid "Alle Kategorien"
+msgstr "All categories"
+
+#: erp/templates/erp/lieferung_detail.html:57
+#: erp/templates/erp/produkte.html:75
+#: erp/templates/erp/rechnung_detail.html:37
+msgid "Artikel"
+msgstr "Item"
+
+#: erp/templates/erp/produkte.html:54
+msgid "Artikel, SKU oder ID suchen"
+msgstr "Search item, SKU or ID"
+
+#: erp/models.py:163
+msgid "Aus diesem Lager werden Lieferungen vorbelegt."
+msgstr "Deliveries are prefilled from this warehouse."
+
+#: erp/models.py:460
+msgid "Ausgangslager"
+msgstr "Source warehouse"
+
+#: erp/constants.py:80
+msgid "Bank"
+msgstr "Bank"
+
+#: erp/models.py:102
+msgid "Bankverbindung / Zahlungshinweis"
+msgstr "Bank details / payment instructions"
+
+#: erp/models.py:345
+msgid "Basiswährung"
+msgstr "Base currency"
+
+#: erp/templates/erp/lieferung_detail.html:20
+msgid "Bearbeiten"
+msgstr "Edit"
+
+#: erp/templates/erp/rechnung_detail.html:147
+msgid "Bei der Freigabe war kein Wechselkurs erfasst. Der Beleg nennt deshalb keinen EUR-Gegenwert."
+msgstr "No exchange rate was recorded at release. The document therefore states no EUR equivalent."
+
+#: erp/models.py:352
+msgid "Beispiel: 28000 bedeutet 1 EUR = 28.000 VND."
+msgstr "Example: 28000 means 1 EUR = 28,000 VND."
+
+#: erp/models.py:203
+msgid "Beschreibung (Deutsch)"
+msgstr "Description (German)"
+
+#: erp/models.py:204
+msgid "Beschreibung (English)"
+msgstr "Description (English)"
+
+#: erp/models.py:205
+msgid "Beschreibung (Tiếng Việt)"
+msgstr "Description (Vietnamese)"
+
+#: erp/templates/erp/produkte.html:78
+msgid "Bestand"
+msgstr "Stock"
+
+#: erp/templates/erp/lieferung_detail.html:61
+msgid "Bestand jetzt"
+msgstr "Stock now"
+
+#: erp/templates/erp/lieferung_detail.html:61
+msgid "Bestand nach Freigabe"
+msgstr "Stock after release"
+
+#: erp/constants.py:65
+msgid "Bestandskorrektur"
+msgstr "Stock correction"
+
+#: erp/models.py:830
+#: erp/templates/erp/rechnung_detail.html:72
+msgid "Betrag"
+msgstr "Amount"
+
+#: erp/templates/erp/rechnung_detail.html:112
+msgid "Beträge"
+msgstr "Amounts"
+
+#: erp/templates/erp/bewegungen.html:21
+msgid "Bewegung"
+msgstr "Movement"
+
+#: erp/models.py:398
+msgid "Bewegung-ID"
+msgstr "Movement ID"
+
+#: erp/templates/erp/base.html:140
+msgid "Bewegungen"
+msgstr "Movements"
+
+#: erp/templates/erp/produkte.html:114
+msgid "Bewegungen ansehen"
+msgstr "View movements"
+
+#: erp/models.py:408
+msgid "Bewegungstyp"
+msgstr "Movement type"
+
+#: erp/templates/erp/rechnung_detail.html:123
+msgid "Bezahlt"
+msgstr "Paid"
+
+#: erp/models.py:563
+#: erp/models.py:786
+msgid "Bezeichnung (Deutsch)"
+msgstr "Description (German)"
+
+#: erp/models.py:564
+#: erp/models.py:787
+msgid "Bezeichnung (English)"
+msgstr "Description (English)"
+
+#: erp/models.py:565
+#: erp/models.py:788
+msgid "Bezeichnung (Tiếng Việt)"
+msgstr "Description (Vietnamese)"
+
+#: erp/models.py:234
+msgid "Bruttogewicht (kg)"
+msgstr "Gross weight (kg)"
+
+#: erp/models.py:96
+msgid "Bundesland / Provinz"
+msgstr "State / province"
+
+#: erp/models.py:399
+#: erp/templates/erp/bewegungen.html:22
+#: erp/templates/erp/lieferungen.html:22
+#: erp/templates/erp/rechnung_detail.html:71
+#: erp/templates/erp/rechnungen.html:26
+msgid "Datum"
+msgstr "Date"
+
+#: erp/templates/erp/produkte.html:113
+msgid "Der Bestand ist die Summe der Lagerbewegungen und kein Eingabefeld."
+msgstr "Stock is the sum of the stock movements and not an input field."
+
+#: erp/templates/erp/lieferung_detail.html:42
+msgid "Der Bestand reicht nicht für alle Positionen."
+msgstr "Stock is not sufficient for all items."
+
+#: erp/templates/erp/lieferung_detail.html:32
+msgid "Der Bestand wurde einmalig abgebucht und Rechnung %(nummer)s wurde angelegt."
+msgstr "Stock was deducted once and invoice %(nummer)s was created."
+
+#: erp/templates/erp/lieferung_detail.html:32
+msgid "Der Bestand wurde einmalig abgebucht."
+msgstr "Stock was deducted once."
+
+#: erp/templates/erp/lieferung_detail.html:43
+msgid "Die Freigabe würde abgelehnt. Buche zuerst einen Wareneingang oder verringere die Mengen."
+msgstr "The release would be rejected. Record a goods receipt first or reduce the quantities."
+
+#: erp/templates/erp/lieferung_detail.html:33
+msgid "Die Positionen sind jetzt gesperrt."
+msgstr "The items are now locked."
+
+#: erp/templates/erp/lieferung_detail.html:37
+msgid "Diese Lieferung hat noch keine Positionen."
+msgstr "This delivery has no items yet."
+
+#: erp/templates/erp/lieferung_detail.html:122
+msgid "Dieser Schritt bucht den Bestand ab und erzeugt die Rechnung. Er ist die einzige Stelle, an der Bestand abgeht, und lässt sich nicht zurücknehmen."
+msgstr "This step deducts stock and creates the invoice. It is the only place where stock leaves the warehouse, and it cannot be undone."
+
+#: erp/models.py:317
+#: erp/models.py:469
+#: erp/models.py:679
+#: erp/templates/erp/lieferung_detail.html:142
+msgid "Dokumentensprache"
+msgstr "Document language"
+
+#: erp/templates/erp/beleg_basis.html:96
+msgid "Drucken / Als PDF speichern"
+msgstr "Print / save as PDF"
+
+#: erp/models.py:99
+#: erp/models.py:309
+msgid "E-Mail"
+msgstr "Email"
+
+#: erp/templates/erp/produkte.html:80
+msgid "EK EUR"
+msgstr "Purchase EUR"
+
+#: erp/templates/erp/rechnung_detail.html:143
+msgid "Ein später aktualisierter Kurs verändert diesen Beleg nicht."
+msgstr "A rate updated later does not change this document."
+
+#: erp/models.py:212
+#: erp/models.py:566
+#: erp/models.py:789
+#: erp/templates/erp/lieferung_detail.html:59
+#: erp/templates/erp/rechnung_detail.html:39
+msgid "Einheit"
+msgstr "Unit"
+
+#: erp/models.py:216
+msgid "Einkaufspreis EUR"
+msgstr "Purchase price EUR"
+
+#: erp/models.py:570
+#: erp/models.py:791
+#: erp/templates/erp/lieferung_detail.html:60
+#: erp/templates/erp/lieferung_form.html:54
+#: erp/templates/erp/rechnung_detail.html:40
+msgid "Einzelpreis"
+msgstr "Unit price"
+
+#: erp/templates/erp/lieferung_form.html:40
+msgid "Einzelpreis leer lassen übernimmt den Verkaufspreis aus dem Produkt."
+msgstr "Leaving the unit price empty takes the sales price from the product."
+
+#: erp/constants.py:41
+msgid "Elektronik"
+msgstr "Electronics"
+
+#: erp/models.py:684
+msgid "Empfänger"
+msgstr "Recipient"
+
+#: erp/models.py:450
+#: erp/templates/erp/beleg_lieferschein.html:5
+msgid "Entwurf"
+msgstr "Draft"
+
+#: erp/templates/erp/lieferung_form.html:91
+msgid "Entwurf speichern"
+msgstr "Save draft"
+
+#: erp/templates/erp/lieferungen.html:9
+msgid "Entwürfe lassen sich ändern. Freigegebene Lieferungen sind gesperrt."
+msgstr "Drafts can be changed. Released deliveries are locked."
+
+#: erp/models.py:414
+msgid "Erfasst von"
+msgstr "Recorded by"
+
+#: erp/models.py:103
+msgid "Erscheint im Fussbereich der Rechnung."
+msgstr "Appears in the footer of the invoice."
+
+#: erp/templates/erp/lieferungen.html:53
+msgid "Erste Lieferung anlegen"
+msgstr "Create the first delivery"
+
+#: erp/models.py:416
+#: erp/models.py:484
+#: erp/models.py:721
+msgid "Erstellt am"
+msgstr "Created at"
+
+#: erp/templates/erp/produkte.html:48
+msgid "Es ist noch kein Lagerort angelegt. Lege in der Verwaltung mindestens ein Lager an und markiere es als Standard-Ausgangslager, oder führe <code>python manage.py demodaten</code> aus."
+msgstr "No warehouse has been created yet. Create at least one warehouse in the administration and mark it as the default source warehouse, or run <code>python manage.py demodaten</code>."
+
+#: erp/templates/erp/rechnung_detail.html:133
+msgid "Festgeschriebener Wechselkurs"
+msgstr "Fixed exchange rate"
+
+#: erp/templates/erp/produkte.html:68
+msgid "Filtern"
+msgstr "Filter"
+
+#: erp/models.py:132
+#: erp/models.py:133
+msgid "Firmendaten"
+msgstr "Company details"
+
+#: erp/models.py:91
+msgid "Firmenname"
+msgstr "Company name"
+
+#: erp/models.py:451
+msgid "Freigegeben"
+msgstr "Released"
+
+#: erp/models.py:483
+msgid "Freigegeben am"
+msgstr "Released at"
+
+#: erp/templates/erp/lieferung_detail.html:31
+msgid "Freigegeben."
+msgstr "Released."
+
+#: erp/templates/erp/rechnungen.html:30
+msgid "Fällig"
+msgstr "Due"
+
+#: erp/templates/erp/rechnung_detail.html:127
+msgid "Fällig am"
+msgstr "Due on"
+
+#: erp/templates/erp/rechnung_detail.html:122
+#: erp/templates/erp/rechnungen.html:28
+msgid "Gesamt"
+msgstr "Total"
+
+#: erp/models.py:717
+msgid "Gesamtbetrag"
+msgstr "Total amount"
+
+#: erp/templates/erp/lieferung_detail.html:110
+msgid "Gewicht brutto"
+msgstr "Gross weight"
+
+#: erp/templates/erp/base.html:138
+msgid "Hauptnavigation"
+msgstr "Main navigation"
+
+#: erp/constants.py:37
+msgid "Haushalt"
+msgstr "Household"
+
+#: erp/constants.py:74
+msgid "Inaktiv"
+msgstr "Inactive"
+
+#: erp/models.py:320
+msgid "Interne Notizen"
+msgstr "Internal notes"
+
+#: erp/models.py:197
+msgid "Interne SKU"
+msgstr "Internal SKU"
+
+#: erp/models.py:52
+msgid "Jahr"
+msgstr "Year"
+
+#: erp/templates/erp/bewegungen.html:9
+msgid "Jede Bestandsveränderung mit Referenz auf ihren Beleg. Die letzten 300 Einträge."
+msgstr "Every stock change with a reference to its document. The last 300 entries."
+
+#: erp/constants.py:49
+msgid "Karton"
+msgstr "Box"
+
+#: erp/models.py:208
+#: erp/templates/erp/produkte.html:77
+msgid "Kategorie"
+msgstr "Category"
+
+#: erp/templates/erp/produkte.html:10
+msgid "Kein Lager angelegt"
+msgstr "No warehouse created"
+
+#: erp/templates/erp/base.html:171
+msgid "Kein Wechselkurs erfasst"
+msgstr "No exchange rate recorded"
+
+#: erp/templates/erp/produkte.html:106
+msgid "Keine Produkte gefunden."
+msgstr "No products found."
+
+#: erp/constants.py:42
+msgid "Kleidung"
+msgstr "Clothing"
+
+#: erp/models.py:294
+msgid "Kontaktperson"
+msgstr "Contact person"
+
+#: erp/templates/erp/rechnung_detail.html:163
+msgid "Kopie aus den Kundendaten vom Tag der Rechnungsstellung."
+msgstr "Copy of the customer data from the invoice date."
+
+#: erp/constants.py:38
+msgid "Kosmetik"
+msgstr "Cosmetics"
+
+#: erp/models.py:323
+#: erp/models.py:457
+#: erp/models.py:674
+#: erp/templates/erp/lieferungen.html:23
+#: erp/templates/erp/rechnungen.html:27
+msgid "Kunde"
+msgstr "Customer"
+
+#: erp/templates/erp/lieferung_form.html:24
+msgid "Kunde und Lieferadresse"
+msgstr "Customer and delivery address"
+
+#: erp/models.py:324
+msgid "Kunden"
+msgstr "Customers"
+
+#: erp/models.py:288
+msgid "Kunden-ID"
+msgstr "Customer ID"
+
+#: erp/models.py:289
+#: erp/models.py:685
+msgid "Kundennummer"
+msgstr "Customer number"
+
+#: erp/models.py:291
+msgid "Kundentyp"
+msgstr "Customer type"
+
+#: erp/models.py:697
+msgid "Kurs"
+msgstr "Rate"
+
+#: erp/models.py:351
+msgid "Kurs Basis → Ziel"
+msgstr "Rate base → target"
+
+#: erp/models.py:342
+msgid "Kurs-ID"
+msgstr "Rate ID"
+
+#: erp/models.py:694
+msgid "Kurs: Basiswährung"
+msgstr "Rate: base currency"
+
+#: erp/models.py:695
+msgid "Kurs: Zielwährung"
+msgstr "Rate: target currency"
+
+#: erp/models.py:343
+#: erp/models.py:700
+msgid "Kursdatum"
+msgstr "Rate date"
+
+#: erp/models.py:699
+msgid "Kursquelle"
+msgstr "Rate source"
+
+#: erp/models.py:405
+#: erp/templates/erp/base.html:160
+#: erp/templates/erp/bewegungen.html:24
+#: erp/templates/erp/lieferung_detail.html:14
+#: erp/templates/erp/lieferungen.html:24
+msgid "Lager"
+msgstr "Warehouse"
+
+#: erp/templates/erp/produkte.html:10
+msgid "Lager %(kennung)s · %(name)s"
+msgstr "Warehouse %(kennung)s · %(name)s"
+
+#: erp/models.py:154
+msgid "Lager-ID"
+msgstr "Warehouse ID"
+
+#: erp/models.py:419
+msgid "Lagerbewegung"
+msgstr "Stock movement"
+
+#: erp/models.py:420
+#: erp/templates/erp/bewegungen.html:3
+#: erp/templates/erp/bewegungen.html:8
+msgid "Lagerbewegungen"
+msgstr "Stock movements"
+
+#: erp/models.py:155
+msgid "Lagername"
+msgstr "Warehouse name"
+
+#: erp/models.py:168
+msgid "Lagerort"
+msgstr "Warehouse"
+
+#: erp/models.py:169
+msgid "Lagerorte"
+msgstr "Warehouses"
+
+#: erp/models.py:159
+msgid "Lagerstatus"
+msgstr "Warehouse status"
+
+#: erp/models.py:97
+#: erp/models.py:156
+#: erp/models.py:477
+#: erp/models.py:691
+msgid "Land"
+msgstr "Country"
+
+#: erp/constants.py:40
+msgid "Lebensmittel"
+msgstr "Food"
+
+#: erp/models.py:571
+msgid "Leer lassen übernimmt den Verkaufspreis aus dem Produkt."
+msgstr "Leaving this empty takes the sales price from the product."
+
+#: erp/models.py:53
+msgid "Letzter Wert"
+msgstr "Last value"
+
+#: erp/templates/erp/lieferung_detail.html:136
+msgid "Lieferadresse"
+msgstr "Delivery address"
+
+#: erp/models.py:210
+msgid "Lieferant"
+msgstr "Supplier"
+
+#: erp/models.py:463
+#: erp/templates/erp/lieferung_detail.html:13
+msgid "Lieferdatum"
+msgstr "Delivery date"
+
+#: erp/constants.py:66
+msgid "Lieferfreigabe"
+msgstr "Delivery release"
+
+#: erp/models.py:579
+msgid "Lieferposition"
+msgstr "Delivery item"
+
+#: erp/models.py:580
+msgid "Lieferpositionen"
+msgstr "Delivery items"
+
+#: erp/templates/erp/lieferung_detail.html:22
+#: erp/templates/erp/lieferungen.html:21
+#: erp/templates/erp/rechnung_detail.html:22
+msgid "Lieferschein"
+msgstr "Delivery note"
+
+#: erp/models.py:454
+msgid "Lieferscheinnummer"
+msgstr "Delivery note number"
+
+#: erp/models.py:487
+#: erp/models.py:670
+msgid "Lieferung"
+msgstr "Delivery"
+
+#: erp/templates/erp/lieferung_detail.html:8
+#: erp/templates/erp/lieferung_form.html:8
+msgid "Lieferung %(nummer)s"
+msgstr "Delivery %(nummer)s"
+
+#: erp/templates/erp/lieferung_detail.html:128
+msgid "Lieferung %(nummer)s verbindlich freigeben? Der Bestand wird abgebucht und die Rechnung wird erstellt."
+msgstr "Release delivery %(nummer)s bindingly? Stock will be deducted and the invoice will be created."
+
+#: erp/models.py:307
+msgid "Lieferung: Land"
+msgstr "Delivery: country"
+
+#: erp/models.py:304
+msgid "Lieferung: PLZ"
+msgstr "Delivery: postal code"
+
+#: erp/models.py:306
+msgid "Lieferung: Provinz"
+msgstr "Delivery: province"
+
+#: erp/models.py:305
+msgid "Lieferung: Stadt"
+msgstr "Delivery: city"
+
+#: erp/models.py:303
+msgid "Lieferung: Straße"
+msgstr "Delivery: street"
+
+#: erp/models.py:488
+#: erp/templates/erp/base.html:141
+#: erp/templates/erp/lieferungen.html:3
+#: erp/templates/erp/lieferungen.html:8
+msgid "Lieferungen"
+msgstr "Deliveries"
+
+#: erp/constants.py:52
+msgid "Liter"
+msgstr "Litre"
+
+#: erp/templates/erp/lieferung_form.html:57
+msgid "Löschen"
+msgstr "Delete"
+
+#: erp/constants.py:78
+msgid "Manuell"
+msgstr "Manual"
+
+#: erp/models.py:357
+msgid "Manuell gesetzt"
+msgstr "Set manually"
+
+#: erp/models.py:568
+#: erp/models.py:790
+#: erp/templates/erp/bewegungen.html:26
+#: erp/templates/erp/lieferung_detail.html:58
+#: erp/templates/erp/lieferung_form.html:53
+#: erp/templates/erp/rechnung_detail.html:38
+msgid "Menge"
+msgstr "Quantity"
+
+#: erp/models.py:410
+msgid "Menge (+/-)"
+msgstr "Quantity (+/-)"
+
+#: erp/templates/erp/lieferung_detail.html:109
+msgid "Menge gesamt"
+msgstr "Total quantity"
+
+#: erp/templates/erp/produkte.html:79
+msgid "Mindest"
+msgstr "Minimum"
+
+#: erp/models.py:229
+msgid "Mindestbestand"
+msgstr "Minimum stock"
+
+#: erp/models.py:200
+msgid "Name (Deutsch)"
+msgstr "Name (German)"
+
+#: erp/models.py:201
+msgid "Name (English)"
+msgstr "Name (English)"
+
+#: erp/models.py:202
+msgid "Name (Tiếng Việt)"
+msgstr "Name (Vietnamese)"
+
+#: erp/models.py:293
+msgid "Name / Firma"
+msgstr "Name / company"
+
+#: erp/models.py:231
+msgid "Nettogewicht (kg)"
+msgstr "Net weight (kg)"
+
+#: erp/templates/erp/lieferung_form.html:3
+#: erp/templates/erp/lieferung_form.html:8
+#: erp/templates/erp/lieferungen.html:12
+#: erp/templates/erp/produkte.html:15
+msgid "Neue Lieferung"
+msgstr "New delivery"
+
+#: erp/templates/erp/produkte.html:14
+msgid "Neues Produkt"
+msgstr "New product"
+
+#: erp/templates/erp/bewegungen.html:45
+msgid "Noch keine Bewegungen erfasst."
+msgstr "No movements recorded yet."
+
+#: erp/templates/erp/lieferungen.html:53
+msgid "Noch keine Lieferungen."
+msgstr "No deliveries yet."
+
+#: erp/templates/erp/lieferung_detail.html:87
+msgid "Noch keine Positionen erfasst."
+msgstr "No items recorded yet."
+
+#: erp/templates/erp/rechnungen.html:59
+msgid "Noch keine Rechnungen. Sie entstehen bei der Freigabe einer Lieferung."
+msgstr "No invoices yet. They are created when a delivery is released."
+
+#: erp/templates/erp/rechnung_detail.html:84
+msgid "Noch keine Zahlung erfasst."
+msgstr "No payment recorded yet."
+
+#: erp/models.py:662
+msgid "Noch nicht bezahlt"
+msgstr "Not yet paid"
+
+#: erp/models.py:359
+#: erp/models.py:415
+#: erp/models.py:481
+#: erp/models.py:576
+#: erp/models.py:831
+#: erp/templates/erp/lieferung_detail.html:96
+#: erp/templates/erp/lieferung_form.html:56
+#: erp/templates/erp/rechnung_detail.html:73
+msgid "Notiz"
+msgstr "Note"
+
+#: erp/models.py:165
+#: erp/models.py:240
+msgid "Notizen"
+msgstr "Notes"
+
+#: erp/models.py:56
+msgid "Nummernkreis"
+msgstr "Number sequence"
+
+#: erp/models.py:57
+msgid "Nummernkreise"
+msgstr "Number sequences"
+
+#: erp/templates/erp/produkte.html:42
+msgid "Nur diese anzeigen"
+msgstr "Show only these"
+
+#: erp/templates/erp/rechnung_detail.html:124
+#: erp/templates/erp/rechnungen.html:29
+msgid "Offen"
+msgstr "Open"
+
+#: erp/templates/erp/produkte.html:29
+msgid "Offene Entwürfe"
+msgstr "Open drafts"
+
+#: erp/templates/erp/produkte.html:33
+#: erp/templates/erp/rechnungen.html:15
+msgid "Offene Forderungen"
+msgstr "Outstanding receivables"
+
+#: erp/models.py:94
+#: erp/models.py:474
+#: erp/models.py:688
+msgid "PLZ"
+msgstr "Postal code"
+
+#: erp/constants.py:48
+msgid "Packung"
+msgstr "Pack"
+
+#: erp/templates/erp/lieferung_detail.html:56
+#: erp/templates/erp/rechnung_detail.html:36
+msgid "Pos."
+msgstr "No."
+
+#: erp/models.py:556
+#: erp/models.py:780
+msgid "Position"
+msgstr "Item"
+
+#: erp/templates/erp/lieferung_detail.html:51
+#: erp/templates/erp/lieferung_detail.html:108
+#: erp/templates/erp/lieferung_detail.html:50
+#: erp/templates/erp/lieferung_form.html:39
+#: erp/templates/erp/lieferungen.html:25
+#: erp/templates/erp/rechnung_detail.html:31
+msgid "Positionen"
+msgstr "Items"
+
+#: erp/constants.py:58
+msgid "Privatkunde"
+msgstr "Private customer"
+
+#: erp/models.py:245
+#: erp/models.py:401
+#: erp/models.py:558
+#: erp/models.py:782
+#: erp/templates/erp/bewegungen.html:23
+#: erp/templates/erp/lieferung_form.html:52
+msgid "Produkt"
+msgstr "Product"
+
+#: erp/models.py:196
+msgid "Produkt-ID"
+msgstr "Product ID"
+
+#: erp/models.py:246
+#: erp/templates/erp/base.html:139
+msgid "Produkte"
+msgstr "Products"
+
+#: erp/templates/erp/produkte.html:3
+#: erp/templates/erp/produkte.html:8
+msgid "Produkte und Bestand"
+msgstr "Products and stock"
+
+#: erp/templates/erp/lieferung_detail.html:38
+msgid "Produkte und Mengen erfassen"
+msgstr "Record products and quantities"
+
+#: erp/templates/erp/lieferung_form.html:9
+msgid "Produkte und Mengen erfassen. Der Bestand wird erst bei der Freigabe abgebucht."
+msgstr "Record products and quantities. Stock is only deducted on release."
+
+#: erp/templates/erp/produkte.html:52
+msgid "Produktliste"
+msgstr "Product list"
+
+#: erp/models.py:476
+#: erp/models.py:690
+msgid "Provinz"
+msgstr "Province"
+
+#: erp/models.py:355
+#: erp/templates/erp/rechnung_detail.html:139
+msgid "Quelle"
+msgstr "Source"
+
+#: erp/models.py:707
+#: erp/templates/erp/rechnung_detail.html:41
+#: erp/templates/erp/rechnung_detail.html:116
+msgid "Rabatt"
+msgstr "Discount"
+
+#: erp/templates/erp/lieferung_form.html:55
+msgid "Rabatt %"
+msgstr "Discount %"
+
+#: erp/models.py:574
+#: erp/models.py:793
+msgid "Rabatt in Prozent"
+msgstr "Discount in percent"
+
+#: erp/models.py:724
+#: erp/models.py:826
+#: erp/templates/erp/lieferungen.html:28
+#: erp/templates/erp/rechnungen.html:25
+msgid "Rechnung"
+msgstr "Invoice"
+
+#: erp/templates/erp/lieferung_detail.html:24
+#: erp/templates/erp/rechnung_detail.html:8
+msgid "Rechnung %(nummer)s"
+msgstr "Invoice %(nummer)s"
+
+#: erp/templates/erp/rechnung_detail.html:23
+msgid "Rechnung drucken"
+msgstr "Print invoice"
+
+#: erp/models.py:301
+msgid "Rechnung: Land"
+msgstr "Invoice: country"
+
+#: erp/models.py:298
+msgid "Rechnung: PLZ"
+msgstr "Invoice: postal code"
+
+#: erp/models.py:300
+msgid "Rechnung: Provinz"
+msgstr "Invoice: province"
+
+#: erp/models.py:299
+msgid "Rechnung: Stadt"
+msgstr "Invoice: city"
+
+#: erp/models.py:297
+msgid "Rechnung: Straße"
+msgstr "Invoice: street"
+
+#: erp/models.py:725
+#: erp/templates/erp/base.html:142
+#: erp/templates/erp/rechnungen.html:3
+#: erp/templates/erp/rechnungen.html:8
+msgid "Rechnungen"
+msgstr "Invoices"
+
+#: erp/templates/erp/rechnungen.html:9
+msgid "Rechnungen entstehen bei der Freigabe einer Lieferung und werden nicht mehr verändert."
+msgstr "Invoices are created when a delivery is released and are not changed afterwards."
+
+#: erp/models.py:676
+#: erp/templates/erp/rechnung_detail.html:17
+msgid "Rechnungsdatum"
+msgstr "Invoice date"
+
+#: erp/templates/erp/rechnung_detail.html:153
+msgid "Rechnungsempfänger"
+msgstr "Invoice recipient"
+
+#: erp/models.py:667
+msgid "Rechnungsnummer"
+msgstr "Invoice number"
+
+#: erp/models.py:798
+msgid "Rechnungsposition"
+msgstr "Invoice item"
+
+#: erp/models.py:799
+#: erp/templates/erp/rechnung_detail.html:30
+msgid "Rechnungspositionen"
+msgstr "Invoice items"
+
+#: erp/models.py:413
+#: erp/templates/erp/bewegungen.html:27
+msgid "Referenz"
+msgstr "Reference"
+
+#: erp/models.py:226
+msgid "Referenzkurs EUR → VND"
+msgstr "Reference rate EUR → VND"
+
+#: erp/models.py:223
+msgid "Referenzpreis EUR"
+msgstr "Reference price EUR"
+
+#: erp/models.py:412
+msgid "Referenztyp"
+msgstr "Reference type"
+
+#: erp/models.py:118
+msgid "Reine Darstellungs- und Berechnungsoption. Sie ist keine Aussage darüber, ob Umsatzsteuer rechtlich geschuldet ist. Steuersatz und Pflichtangaben vor dem Produktivbetrieb fachlich klären."
+msgstr "Display and calculation option only. It is not a statement about whether VAT is legally owed. Clarify the rate and the mandatory information with a professional before live use."
+
+#: erp/models.py:562
+#: erp/models.py:785
+#: erp/templates/erp/produkte.html:76
+msgid "SKU"
+msgstr "SKU"
+
+#: erp/models.py:198
+msgid "SKU des Lieferanten"
+msgstr "Supplier SKU"
+
+#: erp/models.py:51
+msgid "Schlüssel"
+msgstr "Key"
+
+#: erp/models.py:480
+#: erp/templates/erp/lieferung_detail.html:144
+msgid "Sendungsreferenz"
+msgstr "Shipment reference"
+
+#: erp/constants.py:54
+msgid "Set"
+msgstr "Set"
+
+#: erp/constants.py:81
+msgid "Sonstige"
+msgstr "Other"
+
+#: erp/constants.py:43
+#: erp/constants.py:60
+msgid "Sonstiges"
+msgstr "Other"
+
+#: erp/models.py:479
+#: erp/templates/erp/lieferung_detail.html:143
+msgid "Spediteur"
+msgstr "Carrier"
+
+#: erp/constants.py:39
+msgid "Spielwaren"
+msgstr "Toys"
+
+#: erp/templates/erp/base.html:150
+msgid "Sprache"
+msgstr "Language"
+
+#: erp/models.py:95
+#: erp/models.py:475
+#: erp/models.py:689
+msgid "Stadt"
+msgstr "City"
+
+#: erp/templates/erp/rechnung_detail.html:139
+msgid "Stand"
+msgstr "As of"
+
+#: erp/models.py:162
+msgid "Standard-Ausgangslager"
+msgstr "Default source warehouse"
+
+#: erp/models.py:107
+msgid "Standard-Dokumentensprache"
+msgstr "Default document language"
+
+#: erp/models.py:110
+msgid "Standard-Rechnungswährung"
+msgstr "Default invoice currency"
+
+#: erp/models.py:113
+msgid "Standard-Zahlungsziel (Tage)"
+msgstr "Default payment terms (days)"
+
+#: erp/models.py:465
+#: erp/templates/erp/lieferungen.html:27
+#: erp/templates/erp/rechnungen.html:31
+msgid "Status"
+msgstr "Status"
+
+#: erp/models.py:295
+#: erp/models.py:686
+#: erp/templates/erp/rechnung_detail.html:160
+msgid "Steuer-ID"
+msgstr "Tax ID"
+
+#: erp/models.py:714
+msgid "Steuerbetrag"
+msgstr "Tax amount"
+
+#: erp/models.py:719
+msgid "Steuerhinweis"
+msgstr "Tax notice"
+
+#: erp/models.py:128
+msgid "Steuerlicher Pflichthinweis auf der Rechnung"
+msgstr "Mandatory tax notice on the invoice"
+
+#: erp/models.py:711
+msgid "Steuersatz"
+msgstr "Tax rate"
+
+#: erp/models.py:125
+msgid "Steuersatz in Prozent"
+msgstr "Tax rate in percent"
+
+#: erp/constants.py:69
+msgid "Storno"
+msgstr "Cancellation"
+
+#: erp/models.py:473
+#: erp/models.py:687
+msgid "Straße"
+msgstr "Street"
+
+#: erp/constants.py:47
+msgid "Stück"
+msgstr "Piece"
+
+#: erp/models.py:795
+#: erp/templates/erp/lieferung_detail.html:62
+#: erp/templates/erp/rechnung_detail.html:42
+msgid "Summe"
+msgstr "Amount"
+
+#: erp/templates/erp/lieferung_detail.html:106
+msgid "Summen"
+msgstr "Totals"
+
+#: erp/models.py:663
+msgid "Teilweise bezahlt"
+msgstr "Partially paid"
+
+#: erp/models.py:100
+#: erp/models.py:310
+msgid "Telefon"
+msgstr "Phone"
+
+#: erp/constants.py:68
+msgid "Transfer Ausgang"
+msgstr "Transfer out"
+
+#: erp/constants.py:67
+msgid "Transfer Eingang"
+msgstr "Transfer in"
+
+#: erp/templates/erp/bewegungen.html:25
+msgid "Typ"
+msgstr "Type"
+
+#: erp/models.py:98
+msgid "USt-ID"
+msgstr "VAT ID"
+
+#: erp/templates/erp/rechnung_detail.html:119
+msgid "Umsatzsteuer"
+msgstr "VAT"
+
+#: erp/models.py:117
+msgid "Umsatzsteuer auf Rechnungen ausweisen"
+msgstr "State VAT on invoices"
+
+#: erp/models.py:709
+msgid "Umsatzsteuer ausgewiesen"
+msgstr "VAT stated"
+
+#: erp/templates/erp/lieferung_detail.html:114
+msgid "Umsatzsteuer und Gesamtbetrag entstehen mit der Rechnung bei der Freigabe."
+msgstr "VAT and the total amount are created with the invoice on release."
+
+#: erp/templates/erp/produkte.html:25
+msgid "Unter Mindestbestand"
+msgstr "Below minimum stock"
+
+#: erp/constants.py:59
+msgid "Unternehmen"
+msgstr "Company"
+
+#: erp/models.py:237
+msgid "Ursprungsland"
+msgstr "Country of origin"
+
+#: erp/templates/erp/produkte.html:81
+msgid "VK VND"
+msgstr "Sales VND"
+
+#: erp/templates/erp/lieferung_detail.html:120
+#: erp/templates/erp/lieferung_detail.html:129
+msgid "Verbindlich freigeben"
+msgstr "Release bindingly"
+
+#: erp/models.py:220
+msgid "Verbindlicher Verkaufspreis. Der EUR-Wert ist nur Referenz."
+msgstr "Binding sales price. The EUR value is for reference only."
+
+#: erp/models.py:219
+msgid "Verkaufspreis VND"
+msgstr "Sales price VND"
+
+#: erp/models.py:236
+msgid "Verpackungsinfo"
+msgstr "Packaging information"
+
+#: erp/templates/erp/base.html:143
+msgid "Verwaltung"
+msgstr "Administration"
+
+#: erp/models.py:664
+msgid "Vollständig bezahlt"
+msgstr "Fully paid"
+
+#: erp/templates/erp/produkte.html:41
+msgid "Vor der nächsten Lieferfreigabe prüfen, sonst reicht der Bestand nicht."
+msgstr "Check before the next delivery release, otherwise stock will not be enough."
+
+#: erp/constants.py:64
+msgid "Wareneingang"
+msgstr "Goods receipt"
+
+#: erp/templates/erp/bewegungen.html:12
+msgid "Wareneingang erfassen"
+msgstr "Record goods receipt"
+
+#: erp/models.py:362
+msgid "Wechselkurs"
+msgstr "Exchange rate"
+
+#: erp/models.py:363
+msgid "Wechselkurse"
+msgstr "Exchange rates"
+
+#: erp/templates/erp/base.html:156
+msgid "Wechseln"
+msgstr "Switch"
+
+#: erp/models.py:467
+#: erp/models.py:677
+msgid "Währung"
+msgstr "Currency"
+
+#: erp/models.py:834
+msgid "Zahlung"
+msgstr "Payment"
+
+#: erp/templates/erp/rechnung_detail.html:101
+msgid "Zahlung erfassen"
+msgstr "Record payment"
+
+#: erp/models.py:835
+#: erp/templates/erp/rechnung_detail.html:66
+#: erp/templates/erp/rechnung_detail.html:65
+msgid "Zahlungen"
+msgstr "Payments"
+
+#: erp/models.py:829
+msgid "Zahlungsdatum"
+msgstr "Payment date"
+
+#: erp/models.py:313
+msgid "Zahlungswährung"
+msgstr "Payment currency"
+
+#: erp/templates/erp/rechnung_detail.html:128
+msgid "Zahlungsziel %(tage)s Tage"
+msgstr "Payment terms %(tage)s days"
+
+#: erp/models.py:315
+#: erp/models.py:681
+msgid "Zahlungsziel (Tage)"
+msgstr "Payment terms (days)"
+
+#: erp/templates/erp/lieferung_form.html:86
+msgid "Zeile hinzufügen"
+msgstr "Add row"
+
+#: erp/models.py:348
+msgid "Zielwährung"
+msgstr "Target currency"
+
+#: erp/models.py:410
+msgid "Zugang positiv, Abgang negativ."
+msgstr "Incoming positive, outgoing negative."
+
+#: erp/models.py:704
+#: erp/templates/erp/lieferung_detail.html:111
+#: erp/templates/erp/lieferungen.html:26
+#: erp/templates/erp/rechnung_detail.html:114
+msgid "Zwischensumme"
+msgstr "Subtotal"
+
+#: erp/templates/erp/produkte.html:65
+msgid "auch inaktive"
+msgstr "include inactive"
+
+#: erp/templates/erp/rechnungen.html:50
+msgid "bezahlt"
+msgstr "paid"
+
+#: erp/templates/erp/rechnung_detail.html:140
+msgid "entspricht"
+msgstr "equals"
+
+#: erp/templates/erp/lieferung_detail.html:15
+msgid "freigegeben am"
+msgstr "released on"
+
+#: erp/templates/erp/produkte.html:89
+msgid "inaktiv"
+msgstr "inactive"
+
+#: erp/templates/erp/rechnung_detail.html:120
+msgid "nicht ausgewiesen"
+msgstr "not stated"
+
+#: erp/templates/erp/produkte.html:62
+msgid "nur unter Mindestbestand"
+msgstr "below minimum stock only"
+
+#: erp/templates/erp/rechnungen.html:54
+msgid "offen"
+msgstr "open"
+
+#: erp/templates/erp/rechnungen.html:52
+msgid "teilweise"
+msgstr "partial"
+
+#: erp/templates/erp/rechnungen.html:39
+msgid "zu %(nummer)s"
+msgstr "for %(nummer)s"
+
+#: erp/templates/erp/rechnung_detail.html:18
+msgid "zu Lieferung"
+msgstr "for delivery"
+
+#: erp/templates/erp/rechnung_detail.html:10
+#: erp/templates/erp/rechnungen.html:48
+msgid "überfällig"
+msgstr "overdue"
+
+msgid "alle"
+msgstr "all"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "Hauptkategorie"
+msgstr "Main category"
+
+msgid "Leer lassen, wenn dies selbst eine Hauptkategorie ist."
+msgstr "Leave empty if this is a main category itself."
+
+msgid "Reihenfolge"
+msgstr "Order"
+
+msgid "Kategorien"
+msgstr "Categories"
+
+msgid "Möglichst eine Unterkategorie wählen."
+msgstr "Choose a subcategory if possible."
+
+msgid "Manuell angelegt"
+msgstr "Created manually"
+
+msgid "KiotViet"
+msgstr "KiotViet"
+
+msgid "Online-/Ladenfund"
+msgstr "Found online / in store"
+
+msgid "manuell gepflegt"
+msgstr "maintained manually"
+
+msgid "maschinell übersetzt"
+msgstr "machine-translated"
+
+msgid "geprüft"
+msgstr "checked"
+
+msgid "Leer lassen: Swiftsuite vergibt eine eigene Nummer (P00001 …). Produkte aus KiotViet behalten ihren KiotViet-Code."
+msgstr "Leave empty: Swiftsuite assigns its own number (P00001 …). Products from KiotViet keep their KiotViet code."
+
+msgid "Leer lassen: wird wie die Produkt-ID gesetzt."
+msgstr "Leave empty: set to the product ID."
+
+msgid "Marke"
+msgstr "Brand"
+
+msgid "Herkunft"
+msgstr "Origin"
+
+msgid "KiotViet-Code"
+msgstr "KiotViet code"
+
+msgid "KiotViet-Codes"
+msgstr "KiotViet codes"
+
+msgid "Schlüssel für den wiederholten Abgleich mit KiotViet."
+msgstr "Key for repeated synchronisation with KiotViet."
+
+msgid "Angelegt in KiotViet"
+msgstr "Created in KiotViet"
+
+msgid "Händler"
+msgstr "Retailer"
+
+msgid "Quell-URL"
+msgstr "Source URL"
+
+msgid "Übersetzungsstatus DE"
+msgstr "Translation status DE"
+
+msgid "Übersetzungsstatus EN"
+msgstr "Translation status EN"
+
+msgid "Übersetzungsstatus VI"
+msgstr "Translation status VI"
+
+msgid "führend"
+msgstr "leading"
+
+msgid "zusammengeführt"
+msgstr "merged"
+
+msgid "gelöscht (vor 2023)"
+msgstr "deleted (before 2023)"
+
+msgid "Führender Code"
+msgstr "Leading code"
+
+msgid "Name, Marke, SKU oder Code suchen"
+msgstr "Search name, brand, SKU or code"
+
+msgid "EK VND"
+msgstr "Purchase VND"
+
+msgid "Seiten"
+msgstr "Pages"
+
+msgid "Zurück"
+msgstr "Back"
+
+msgid "Weiter"
+msgstr "Next"
+
+msgid "Seite %(nummer)s von %(gesamt)s · %(anzahl)s Artikel"
+msgstr "Page %(nummer)s of %(gesamt)s · %(anzahl)s items"
+
+msgid "Namen und Beschreibungen"
+msgstr "Names and descriptions"
+
+msgid "Preise"
+msgstr "Prices"
+
+msgid "Lager und Versand"
+msgstr "Stock and shipping"
+
+msgid "Produkt suchen: Name, SKU oder Code"
+msgstr "Search product: name, SKU or code"
+
+msgid "Keine Treffer"
+msgstr "No matches"
+
+# --- Swiftsuite: Startseite, Anmeldung, kundenbezogene Beschaffung, Zahlungen ---
+
+msgid "Lagerware"
+msgstr "Stock goods"
+
+msgid "Kundenbezogene Beschaffung"
+msgstr "Customer-specific procurement"
+
+msgid "Kundenbezogene Beschaffung."
+msgstr "Customer-specific procurement."
+
+msgid "Kundenbezogen"
+msgstr "Customer-specific"
+
+msgid "Bestellart"
+msgstr "Order type"
+
+msgid "Kundenbezogene Beschaffung bucht bei der Freigabe Wareneingang und Abgang zugleich, ohne Bestandsprüfung."
+msgstr "Customer-specific procurement books goods receipt and issue together on release, without a stock check."
+
+msgid "Rechnung auswählen"
+msgstr "Select invoice"
+
+msgid "Benutzername"
+msgstr "Username"
+
+msgid "Passwort"
+msgstr "Password"
+
+msgid "Neue Bestellung"
+msgstr "New order"
+
+msgid "Neue Bestellung (Lagerware)"
+msgstr "New order (stock goods)"
+
+msgid "Neue Bestellung (Kundenbezogene Beschaffung)"
+msgstr "New order (customer-specific procurement)"
+
+msgid "Ware aus dem Lager. Die Freigabe prüft und bucht den Bestand."
+msgstr "Goods from stock. Release checks and books the stock."
+
+msgid "Ware wird eigens für den Kunden eingekauft. Eingang und Abgang werden zugleich gebucht."
+msgstr "Goods are bought specifically for the customer. Receipt and issue are booked together."
+
+msgid "Neuer Zahlungseingang"
+msgstr "New incoming payment"
+
+msgid "Zahlung einer offenen Rechnung zuordnen."
+msgstr "Assign a payment to an open invoice."
+
+
+msgid "Produkt mit Namen, Preisen und Kategorie anlegen."
+msgstr "Create a product with names, prices and category."
+
+msgid "Neuer Umrechnungskurs"
+msgstr "New exchange rate"
+
+msgid "EUR/VND-Kurs mit Datum erfassen."
+msgstr "Enter an EUR/VND rate with its date."
+
+msgid "Zahlungseingänge zu Rechnungen. Teilzahlungen sind möglich."
+msgstr "Incoming payments for invoices. Partial payments are possible."
+
+msgid "Offene Rechnungen"
+msgstr "Open invoices"
+
+msgid "Zahlungseingänge"
+msgstr "Incoming payments"
+
+msgid "fällig"
+msgstr "due"
+
+msgid "Alle Rechnungen sind bezahlt."
+msgstr "All invoices are paid."
+
+msgid "Wareneingang und Abgang wurden einmalig gebucht."
+msgstr "Goods receipt and issue were booked once."
+
+msgid "Rechnung %(nummer)s wurde angelegt."
+msgstr "Invoice %(nummer)s was created."
+
+msgid "Der Bestand wird nicht geprüft. Die Freigabe bucht für jedes Produkt einen Wareneingang und den gleich großen Abgang; der Lagerbestand bleibt unverändert."
+msgstr "Stock is not checked. Release books a goods receipt and an equal issue for each product; the stock level stays unchanged."
+
+msgid "Dieser Schritt bucht Wareneingang und Abgang und erzeugt die Rechnung. Er lässt sich nicht zurücknehmen."
+msgstr "This step books goods receipt and issue and creates the invoice. It cannot be undone."
+
+msgid "Anmelden"
+msgstr "Sign in"
+
+msgid "Bitte mit Benutzername und Passwort anmelden."
+msgstr "Please sign in with your username and password."
+
+msgid "Benutzername oder Passwort ist falsch."
+msgstr "Username or password is incorrect."
+
+msgid "Es ist noch kein Benutzer angelegt. Im Projektordner einmalig <code>python manage.py createsuperuser</code> ausführen."
+msgstr "No user exists yet. Run <code>python manage.py createsuperuser</code> once in the project folder."
+
+msgid "Angemeldet als %(name)s. Was steht an?"
+msgstr "Signed in as %(name)s. What's next?"
+
+msgid "Wichtigste Vorgänge"
+msgstr "Key tasks"
+
+msgid "Zum Hauptmenü"
+msgstr "To the main menu"
+
+msgid "Start"
+msgstr "Home"
+
+msgid "Abmelden"
+msgstr "Sign out"
+
+msgid "Produkte und Mengen erfassen. Die Ware wird eigens für den Kunden beschafft: Bei der Freigabe werden Wareneingang und Abgang zugleich gebucht, ohne Bestandsprüfung."
+msgstr "Enter products and quantities. The goods are procured specifically for the customer: on release, goods receipt and issue are booked together, without a stock check."
+
+msgid "Rechnung auswählen, Betrag und Datum erfassen. Teilzahlungen sind möglich."
+msgstr "Select the invoice, enter amount and date. Partial payments are possible."
+
+msgid "Es gibt keine offenen Rechnungen."
+msgstr "There are no open invoices."
+
+msgid "Zurück zum Hauptmenü"
+msgstr "Back to main menu"
+
+msgid "Standard-Bestellart"
+msgstr "Default order type"
+
+msgid "Wird bei einer neuen Bestellung mit der Kundenauswahl vorausgewählt und bleibt änderbar."
+msgstr "Preselected when this customer is chosen for a new order; can still be changed."
+
+# Berichte (E5b)
+msgid "KiotViet und Swiftsuite"
+msgstr "KiotViet and Swiftsuite"
+
+msgid "Nur KiotViet"
+msgstr "KiotViet only"
+
+msgid "Nur Swiftsuite"
+msgstr "Swiftsuite only"
+
+msgid "Eigener Zeitraum"
+msgstr "Custom period"
+
+msgid "Dieser Monat"
+msgstr "This month"
+
+msgid "Letzte 3 Monate"
+msgstr "Last 3 months"
+
+msgid "Letzte 12 Monate"
+msgstr "Last 12 months"
+
+msgid "Dieses Jahr"
+msgstr "This year"
+
+msgid "Letztes Jahr"
+msgstr "Last year"
+
+msgid "Gesamter Zeitraum"
+msgstr "All time"
+
+msgid "Kein Vergleich"
+msgstr "No comparison"
+
+msgid "Vorperiode"
+msgstr "Previous period"
+
+msgid "Vorjahr"
+msgstr "Previous year"
+
+msgid "Umsatz und Absatz je Produkt und Monat"
+msgstr "Revenue and units by product and month"
+
+msgid "Matrix Produkt × Monat, auch je Kategorie."
+msgstr "Product × month matrix, also by category."
+
+msgid "Top- und Flop-Produkte"
+msgstr "Top and flop products"
+
+msgid "Ranglisten nach Umsatz, Menge und Kunden; stärkste Rückgänge."
+msgstr "Rankings by revenue, units and customers; biggest declines."
+
+msgid "Umsatz und Gewinn je Kunde"
+msgstr "Revenue and profit by customer"
+
+msgid "Umsatz, Anteil, Bestellungen, Rohertrag, Veränderung."
+msgstr "Revenue, share, orders, gross profit, change."
+
+msgid "Bestellhäufigkeit"
+msgstr "Order frequency"
+
+msgid "Abstände zwischen Bestellungen, überfällige Kunden."
+msgstr "Intervals between orders, overdue customers."
+
+msgid "Ø Bestellwert"
+msgstr "Avg. order value"
+
+msgid "Durchschnitt und Median je Monat und Kunde."
+msgstr "Average and median by month and customer."
+
+msgid "Häufig gemeinsam gekauft"
+msgstr "Frequently bought together"
+
+msgid "Produkt- und Kategoriepaare in derselben Bestellung."
+msgstr "Product and category pairs in the same order."
+
+msgid "Kundenbindung"
+msgstr "Customer retention"
+
+msgid "Aktive, neue, wiederkehrende und verlorene Kunden."
+msgstr "Active, new, returning and lost customers."
+
+msgid "Ladenhüter"
+msgstr "Slow movers"
+
+msgid "Produkte ohne Verkauf seit X Monaten."
+msgstr "Products without sales for X months."
+
+msgid "Produktmargen und Preisentwicklung"
+msgstr "Product margins and price trends"
+
+msgid "Ø Verkaufspreis im Zeitverlauf, Marge mit EK."
+msgstr "Avg. selling price over time, margin using cost price."
+
+msgid "mit Versandkosten"
+msgstr "incl. shipping"
+
+msgid "mit auffälligen Positionen"
+msgstr "incl. flagged lines"
+
+msgid "Berichte"
+msgstr "Reports"
+
+msgid "Umsatz nach Kunde, Produkt und Monat – mit Filtern, Excel-Download und Diagrammen."
+msgstr "Revenue by customer, product and month – with filters, Excel download and charts."
+
+msgid "Verkaufspositionen (Rohdaten)"
+msgstr "Sales lines (raw data)"
+
+msgid "Beleg"
+msgstr "Document"
+
+msgid "Artikelcode"
+msgstr "Item code"
+
+msgid "Unterkategorie"
+msgstr "Subcategory"
+
+msgid "Preis/Stück"
+msgstr "Price/unit"
+
+msgid "Rabattanteil"
+msgstr "Discount share"
+
+msgid "Nettoumsatz"
+msgstr "Net revenue"
+
+msgid "Umsatz netto"
+msgstr "Net revenue"
+
+msgid "Bestellungen"
+msgstr "Orders"
+
+msgid "Kunden mit Kauf"
+msgstr "Buying customers"
+
+msgid "Mit Produktfiltern rechnen die Kennzahlen auf Positionsebene. Positionen gibt es aus KiotViet ab 2023."
+msgstr "With product filters, key figures are calculated from order lines. KiotViet order lines are available from 2023."
+
+msgid "folgt"
+msgstr "coming soon"
+
+msgid "Eine Zeile je verkaufter Position mit allen Merkmalen – für eigene Auswertungen in Excel."
+msgstr "One row per sold line with all attributes – for your own analyses in Excel."
+
+msgid "Noch keine Swiftsuite-Rechnungen; alle Verkäufe stammen aus KiotViet."
+msgstr "No Swiftsuite invoices yet; all sales come from KiotViet."
+
+msgid "Noch keine Verkaufsdaten vorhanden. Die KiotViet-Historie wird mit <code>python manage.py import_kiotviet_verkaeufe</code> importiert; neue Rechnungen erscheinen automatisch."
+msgstr "No sales data yet. Import the KiotViet history with <code>python manage.py import_kiotviet_verkaeufe</code>; new invoices appear automatically."
+
+msgid "Datenbestand: %(anzahl)s Verkäufe vom %(erstes)s bis %(letztes)s."
+msgstr "Data: %(anzahl)s sales from %(erstes)s to %(letztes)s."
+
+msgid "Stichtag KiotViet → Swiftsuite: %(tag)s."
+msgstr "Cut-over date KiotViet → Swiftsuite: %(tag)s."
+
+msgid "Zeitraum"
+msgstr "Period"
+
+msgid "gesamt"
+msgstr "all"
+
+msgid "ohne"
+msgstr "excluding"
+
+msgid "Datenstand"
+msgstr "Data as of"
+
+msgid "Von – bis"
+msgstr "From – to"
+
+msgid "Vergleich"
+msgstr "Comparison"
+
+msgid "Datenbasis"
+msgstr "Data source"
+
+msgid "Nur Kunden"
+msgstr "Only customers"
+
+msgid "Kunden ausschließen"
+msgstr "Exclude customers"
+
+msgid "Produktfilter und Optionen"
+msgstr "Product filters and options"
+
+msgid "Preis/Stück (VND) von – bis"
+msgstr "Price/unit (VND) from – to"
+
+msgid "Berichtssprache"
+msgstr "Report language"
+
+msgid "Für Produkt- und Kategorienamen und den Excel-Download."
+msgstr "For product and category names and the Excel download."
+
+msgid "Optionen"
+msgstr "Options"
+
+msgid "Versandkosten einbeziehen"
+msgstr "Include shipping"
+
+msgid "Auffällige Positionen einbeziehen"
+msgstr "Include flagged lines"
+
+msgid "Anwenden"
+msgstr "Apply"
+
+msgid "Zurücksetzen"
+msgstr "Reset"
+
+msgid "Filter"
+msgstr "Filter"
+
+msgid "Von"
+msgstr "From"
+
+msgid "Bis"
+msgstr "To"
+
+msgid "Kundennummer, mehrere mit Komma"
+msgstr "Customer number, separate several with commas"
+
+msgid "z. B. K-0001"
+msgstr "e.g. K-0001"
+
+msgid "Name oder Code"
+msgstr "Name or code"
+
+msgid "Preis von"
+msgstr "Price from"
+
+msgid "Preis bis"
+msgstr "Price to"
+
+msgid "Excel herunterladen"
+msgstr "Download Excel"
+
+msgid "Keine Verkäufe für diese Filter."
+msgstr "No sales for these filters."
+
+msgid "Seite %(nr)s von %(von)s"
+msgstr "Page %(nr)s of %(von)s"
+
+msgid "Alle Berichte"
+msgstr "All reports"
+
+# Berichte #1 und #3 (E5c)
+msgid "Umsatz"
+msgstr "Revenue"
+
+msgid "Ohne Kategorie"
+msgstr "No category"
+
+msgid "Rang"
+msgstr "Rank"
+
+msgid "Anteil"
+msgstr "Share"
+
+msgid "Letzte Bestellung"
+msgstr "Last order"
+
+msgid "Rohertrag"
+msgstr "Gross profit"
+
+msgid "Marge"
+msgstr "Margin"
+
+msgid "EK-Abdeckung"
+msgstr "Cost coverage"
+
+msgid "Umsatz Vergleichszeitraum"
+msgstr "Revenue comparison period"
+
+msgid "Veränderung"
+msgstr "Change"
+
+msgid "Vergleichszeitraum"
+msgstr "Comparison period"
+
+msgid "geschätzt"
+msgstr "estimated"
+
+msgid "Anteil des Umsatzes mit bekanntem EK"
+msgstr "Share of revenue with known cost price"
+
+msgid "Rohertrag = Nettoumsatz minus Einkaufspreis. Für KiotViet-Verkäufe ist der EK geschätzt (aktueller EK in EUR × aktueller Kurs), weil der Export keinen Einstandspreis enthält; Swiftsuite-Rechnungen nutzen den bei der Freigabe festgeschriebenen EK. Positionen ohne EK zählen nicht zum Rohertrag. Rohertrag gibt es nur für Verkäufe mit Positionen (KiotViet ab 2023)."
+msgstr "Gross profit = net revenue minus cost price. For KiotViet sales the cost price is estimated (current cost in EUR × current rate) because the export contains no cost price; Swiftsuite invoices use the cost price fixed at release. Lines without a cost price are not included. Gross profit is only available for sales with order lines (KiotViet from 2023)."
+
+msgid "%(neu)s neu · %(verloren)s ohne Kauf"
+msgstr "%(neu)s new · %(verloren)s without purchase"
+
+msgid "Positionen gibt es aus KiotViet ab 2023."
+msgstr "KiotViet order lines are available from 2023."
+
+msgid "Ebene"
+msgstr "Level"
+
+msgid "Wert"
+msgstr "Value"
+
+msgid "alle %(anzahl)s Zeilen"
+msgstr "all %(anzahl)s rows"
+
+msgid "Angezeigt sind die 100 stärksten Zeilen; %(anzahl)s weitere stehen im Excel-Download."
+msgstr "Showing the top 100 rows; %(anzahl)s more are in the Excel download."
+
+# Berichte #2, #4, #5, #7 (E5c)
+msgid "3 Monate"
+msgstr "3 months"
+
+msgid "6 Monate"
+msgstr "6 months"
+
+msgid "12 Monate"
+msgstr "12 months"
+
+msgid "Ø Preis/Stück"
+msgstr "Avg. price/unit"
+
+msgid "regelmäßig"
+msgstr "regular"
+
+msgid "einmalig"
+msgstr "one-off"
+
+msgid "Bestelltage"
+msgstr "Order days"
+
+msgid "Erste Bestellung"
+msgstr "First order"
+
+msgid "Ø Tage zwischen Bestellungen"
+msgstr "Avg. days between orders"
+
+msgid "Tage seit letzter Bestellung"
+msgstr "Days since last order"
+
+msgid "Monat"
+msgstr "Month"
+
+msgid "Median"
+msgstr "Median"
+
+msgid "Größte Bestellung"
+msgstr "Largest order"
+
+msgid "Aktive Kunden"
+msgstr "Active customers"
+
+msgid "Neu"
+msgstr "New"
+
+msgid "Wiederkehrend"
+msgstr "Returning"
+
+msgid "Reaktiviert"
+msgstr "Reactivated"
+
+msgid "Verloren"
+msgstr "Lost"
+
+msgid "Rangliste nach"
+msgstr "Rank by"
+
+msgid "neu"
+msgstr "new"
+
+msgid "Stärkste Rückgänge"
+msgstr "Biggest declines"
+
+msgid "Jetzt"
+msgstr "Now"
+
+msgid "Differenz"
+msgstr "Difference"
+
+msgid "Keine Rückgänge."
+msgstr "No declines."
+
+msgid "Für Rückgänge bitte einen begrenzten Zeitraum wählen."
+msgstr "Choose a limited period to see declines."
+
+msgid "%(anzahl)s Produkte mit Verkauf"
+msgstr "%(anzahl)s products sold"
+
+msgid "Top %(anzahl)s"
+msgstr "Top %(anzahl)s"
+
+msgid "Verglichen mit %(von)s – %(bis)s. %(anzahl)s Produkte, die damals verkauft wurden, haben jetzt keinen Verkauf."
+msgstr "Compared with %(von)s – %(bis)s. %(anzahl)s products sold then have no sales now."
+
+msgid "Als verloren gilt ein Kunde nach"
+msgstr "A customer counts as lost after"
+
+msgid "ohne Kauf"
+msgstr "without a purchase"
+
+msgid "Je Monat"
+msgstr "By month"
+
+msgid "Je Kunde"
+msgstr "By customer"
+
+msgid "Kohorten nach Jahr des Erstkaufs"
+msgstr "Cohorts by year of first purchase"
+
+msgid "Wie viele Kunden eines Erstkauf-Jahrgangs in den Folgejahren noch gekauft haben."
+msgstr "How many customers of each first-purchase year still bought in later years."
+
+msgid "Erstkauf"
+msgstr "First purchase"
+
+msgid "Neu: erster Kauf überhaupt in diesem Monat. Wiederkehrend: Kauf in diesem Monat und auch in den %(fenster)s Monaten davor. Reaktiviert: hat früher gekauft, dann %(fenster)s Monate nicht. Verloren: letzter Kauf genau %(fenster)s Monate zuvor, seitdem keiner."
+msgstr "New: first purchase ever in this month. Returning: bought this month and also in the %(fenster)s months before. Reactivated: bought before, then not for %(fenster)s months. Lost: last purchase exactly %(fenster)s months earlier, none since."
+
+msgid "Der Median ist der mittlere Bestellwert: Die Hälfte der Bestellungen liegt darunter, die Hälfte darüber. Anders als der Durchschnitt wird er von wenigen Großaufträgen kaum verzerrt."
+msgstr "The median is the middle order value: half of the orders are below it, half above. Unlike the average it is hardly distorted by a few large orders."
+
+msgid "Überfällig"
+msgstr "Overdue"
+
+msgid "Regelmäßig"
+msgstr "Regular"
+
+msgid "Einmalig"
+msgstr "One-off"
+
+msgid "Inaktiv (über 1 Jahr)"
+msgstr "Inactive (over 1 year)"
+
+msgid "Alle zeigen"
+msgstr "Show all"
+
+msgid "Ø Abstand (Tage)"
+msgstr "Avg. interval (days)"
+
+msgid "Tage seit letzter"
+msgstr "Days since last"
+
+msgid "„Überfällig“: mindestens drei Bestelltage im Zeitraum, und seit der letzten Bestellung ist mehr als das 1,5-Fache des üblichen Abstands vergangen (Bezugstag %(tag)s: letzter Verkauf im Datenbestand). Kunden ohne Bestellung seit über einem Jahr stehen unter „Inaktiv“. Mehrere Bestellungen am selben Tag zählen als ein Bestelltag. Tipp: einen langen Zeitraum wählen, z. B. „Letzte 12 Monate“ oder „Gesamter Zeitraum“."
+msgstr "“Overdue”: at least three order days in the period, and more than 1.5 times the usual interval has passed since the last order (reference date %(tag)s: last sale in the data). Customers without an order for over a year are listed as “Inactive”. Several orders on the same day count as one order day. Tip: choose a long period, e.g. “Last 12 months” or “All time”."
+
+msgid "seit %(tage)s Tagen fällig"
+msgstr "due for %(tage)s days"
+
+msgid "Dieser Bericht rechnet mit ganzen Bestellungen. Produktfilter (Kategorie, Marke, Produkt, Preis) wirken hier nicht."
+msgstr "This report works with whole orders. Product filters (category, brand, product, price) do not apply here."
+
+# Berichte #6, #8, #9 (E5c)
+msgid "A"
+msgstr "A"
+
+msgid "Code A"
+msgstr "Code A"
+
+msgid "B"
+msgstr "B"
+
+msgid "Code B"
+msgstr "Code B"
+
+msgid "Gemeinsame Bestellungen"
+msgstr "Orders together"
+
+msgid "Bestellungen mit A"
+msgstr "Orders with A"
+
+msgid "Bestellungen mit B"
+msgstr "Orders with B"
+
+msgid "Mit A auch B"
+msgstr "With A also B"
+
+msgid "Mit B auch A"
+msgstr "With B also A"
+
+msgid "Lift"
+msgstr "Lift"
+
+msgid "Letzter Verkauf"
+msgstr "Last sale"
+
+msgid "Tage seit letztem Verkauf"
+msgstr "Days since last sale"
+
+msgid "Verkaufspreis"
+msgstr "Selling price"
+
+msgid "Umsatz bisher"
+msgstr "Revenue to date"
+
+msgid "Menge bisher"
+msgstr "Units to date"
+
+msgid "Niedrigster Preis"
+msgstr "Lowest price"
+
+msgid "Höchster Preis"
+msgstr "Highest price"
+
+msgid "Letzter Kauf"
+msgstr "Last purchase"
+
+msgid "Preis erster Monat"
+msgstr "Price first month"
+
+msgid "Preis letzter Monat"
+msgstr "Price last month"
+
+msgid "Preisveränderung"
+msgstr "Price change"
+
+msgid "Listenpreis"
+msgstr "List price"
+
+msgid "EK (geschätzt)"
+msgstr "Cost price (estimated)"
+
+msgid "Alle Produkte"
+msgstr "All products"
+
+msgid "Preise je Kunde"
+msgstr "Prices by customer"
+
+msgid "Spanne"
+msgstr "Range"
+
+msgid "mindestens"
+msgstr "at least"
+
+msgid "gemeinsame Bestellungen"
+msgstr "orders together"
+
+msgid "„Mit A auch B“: Anteil der Bestellungen mit A, in denen auch B steht. Lift über 1: Die beiden werden öfter zusammen gekauft, als der Zufall erwarten ließe – ein Hinweis für Bündelangebote. Produktfilter wählen Paare mit mindestens einem passenden Artikel aus."
+msgstr "“With A also B”: share of orders with A that also contain B. Lift above 1: the two are bought together more often than chance would suggest – a hint for bundle offers. Product filters select pairs with at least one matching item."
+
+msgid "Keine Paare für diese Filter. Mindestanzahl senken oder Zeitraum verlängern."
+msgstr "No pairs for these filters. Lower the minimum or extend the period."
+
+msgid "%(n)s Bestellungen mit Positionen, davon %(mehrere)s mit mehr als einem Artikel; %(paare)s Paare erfüllen die Mindestanzahl."
+msgstr "%(n)s orders with lines, %(mehrere)s of them with more than one item; %(paare)s pairs meet the minimum."
+
+msgid "Kein Verkauf seit"
+msgstr "No sale for"
+
+msgid "Nur aktive Produkte"
+msgstr "Active products only"
+
+msgid "Auch inaktive Produkte zeigen"
+msgstr "Also show inactive products"
+
+msgid "davon mit Bestand"
+msgstr "with stock"
+
+msgid "Aktive Produkte nie verkauft"
+msgstr "Active products never sold"
+
+msgid "Tage"
+msgstr "Days"
+
+msgid "Keine Ladenhüter für diese Filter."
+msgstr "No slow movers for these filters."
+
+msgid "Produkte mit früheren Verkäufen, aber keinem Verkauf zwischen %(grenze)s und %(bezug)s (letzter Verkauf im Datenbestand). Produkte mit Bestand stehen oben. Einen echten Lagerumschlag gibt es erst mit eigenen Lagerbewegungen in Swiftsuite; bei kundenbezogener Beschaffung ist er wenig aussagekräftig."
+msgstr "Products with earlier sales but none between %(grenze)s and %(bezug)s (last sale in the data). Products with stock are listed first. A real stock turnover is only available with Swiftsuite's own stock movements; for customer-specific procurement it says little."
+
+msgid "Für diese Produkte ist kein Einkaufspreis gepflegt; die Marge bleibt deshalb leer."
+msgstr "No cost price is maintained for these products, so the margin stays empty."
+
+msgid "Ein Klick auf ein Produkt zeigt den Preisverlauf und die Preise je Kunde."
+msgstr "Click a product to see its price history and prices by customer."
+
+msgid "Die 100 umsatzstärksten von %(anzahl)s Produkten. Ø Preis = Nettoumsatz ÷ Menge (nach anteiligem Rabatt); Positionen mit Preis 0 zählen nicht. Preisveränderung: Ø Preis im letzten gegenüber dem ersten Verkaufsmonat des Zeitraums."
+msgstr "The top 100 of %(anzahl)s products by revenue. Avg. price = net revenue ÷ units (after pro-rata discount); lines with price 0 are excluded. Price change: avg. price in the last versus the first month with sales in the period."
+
+msgid "Aktueller Saldo"
+msgstr "Current balance"
+
+msgid "Alle Konten"
+msgstr "All accounts"
+
+msgid "Alle Kunden"
+msgstr "All customers"
+
+msgid "Als Excel herunterladen"
+msgstr "Download as Excel"
+
+msgid "Anzeigen"
+msgstr "Show"
+
+msgid "Begründung"
+msgstr "Reason"
+
+msgid "Berichtigt den Saldo eines Kundenkontos, z. B. um eine Altforderung nachzutragen. Rechnungen und Umsätze in den Berichten ändern sich nicht."
+msgstr "Corrects the balance of a customer account, e.g. to add an old receivable. Invoices and the revenue in the reports do not change."
+
+msgid "Betrag (+/-)"
+msgstr "Amount (+/-)"
+
+msgid "Bisheriger Saldo"
+msgstr "Previous balance"
+
+msgid "Das Datum darf nicht in der Zukunft liegen."
+msgstr "The date must not be in the future."
+
+msgid "Der Saldo ändert sich dadurch nicht."
+msgstr "This does not change the balance."
+
+msgid "Der Saldo hat sich inzwischen geändert. Bitte die Vorschau noch einmal prüfen."
+msgstr "The balance has changed in the meantime. Please check the preview again."
+
+msgid "Differenz (+/-)"
+msgstr "Difference (+/-)"
+
+msgid "Eingabe als"
+msgstr "Enter as"
+
+msgid "Forderung"
+msgstr "Receivable"
+
+msgid "Forderungen, Zahlungen und Korrekturen je Kunde. Positiver Saldo: Forderung. Negativer Saldo: Guthaben des Kunden."
+msgstr "Receivables, payments and corrections by customer. Positive balance: receivable. Negative balance: customer credit."
+
+msgid "Guthaben"
+msgstr "Credit"
+
+msgid "Guthaben der Kunden"
+msgstr "Customer credit"
+
+msgid "Guthaben des Kunden"
+msgstr "Customer credit"
+
+msgid "Keine Konten für diese Auswahl."
+msgstr "No accounts for this selection."
+
+msgid "Konten mit Bewegungen"
+msgstr "Accounts with transactions"
+
+msgid "Kontoauszug"
+msgstr "Account statement"
+
+msgid "Korrektur"
+msgstr "Correction"
+
+msgid "Korrektur buchen"
+msgstr "Post correction"
+
+msgid "Kunde auswählen"
+msgstr "Select customer"
+
+msgid "Kunde oder Kundennummer"
+msgstr "Customer or customer number"
+
+msgid "Kundenkonten"
+msgstr "Customer accounts"
+
+msgid "Kundenkonto"
+msgstr "Customer account"
+
+msgid "Letzte Bewegung"
+msgstr "Last transaction"
+
+msgid "Neuer Saldo"
+msgstr "New balance"
+
+msgid "Noch keine Bewegungen. Das Konto beginnt bei 0."
+msgstr "No transactions yet. The account starts at 0."
+
+msgid "Nächste Fälligkeit"
+msgstr "Next due date"
+
+msgid "Positiv: Der Kunde schuldet mehr. Negativ: Der Kunde schuldet weniger."
+msgstr "Positive: the customer owes more. Negative: the customer owes less."
+
+msgid "Positiv: Der Kunde schuldet uns Geld. Negativ: Der Kunde hat ein Guthaben."
+msgstr "Positive: the customer owes us money. Negative: the customer has a credit."
+
+msgid "Positiver Saldo: Forderung. Negativer Saldo: Guthaben des Kunden."
+msgstr "Positive balance: receivable. Negative balance: customer credit."
+
+msgid "Richtiger Saldo"
+msgstr "Correct balance"
+
+msgid "Saldenkorrektur"
+msgstr "Balance correction"
+
+msgid "Saldenkorrektur gebucht."
+msgstr "Balance correction posted."
+
+msgid "Saldenkorrekturen"
+msgstr "Balance corrections"
+
+msgid "Saldo"
+msgstr "Balance"
+
+msgid "Saldo korrigieren"
+msgstr "Correct balance"
+
+msgid "Vorgang"
+msgstr "Transaction"
+
+msgid "Vorschau"
+msgstr "Preview"
+
+msgid "Vorschau anzeigen"
+msgstr "Show preview"
+
+msgid "Zahlungseingang"
+msgstr "Payment received"
+
+msgid "Zahlungsziel"
+msgstr "Payment terms"
+
+msgid "Zum Kundenkonto"
+msgstr "Go to customer account"
+
+msgid "ausgeglichen"
+msgstr "settled"
+
+msgid "davon überfällig"
+msgstr "of which overdue"
+
+msgid "%(tage)s Tage"
+msgstr "%(tage)s days"

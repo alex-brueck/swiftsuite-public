@@ -1,0 +1,68 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Kundenkonten" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Kundenkonten" %}</h1>
+    <p>{% translate "Forderungen, Zahlungen und Korrekturen je Kunde. Positiver Saldo: Forderung. Negativer Saldo: Guthaben des Kunden." %}</p>
+  </div>
+</div>
+
+{% for s in summen %}
+  <div class="kennzahlen">
+    <div class="kennzahl">
+      <div class="bezeichnung">{% translate "Offene Forderungen" %}</div>
+      <div class="wert zahl">{{ s.offen|geld:s.waehrung }} <span class="einheit">{{ s.waehrung }}</span></div>
+    </div>
+    <div class="kennzahl{% if s.ueberfaellig %} warnend{% endif %}">
+      <div class="bezeichnung">{% translate "davon überfällig" %}</div>
+      <div class="wert zahl">{{ s.ueberfaellig|geld:s.waehrung }} <span class="einheit">{{ s.waehrung }}</span></div>
+    </div>
+    <div class="kennzahl">
+      <div class="bezeichnung">{% translate "Guthaben der Kunden" %}</div>
+      <div class="wert zahl">{{ s.guthaben|geld:s.waehrung }} <span class="einheit">{{ s.waehrung }}</span></div>
+    </div>
+  </div>
+{% endfor %}
+
+<section class="karte" aria-label="{% translate 'Kundenkonten' %}">
+  <form method="get" class="filterzeile">
+    <input type="search" name="q" value="{{ suche }}" class="feld" style="flex: 1 1 220px; width: auto" placeholder="{% translate 'Kunde oder Kundennummer' %}" aria-label="{% translate 'Kunde oder Kundennummer' %}">
+    <select name="zeige" class="feld" style="width: auto" aria-label="{% translate 'Anzeigen' %}" onchange="this.form.submit()">
+      {% for code, text in auswahlliste %}<option value="{{ code }}" {% if code == auswahl %}selected{% endif %}>{{ text }}</option>{% endfor %}
+    </select>
+    <button type="submit" class="knopf">{% translate "Anzeigen" %}</button>
+  </form>
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Kunde" %}</th>
+          <th scope="col" class="rechts">{% translate "Saldo" %}</th>
+          <th scope="col" class="rechts">{% translate "davon überfällig" %}</th>
+          <th scope="col">{% translate "Nächste Fälligkeit" %}</th>
+          <th scope="col">{% translate "Zahlungsziel" %}</th>
+          <th scope="col">{% translate "Letzte Bewegung" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for k in seite %}
+          <tr>
+            <td><a class="fett" href="{% url 'erp:konto_detail' k.kunde.pk %}">{{ k.kunde.name_firma }}</a><div class="klein leise">{{ k.kunde.kundennummer }}</div></td>
+            <td class="rechts zahl"><span class="fett">{{ k.saldo|geld:k.waehrung }}</span> <span class="leise klein">{{ k.waehrung }}</span>{% if k.saldo < 0 %}<div><span class="status guthaben">{% translate "Guthaben" %}</span></div>{% endif %}</td>
+            <td class="rechts zahl">{% if k.ueberfaellig %}<span class="warnzahl">{{ k.ueberfaellig|geld:k.waehrung }}</span>{% else %}<span class="leise">–</span>{% endif %}</td>
+            <td class="zahl leise">{{ k.naechste_faelligkeit|datum|default:"–" }}</td>
+            <td class="leise">{% blocktranslate with tage=k.zahlungsziel %}{{ tage }} Tage{% endblocktranslate %}</td>
+            <td class="zahl leise">{{ k.letzte_bewegung|datum|default:"–" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="leise">{% translate "Keine Konten für diese Auswahl." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% include "erp/_seitenleiste.html" %}
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+
+{% block bericht %}
+<div class="umschalter">
+  <span class="leise">{% translate "Kein Verkauf seit" %}</span>
+  <span class="gruppe" role="group">
+    {% for wert, name in monate_auswahl %}<a href="?{{ filter_qs }}{% if wert != 6 %}&amp;monate={{ wert }}{% endif %}{% if mit_inaktiven %}&amp;inaktive=1{% endif %}" class="{% if monate == wert %}aktiv{% endif %}">{{ name }}</a>{% endfor %}
+  </span>
+  <a href="?{{ filter_qs }}{% if monate != 6 %}&amp;monate={{ monate }}{% endif %}{% if not mit_inaktiven %}&amp;inaktive=1{% endif %}">{% if mit_inaktiven %}{% translate "Nur aktive Produkte" %}{% else %}{% translate "Auch inaktive Produkte zeigen" %}{% endif %}</a>
+</div>
+
+<div class="kennzahlen">
+  <div class="kennzahl"><div class="bezeichnung">{% translate "Ladenhüter" %}</div><div class="wert zahl">{{ summen.anzahl|anzahl }}</div></div>
+  <div class="kennzahl {% if summen.mit_bestand %}warnend{% endif %}"><div class="bezeichnung">{% translate "davon mit Bestand" %}</div><div class="wert zahl">{{ summen.mit_bestand|anzahl }}</div></div>
+  <div class="kennzahl"><div class="bezeichnung">{% translate "Aktive Produkte nie verkauft" %}</div><div class="wert zahl">{{ summen.nie_verkauft|anzahl }}</div></div>
+</div>
+<div class="hinweis info klein">
+  {% blocktranslate with bezug=summen.bezug|datum grenze=summen.grenze|datum %}Produkte mit früheren Verkäufen, aber keinem Verkauf zwischen {{ grenze }} und {{ bezug }} (letzter Verkauf im Datenbestand). Produkte mit Bestand stehen oben. Einen echten Lagerumschlag gibt es erst mit eigenen Lagerbewegungen in Swiftsuite; bei kundenbezogener Beschaffung ist er wenig aussagekräftig.{% endblocktranslate %}
+</div>
+
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>{% translate "Produkt" %}</th><th>{% translate "Kategorie" %}</th>
+        <th class="rechts">{% translate "Letzter Verkauf" %}</th><th class="rechts">{% translate "Tage" %}</th>
+        <th class="rechts">{% translate "Bestand" %}</th><th class="rechts">{% translate "Umsatz bisher" %}</th>
+        <th class="rechts">{% translate "Bestellungen" %}</th><th class="rechts">{% translate "Kunden" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for z in seite %}
+          <tr>
+            <td>{{ z.name }}<div class="klein leise">{{ z.code }}{% if not z.aktiv %} · {% translate "inaktiv" %}{% endif %}</div></td>
+            <td class="klein">{{ z.kategorie }}</td>
+            <td class="rechts zahl">{{ z.letzter|datum }}</td>
+            <td class="rechts zahl">{{ z.tage|anzahl }}</td>
+            <td class="rechts zahl">{% if z.bestand %}<span class="warnzahl">{{ z.bestand|anzahl }}</span>{% else %}<span class="leise">0</span>{% endif %}</td>
+            <td class="rechts zahl">{{ z.umsatz|geld:"VND" }}</td>
+            <td class="rechts zahl">{{ z.verkaeufe|anzahl }}</td>
+            <td class="rechts zahl">{{ z.kunden|anzahl }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="leise">{% translate "Keine Ladenhüter für diese Filter." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "erp/_seitenleiste.html" %}
+</div>
+{% endblock %}

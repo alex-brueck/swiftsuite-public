@@ -1,0 +1,84 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+
+{% block bericht %}
+<div class="umschalter">
+  <span class="leise">{% translate "Rangliste nach" %}</span>
+  <span class="gruppe" role="group">
+    {% for code, name in nach_auswahl %}<a href="?{{ filter_qs }}{% if code != 'umsatz' %}&amp;nach={{ code }}{% endif %}" class="{% if nach == code %}aktiv{% endif %}">{{ name }}</a>{% endfor %}
+  </span>
+  <span class="leise">{% blocktranslate with anzahl=summen.produkte|anzahl %}{{ anzahl }} Produkte mit Verkauf{% endblocktranslate %}</span>
+</div>
+
+{% include "erp/_diagramm.html" %}
+
+<h2 class="unterueberschrift">{% blocktranslate with anzahl=top|length %}Top {{ anzahl }}{% endblocktranslate %}</h2>
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th class="rechts">#</th><th>{% translate "Produkt" %}</th><th>{% translate "Kategorie" %}</th>
+        <th class="rechts">{% translate "Umsatz netto" %}</th><th class="rechts">{% translate "Anteil" %}</th>
+        <th class="rechts">{% translate "Menge" %}</th><th class="rechts">{% translate "Kunden" %}</th>
+        <th class="rechts">{% translate "Ø Preis/Stück" %}</th>
+        {% if top.0.vorher is not None %}<th class="rechts">{% translate "Veränderung" %}</th>{% endif %}
+      </tr></thead>
+      <tbody>
+        {% for z in top %}
+          <tr>
+            <td class="rechts leise zahl">{{ z.rang }}</td>
+            <td>{{ z.name }}<div class="klein leise">{{ z.code }}</div></td>
+            <td class="klein">{{ z.kategorie }}</td>
+            <td class="rechts zahl fett">{{ z.umsatz|geld:"VND" }}</td>
+            <td class="rechts zahl">{{ z.anteil|prozent_eins }} %</td>
+            <td class="rechts zahl">{{ z.menge|anzahl }}</td>
+            <td class="rechts zahl">{{ z.kunden|anzahl }}</td>
+            <td class="rechts zahl">{{ z.preis|geld:"VND" }}</td>
+            {% if z.vorher is not None %}<td class="rechts zahl"><span class="veraenderung {% if z.veraenderung > 0 %}plus{% elif z.veraenderung < 0 %}minus{% endif %}">{% if z.vorher %}{{ z.veraenderung|veraenderung }}{% else %}{% translate "neu" %}{% endif %}</span></td>{% endif %}
+          </tr>
+        {% empty %}
+          <tr><td colspan="9" class="leise">{% translate "Keine Verkäufe für diese Filter." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2 class="unterueberschrift">{% translate "Stärkste Rückgänge" %}</h2>
+{% if vergleich_von_bis %}
+  <p class="klein leise" style="margin: -4px 0 10px">
+    {% blocktranslate with von=vergleich_von_bis.0|datum bis=vergleich_von_bis.1|datum anzahl=summen.ohne_verkauf_jetzt|anzahl %}Verglichen mit {{ von }} – {{ bis }}. {{ anzahl }} Produkte, die damals verkauft wurden, haben jetzt keinen Verkauf.{% endblocktranslate %}
+  </p>
+  <div class="karte">
+    <div class="tabellenrahmen">
+      <table class="liste">
+        <thead><tr>
+          <th>{% translate "Produkt" %}</th><th>{% translate "Kategorie" %}</th>
+          <th class="rechts">{% translate "Vergleichszeitraum" %}</th><th class="rechts">{% translate "Jetzt" %}</th>
+          <th class="rechts">{% translate "Differenz" %}</th><th class="rechts">{% translate "Veränderung" %}</th>
+        </tr></thead>
+        <tbody>
+          {% for z in rueckgaenge %}
+            <tr>
+              <td>{{ z.name }}<div class="klein leise">{{ z.code }}</div></td>
+              <td class="klein">{{ z.kategorie }}</td>
+              <td class="rechts zahl leise">{{ z.vorher|geld:"VND" }}</td>
+              <td class="rechts zahl">{{ z.umsatz|geld:"VND" }}</td>
+              <td class="rechts zahl fett">{{ z.differenz|geld:"VND" }}</td>
+              <td class="rechts zahl"><span class="veraenderung minus">{{ z.veraenderung|veraenderung }}</span></td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="leise">{% translate "Keine Rückgänge." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% else %}
+  <div class="hinweis info">{% translate "Für Rückgänge bitte einen begrenzten Zeitraum wählen." %}</div>
+{% endif %}
+{% endblock %}

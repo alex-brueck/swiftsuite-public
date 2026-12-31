@@ -1,0 +1,157 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}{% get_current_language as aktive_sprache %}
+{% block titel %}{{ lieferung.lieferung_nr }} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% blocktranslate with nummer=lieferung.lieferung_nr %}Lieferung {{ nummer }}{% endblocktranslate %}
+      <span class="status {% if lieferung.ist_freigegeben %}freigegeben{% else %}entwurf{% endif %}">{{ lieferung.get_status_display }}</span>
+      {% if lieferung.ist_kundenbezogen %}<span class="status beschaffung">{% translate "Kundenbezogene Beschaffung" %}</span>{% endif %}
+    </h1>
+    <p>
+      {{ lieferung.kunde.kundennummer }} · {{ lieferung.kunde.name_firma }} ·
+      {% translate "Lieferdatum" %} {{ lieferung.lieferdatum|date:"d.m.Y" }} ·
+      {% translate "Lager" %} {{ lieferung.lager.lager_id }}
+      {% if lieferung.freigegeben_am %} · {% translate "freigegeben am" %} {{ lieferung.freigegeben_am|date:"d.m.Y H:i" }}{% endif %}
+    </p>
+  </div>
+  <div class="knopfreihe">
+    {% if lieferung.ist_entwurf %}
+      <a class="knopf" href="{% url 'erp:lieferung_bearbeiten' lieferung.pk %}">{% translate "Bearbeiten" %}</a>
+    {% endif %}
+    <a class="knopf" href="{% url 'erp:lieferschein' lieferung.pk %}" target="_blank" rel="noopener">{% translate "Lieferschein" %}</a>
+    {% if rechnung %}
+      <a class="knopf" href="{% url 'erp:rechnung_detail' rechnung.pk %}">{% blocktranslate with nummer=rechnung.rechnung_nr %}Rechnung {{ nummer }}{% endblocktranslate %}</a>
+    {% endif %}
+  </div>
+</div>
+
+{% if lieferung.ist_freigegeben %}
+  <div class="hinweis erfolg">
+    <strong>{% translate "Freigegeben." %}</strong>
+    {% if lieferung.ist_kundenbezogen %}{% translate "Wareneingang und Abgang wurden einmalig gebucht." %}{% if rechnung %} {% blocktranslate with nummer=rechnung.rechnung_nr %}Rechnung {{ nummer }} wurde angelegt.{% endblocktranslate %}{% endif %}
+    {% elif rechnung %}{% blocktranslate with nummer=rechnung.rechnung_nr %}Der Bestand wurde einmalig abgebucht und Rechnung {{ nummer }} wurde angelegt.{% endblocktranslate %}{% else %}{% translate "Der Bestand wurde einmalig abgebucht." %}{% endif %}
+    {% translate "Die Positionen sind jetzt gesperrt." %}
+  </div>
+{% elif not positionen %}
+  <div class="hinweis warnung">
+    {% translate "Diese Lieferung hat noch keine Positionen." %}
+    <a href="{% url 'erp:lieferung_bearbeiten' lieferung.pk %}">{% translate "Produkte und Mengen erfassen" %}</a>
+  </div>
+{% elif lieferung.ist_kundenbezogen %}
+  <div class="hinweis info">
+    <strong>{% translate "Kundenbezogene Beschaffung." %}</strong>
+    {% translate "Der Bestand wird nicht geprüft. Die Freigabe bucht für jedes Produkt einen Wareneingang und den gleich großen Abgang; der Lagerbestand bleibt unverändert." %}
+  </div>
+{% elif not alle_bestaende_reichen %}
+  <div class="hinweis warnung">
+    <strong>{% translate "Der Bestand reicht nicht für alle Positionen." %}</strong>
+    {% translate "Die Freigabe würde abgelehnt. Buche zuerst einen Wareneingang oder verringere die Mengen." %}
+  </div>
+{% endif %}
+
+<div class="spalten">
+  <div class="spalte-breit">
+
+    <section class="karte" aria-label="{% translate 'Positionen' %}">
+      <div class="karte-polster"><h2>{% translate "Positionen" %}</h2></div>
+      <div class="tabellenrahmen">
+        <table class="liste">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Pos." %}</th>
+              <th scope="col">{% translate "Artikel" %}</th>
+              <th scope="col" class="rechts">{% translate "Menge" %}</th>
+              <th scope="col">{% translate "Einheit" %}</th>
+              <th scope="col" class="rechts">{% translate "Einzelpreis" %}</th>
+              <th scope="col" class="rechts">{% if lieferung.ist_entwurf %}{% translate "Bestand nach Freigabe" %}{% else %}{% translate "Bestand jetzt" %}{% endif %}</th>
+              <th scope="col" class="rechts">{% translate "Summe" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for position in positionen %}
+              <tr>
+                <td class="leise zahl">{{ position.position_nr }}</td>
+                <td>
+                  <span class="fett">{{ position|bezeichnung:aktive_sprache }}</span>
+                  <div class="klein leise">{{ position.sku }} · {{ position|nebenbezeichnung:aktive_sprache }}</div>
+                  {% if position.notiz %}<div class="klein leise">{{ position.notiz }}</div>{% endif %}
+                </td>
+                <td class="rechts zahl fett">{{ position.menge|anzahl }}</td>
+                <td class="leise">{{ position.einheit_anzeige }}</td>
+                <td class="rechts zahl leise">{{ position.einzelpreis|geld:lieferung.waehrung }}</td>
+                <td class="rechts zahl">
+                  {% if position.bestand_reicht %}
+                    <span class="leise">{{ position.bestand_nach_freigabe|anzahl }}</span>
+                  {% else %}
+                    <span class="warnzahl">{{ position.bestand_nach_freigabe|anzahl }}</span>
+                  {% endif %}
+                </td>
+                <td class="rechts zahl fett">{{ position.summe|geld:lieferung.waehrung }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="7" class="leise">{% translate "Noch keine Positionen erfasst." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    {% if lieferung.notiz %}
+      <section class="karte karte-polster">
+        <h2>{% translate "Notiz" %}</h2>
+        <p style="margin: 8px 0 0; white-space: pre-line">{{ lieferung.notiz }}</p>
+      </section>
+    {% endif %}
+
+  </div>
+
+  <aside class="spalte-schmal">
+
+    <section class="karte karte-polster">
+      <h2>{% translate "Summen" %}</h2>
+      <div style="margin-top: 12px">
+        <div class="summenzeile"><span class="leise">{% translate "Positionen" %}</span><span class="zahl">{{ positionen|length }}</span></div>
+        <div class="summenzeile"><span class="leise">{% translate "Menge gesamt" %}</span><span class="zahl">{{ lieferung.menge_gesamt|anzahl }}</span></div>
+        <div class="summenzeile"><span class="leise">{% translate "Gewicht brutto" %}</span><span class="zahl">{{ lieferung.gewicht_brutto|gewicht }} kg</span></div>
+        <div class="summenzeile gesamt"><span>{% translate "Zwischensumme" %}</span><span class="zahl">{{ lieferung.zwischensumme|geld_waehrung:lieferung.waehrung }}</span></div>
+      </div>
+      <p class="klein leise" style="margin: 10px 0 0">
+        {% translate "Umsatzsteuer und Gesamtbetrag entstehen mit der Rechnung bei der Freigabe." %}
+      </p>
+    </section>
+
+    {% if lieferung.ist_entwurf %}
+      <section class="karte karte-polster">
+        <h2>{% translate "Verbindlich freigeben" %}</h2>
+        <p class="klein leise" style="margin: 8px 0 14px">
+          {% if lieferung.ist_kundenbezogen %}{% translate "Dieser Schritt bucht Wareneingang und Abgang und erzeugt die Rechnung. Er lässt sich nicht zurücknehmen." %}{% else %}{% translate "Dieser Schritt bucht den Bestand ab und erzeugt die Rechnung. Er ist die einzige Stelle, an der Bestand abgeht, und lässt sich nicht zurücknehmen." %}{% endif %}
+        </p>
+        <form method="post" action="{% url 'erp:lieferung_freigeben' lieferung.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="knopf haupt" style="width: 100%"
+                  {% if not positionen or not alle_bestaende_reichen %}disabled{% endif %}
+                  onclick="return confirm('{% blocktranslate with nummer=lieferung.lieferung_nr %}Lieferung {{ nummer }} verbindlich freigeben? Der Bestand wird abgebucht und die Rechnung wird erstellt.{% endblocktranslate %}');">
+            {% translate "Verbindlich freigeben" %}
+          </button>
+        </form>
+      </section>
+    {% endif %}
+
+    <section class="karte karte-polster">
+      <h2>{% translate "Lieferadresse" %}</h2>
+      <p style="margin: 8px 0 0">
+        <span class="fett">{{ lieferung.kunde.name_firma }}</span><br>
+        {% for zeile in lieferung.lieferadresse_zeilen %}{{ zeile }}<br>{% endfor %}
+      </p>
+      <p class="klein leise" style="margin: 10px 0 0">
+        {% translate "Dokumentensprache" %} {{ lieferung.get_dokumentensprache_display }}
+        {% if lieferung.spediteur %}<br>{% translate "Spediteur" %} {{ lieferung.spediteur }}{% endif %}
+        {% if lieferung.sendungsreferenz %}<br>{% translate "Sendungsreferenz" %} {{ lieferung.sendungsreferenz }}{% endif %}
+      </p>
+    </section>
+
+  </aside>
+</div>
+{% endblock %}

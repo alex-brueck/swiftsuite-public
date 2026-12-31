@@ -1,0 +1,94 @@
+{% load i18n %}
+{% comment %}
+Gemeinsame Filterleiste aller Berichte (Roadmap E5b). Die Filter werden per
+GET uebertragen und stehen damit in der URL.
+{% endcomment %}
+<form method="get" class="karte berichtsfilter" aria-label="{% translate 'Filter' %}">
+  <div class="filterraster">
+    <div class="feldgruppe">
+      <label for="f-zeitraum">{% translate "Zeitraum" %}</label>
+      <select id="f-zeitraum" name="zeitraum" class="feld" onchange="document.getElementById('f-eigen').hidden = this.value !== ''">
+        {% for wert, name in schnellwahlen %}<option value="{{ wert }}" {% if filter.schnellwahl == wert %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="feldgruppe" id="f-eigen" {% if filter.schnellwahl %}hidden{% endif %}>
+      <label>{% translate "Von – bis" %}</label>
+      <div style="display: flex; gap: 6px">
+        <input type="date" name="von" class="feld" value="{{ filter.von|date:'Y-m-d' }}" aria-label="{% translate 'Von' %}">
+        <input type="date" name="bis" class="feld" value="{{ filter.bis|date:'Y-m-d' }}" aria-label="{% translate 'Bis' %}">
+      </div>
+    </div>
+    <div class="feldgruppe">
+      <label for="f-vergleich">{% translate "Vergleich" %}</label>
+      <select id="f-vergleich" name="vergleich" class="feld">
+        {% for wert, name in vergleiche %}<option value="{{ wert }}" {% if filter.vergleich == wert %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="feldgruppe">
+      <label for="f-basis">{% translate "Datenbasis" %}</label>
+      <select id="f-basis" name="basis" class="feld">
+        {% for wert, name in datenbasen %}<option value="{{ wert }}" {% if filter.datenbasis == wert %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="feldgruppe">
+      <label for="f-kunden">{% translate "Nur Kunden" %}</label>
+      <input id="f-kunden" name="kunden" class="feld" list="kundenliste" value="{{ filter.kunden|join:', ' }}" placeholder="{% translate 'Kundennummer, mehrere mit Komma' %}">
+    </div>
+    <div class="feldgruppe">
+      <label for="f-ohne">{% translate "Kunden ausschließen" %}</label>
+      <input id="f-ohne" name="ohne" class="feld" list="kundenliste" value="{{ filter.ohne_kunden|join:', ' }}" placeholder="{% translate 'z. B. K-0001' %}">
+    </div>
+  </div>
+
+  <details class="mehr-filter" {% if filter.produktfilter_aktiv or filter.versand or filter.auffaellige %}open{% endif %}>
+    <summary>{% translate "Produktfilter und Optionen" %}</summary>
+    <div class="filterraster">
+      <div class="feldgruppe">
+        <label for="f-kategorie">{% translate "Kategorie" %}</label>
+        <select id="f-kategorie" name="kategorie" class="feld">
+          <option value="">{% translate "Alle Kategorien" %}</option>
+          {% for haupt, unter in kategorien %}
+            <option value="{{ haupt.code }}" {% if filter.kategorie == haupt.code %}selected{% endif %}>{{ haupt.name }}</option>
+            {% for u in unter %}<option value="{{ u.code }}" {% if filter.kategorie == u.code %}selected{% endif %}>&nbsp;&nbsp;› {{ u.name }}</option>{% endfor %}
+          {% endfor %}
+        </select>
+      </div>
+      <div class="feldgruppe">
+        <label for="f-marke">{% translate "Marke" %}</label>
+        <input id="f-marke" name="marke" class="feld" value="{{ filter.marke }}">
+      </div>
+      <div class="feldgruppe">
+        <label for="f-produkt">{% translate "Produkt" %}</label>
+        <input id="f-produkt" name="produkt" class="feld" value="{{ filter.produkt }}" placeholder="{% translate 'Name oder Code' %}">
+      </div>
+      <div class="feldgruppe">
+        <label>{% translate "Preis/Stück (VND) von – bis" %}</label>
+        <div style="display: flex; gap: 6px">
+          <input name="preis_von" class="feld" inputmode="numeric" value="{{ filter.preis_von|default_if_none:'' }}" aria-label="{% translate 'Preis von' %}">
+          <input name="preis_bis" class="feld" inputmode="numeric" value="{{ filter.preis_bis|default_if_none:'' }}" aria-label="{% translate 'Preis bis' %}">
+        </div>
+      </div>
+      <div class="feldgruppe">
+        <label for="f-sprache">{% translate "Berichtssprache" %}</label>
+        <select id="f-sprache" name="sprache" class="feld">
+          {% for code, name in sprachen %}<option value="{{ code }}" {% if filter.sprache == code %}selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+        <span class="hilfe">{% translate "Für Produkt- und Kategorienamen und den Excel-Download." %}</span>
+      </div>
+      <div class="feldgruppe">
+        <label>{% translate "Optionen" %}</label>
+        <label class="haken"><input type="checkbox" name="versand" value="1" {% if filter.versand %}checked{% endif %}> {% translate "Versandkosten einbeziehen" %}</label>
+        <label class="haken"><input type="checkbox" name="auffaellige" value="1" {% if filter.auffaellige %}checked{% endif %}> {% translate "Auffällige Positionen einbeziehen" %}</label>
+      </div>
+    </div>
+  </details>
+
+  {% for name, wert in zusatzparameter.items %}<input type="hidden" name="{{ name }}" value="{{ wert }}">{% endfor %}
+  <div class="knopfreihe filterknoepfe">
+    <button type="submit" class="knopf haupt">{% translate "Anwenden" %}</button>
+    <a class="knopf" href="?">{% translate "Zurücksetzen" %}</a>
+  </div>
+  <datalist id="kundenliste">
+    {% for k in kundenauswahl %}<option value="{{ k.kundennummer }}">{{ k.kundennummer }} – {{ k.name }}</option>{% endfor %}
+  </datalist>
+</form>

@@ -1,0 +1,63 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block bericht %}
+{% if not bestand.anzahl %}
+  <div class="hinweis warnung">
+    {% blocktranslate %}Noch keine Verkaufsdaten vorhanden. Die KiotViet-Historie wird mit <code>python manage.py import_kiotviet_verkaeufe</code> importiert; neue Rechnungen erscheinen automatisch.{% endblocktranslate %}
+  </div>
+{% endif %}
+
+<div class="kennzahlen">
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Umsatz netto" %}</div>
+    <div class="wert zahl">{{ kennzahlen.umsatz|geld:"VND" }} <span class="einheit">VND</span></div>
+    {% if vergleich %}<div class="veraenderung {% if vergleich.umsatz > 0 %}plus{% elif vergleich.umsatz < 0 %}minus{% endif %}">{{ vergleich.umsatz|veraenderung }}</div>{% endif %}
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Bestellungen" %}</div>
+    <div class="wert zahl">{{ kennzahlen.bestellungen|anzahl }}</div>
+    {% if vergleich %}<div class="veraenderung {% if vergleich.bestellungen > 0 %}plus{% elif vergleich.bestellungen < 0 %}minus{% endif %}">{{ vergleich.bestellungen|veraenderung }}</div>{% endif %}
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Kunden mit Kauf" %}</div>
+    <div class="wert zahl">{{ kennzahlen.kunden|anzahl }}</div>
+    {% if vergleich %}<div class="veraenderung {% if vergleich.kunden > 0 %}plus{% elif vergleich.kunden < 0 %}minus{% endif %}">{{ vergleich.kunden|veraenderung }}</div>{% endif %}
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Ø Bestellwert" %}</div>
+    <div class="wert zahl">{{ kennzahlen.schnitt|geld:"VND" }} <span class="einheit">VND</span></div>
+    {% if vergleich %}<div class="veraenderung {% if vergleich.schnitt > 0 %}plus{% elif vergleich.schnitt < 0 %}minus{% endif %}">{{ vergleich.schnitt|veraenderung }}</div>{% endif %}
+  </div>
+</div>
+
+{% if filter.produktfilter_aktiv %}
+  <div class="hinweis info">{% translate "Mit Produktfiltern rechnen die Kennzahlen auf Positionsebene. Positionen gibt es aus KiotViet ab 2023." %}</div>
+{% endif %}
+
+<h2 style="margin: 6px 0 10px">{% translate "Berichte" %}</h2>
+<div class="berichtskarten">
+  {% for b in berichtsliste %}
+    {% if b.verfuegbar %}
+      <a class="karte berichtskarte" href="{% url 'erp:berichte' %}{{ b.slug }}/?{{ filter_qs }}">
+        <div class="titel"><span class="nr">{{ b.nr }}.</span>{{ b.titel }}</div>
+        <div class="text">{{ b.text }}</div>
+      </a>
+    {% else %}
+      <div class="karte berichtskarte folgt">
+        <div class="titel"><span class="nr">{{ b.nr }}.</span>{{ b.titel }}<span class="pille-folgt">{% translate "folgt" %}</span></div>
+        <div class="text">{{ b.text }}</div>
+      </div>
+    {% endif %}
+  {% endfor %}
+  <a class="karte berichtskarte" href="{% url 'erp:bericht_verkaufspositionen' %}?{{ filter_qs }}">
+    <div class="titel">{% translate "Verkaufspositionen (Rohdaten)" %}</div>
+    <div class="text">{% translate "Eine Zeile je verkaufter Position mit allen Merkmalen – für eigene Auswertungen in Excel." %}</div>
+  </a>
+</div>
+
+<p class="klein leise" style="margin-top: 18px">
+  {% blocktranslate with anzahl=bestand.anzahl|anzahl erstes=bestand.erstes|datum letztes=bestand.letztes|datum %}Datenbestand: {{ anzahl }} Verkäufe vom {{ erstes }} bis {{ letztes }}.{% endblocktranslate %}
+  {% if stichtag %}{% blocktranslate with tag=stichtag|datum %}Stichtag KiotViet → Swiftsuite: {{ tag }}.{% endblocktranslate %}{% else %}{% translate "Noch keine Swiftsuite-Rechnungen; alle Verkäufe stammen aus KiotViet." %}{% endif %}
+</p>
+{% endblock %}

@@ -1,0 +1,285 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% if ist_neu %}{% translate "Neue Bestellung" %}{% else %}{{ lieferung.lieferung_nr }}{% endif %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% if ist_neu %}{% translate "Neue Bestellung" %}{% else %}{% blocktranslate with nummer=lieferung.lieferung_nr %}Lieferung {{ nummer }}{% endblocktranslate %}{% endif %}
+      <span class="status beschaffung" data-art="kundenbezogen" {% if not kundenbezogen %}hidden{% endif %}>{% translate "Kundenbezogene Beschaffung" %}</span>
+      <span class="status entwurf" data-art="lager" {% if kundenbezogen %}hidden{% endif %}>{% translate "Lagerware" %}</span>
+    </h1>
+    <p data-art="kundenbezogen" {% if not kundenbezogen %}hidden{% endif %}>{% translate "Produkte und Mengen erfassen. Die Ware wird eigens für den Kunden beschafft: Bei der Freigabe werden Wareneingang und Abgang zugleich gebucht, ohne Bestandsprüfung." %}</p>
+    <p data-art="lager" {% if kundenbezogen %}hidden{% endif %}>{% translate "Produkte und Mengen erfassen. Der Bestand wird erst bei der Freigabe abgebucht." %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="{% url 'erp:lieferungen' %}">{% translate "Abbrechen" %}</a>
+  </div>
+</div>
+
+<form method="post" action="">
+  {% csrf_token %}
+
+  {% if form.non_field_errors %}
+    <div class="hinweis fehler">{{ form.non_field_errors }}</div>
+  {% endif %}
+
+  <section class="karte karte-polster">
+    <h2>{% translate "Kunde und Lieferadresse" %}</h2>
+    <div class="raster2" style="margin-top: 14px">
+      {% for feld in form %}
+        <div class="feldgruppe">
+          <label for="{{ feld.id_for_label }}">{{ feld.label }}</label>
+          {{ feld }}
+          {% if feld.help_text %}<span class="hilfe">{{ feld.help_text }}</span>{% endif %}
+          {% for fehler in feld.errors %}<span class="fehler">{{ fehler }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="karte">
+    <div class="karte-polster" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: baseline">
+      <h2>{% translate "Positionen" %}</h2>
+      <span class="klein leise">{% translate "Einzelpreis leer lassen übernimmt den Verkaufspreis aus dem Produkt." %}</span>
+    </div>
+
+    {{ formset.management_form }}
+    {% if formset.non_form_errors %}
+      <div class="karte-polster"><div class="hinweis fehler" style="margin: 0">{{ formset.non_form_errors }}</div></div>
+    {% endif %}
+
+    <div class="tabellenrahmen">
+      <table class="liste" id="positionstabelle">
+        <thead>
+          <tr>
+            <th scope="col" style="min-width: 300px">{% translate "Produkt" %}</th>
+            <th scope="col">{% translate "Menge" %}</th>
+            <th scope="col">{% translate "Einzelpreis" %}</th>
+            <th scope="col">{% translate "Rabatt %" %}</th>
+            <th scope="col">{% translate "Notiz" %}</th>
+            <th scope="col">{% translate "Löschen" %}</th>
+          </tr>
+        </thead>
+        <tbody id="positionskoerper">
+          {% for positionsform in formset %}
+            <tr>
+              {{ positionsform.id }}
+              <td>
+                {{ positionsform.produkt }}
+                {% for fehler in positionsform.produkt.errors %}<div class="fehler">{{ fehler }}</div>{% endfor %}
+              </td>
+              <td>
+                {{ positionsform.menge }}
+                {% for fehler in positionsform.menge.errors %}<div class="fehler">{{ fehler }}</div>{% endfor %}
+              </td>
+              <td>
+                {{ positionsform.einzelpreis }}
+                {% for fehler in positionsform.einzelpreis.errors %}<div class="fehler">{{ fehler }}</div>{% endfor %}
+              </td>
+              <td>{{ positionsform.rabatt_prozent }}</td>
+              <td>{{ positionsform.notiz }}</td>
+              <td>{% if positionsform.instance.pk %}{{ positionsform.DELETE }}{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="karte-polster" style="background: #fafbfb; border-top: 1px solid var(--rand)">
+      <button type="button" class="knopf" id="zeile-hinzufuegen">+ {% translate "Zeile hinzufügen" %}</button>
+    </div>
+  </section>
+
+  <div class="knopfreihe" style="margin-top: 18px">
+    <button type="submit" class="knopf haupt">{% translate "Entwurf speichern" %}</button>
+    <a class="knopf" href="{% url 'erp:lieferungen' %}">{% translate "Abbrechen" %}</a>
+  </div>
+</form>
+
+<template id="leerzeile">
+  <tr>
+    <td>{{ formset.empty_form.produkt }}</td>
+    <td>{{ formset.empty_form.menge }}</td>
+    <td>{{ formset.empty_form.einzelpreis }}</td>
+    <td>{{ formset.empty_form.rabatt_prozent }}</td>
+    <td>{{ formset.empty_form.notiz }}</td>
+    <td></td>
+  </tr>
+</template>
+
+<script>
+// Fuegt eine weitere Positionszeile hinzu. Django erkennt die neue Zeile
+// daran, dass TOTAL_FORMS hochgezaehlt wird und die Feldnamen den
+// laufenden Index tragen.
+(function () {
+  var knopf = document.getElementById("zeile-hinzufuegen");
+  var koerper = document.getElementById("positionskoerper");
+  var vorlage = document.getElementById("leerzeile");
+  var gesamt = document.getElementById("id_{{ formset.prefix }}-TOTAL_FORMS");
+  if (!knopf || !koerper || !vorlage || !gesamt) { return; }
+
+  knopf.addEventListener("click", function () {
+    var index = parseInt(gesamt.value, 10);
+    var html = vorlage.innerHTML.replace(/__prefix__/g, index);
+    var huelle = document.createElement("tbody");
+    huelle.innerHTML = html.trim();
+    var zeile = huelle.querySelector("tr");
+    koerper.appendChild(zeile);
+    gesamt.value = index + 1;
+    var erstesFeld = zeile.querySelector("input[data-produktsuche], select, input:not([type=hidden])");
+    if (erstesFeld) { erstesFeld.focus(); }
+  });
+})();
+
+// Produktsuche: Beim Tippen fragt das Feld die Such-Schnittstelle ab und
+// zeigt bis zu 20 Treffer. Ein Klick (oder Pfeiltasten + Enter) traegt die
+// Produkt-ID in das versteckte Feld ein. Wird der Text danach wieder
+// veraendert, wird die Auswahl geloescht, damit nie ein falsches Produkt
+// gespeichert wird. Die Ereignisse haengen am Dokument, deshalb
+// funktioniert das auch fuer Zeilen, die erst spaeter hinzukommen.
+(function () {
+  var KEINE_TREFFER = "{{ _('Keine Treffer')|escapejs }}";
+  var warten = null;
+
+  function teile(eingabe) {
+    var huelle = eingabe.closest(".produktsuche");
+    return {
+      ziel: document.getElementById(eingabe.dataset.ziel),
+      liste: huelle.querySelector(".produktsuche-treffer"),
+      preisfeld: eingabe.closest("tr") && eingabe.closest("tr").querySelector("input[name$='-einzelpreis']")
+    };
+  }
+
+  function schliessen(liste) { liste.hidden = true; liste.innerHTML = ""; }
+
+  function waehlen(eingabe, eintrag) {
+    var t = teile(eingabe);
+    t.ziel.value = eintrag.dataset.id;
+    eingabe.value = eintrag.dataset.text;
+    if (t.preisfeld) { t.preisfeld.placeholder = eintrag.dataset.preis + " VND"; }
+    schliessen(t.liste);
+  }
+
+  function anzeigen(eingabe, treffer) {
+    var liste = teile(eingabe).liste;
+    liste.innerHTML = "";
+    if (!treffer.length) {
+      var leer = document.createElement("li");
+      leer.className = "leise";
+      leer.textContent = KEINE_TREFFER;
+      liste.appendChild(leer);
+    }
+    treffer.forEach(function (t) {
+      var li = document.createElement("li");
+      li.className = "treffer";
+      li.dataset.id = t.id;
+      li.dataset.text = t.text;
+      li.dataset.preis = t.preis;
+      li.textContent = t.text;
+      var preis = document.createElement("span");
+      preis.className = "leise";
+      preis.textContent = t.preis + " VND";
+      li.appendChild(preis);
+      liste.appendChild(li);
+    });
+    liste.hidden = false;
+  }
+
+  document.addEventListener("input", function (e) {
+    var eingabe = e.target;
+    if (!eingabe.matches("input[data-produktsuche]")) { return; }
+    teile(eingabe).ziel.value = "";
+    clearTimeout(warten);
+    var suche = eingabe.value.trim();
+    if (suche.length < 2) { schliessen(teile(eingabe).liste); return; }
+    warten = setTimeout(function () {
+      fetch(eingabe.dataset.produktsuche + "?q=" + encodeURIComponent(suche))
+        .then(function (antwort) { return antwort.json(); })
+        .then(function (daten) {
+          if (eingabe.value.trim() === suche) { anzeigen(eingabe, daten.treffer); }
+        });
+    }, 200);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var eingabe = e.target;
+    if (!eingabe.matches("input[data-produktsuche]")) { return; }
+    var liste = teile(eingabe).liste;
+    if (liste.hidden) { return; }
+    var eintraege = Array.prototype.slice.call(liste.querySelectorAll("li.treffer"));
+    var aktiv = liste.querySelector("li.aktiv");
+    var pos = eintraege.indexOf(aktiv);
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (aktiv) { aktiv.classList.remove("aktiv"); }
+      pos = e.key === "ArrowDown" ? Math.min(pos + 1, eintraege.length - 1) : Math.max(pos - 1, 0);
+      if (eintraege[pos]) { eintraege[pos].classList.add("aktiv"); eintraege[pos].scrollIntoView({block: "nearest"}); }
+    } else if (e.key === "Enter" && aktiv) {
+      e.preventDefault();
+      waehlen(eingabe, aktiv);
+    } else if (e.key === "Escape") {
+      schliessen(liste);
+    }
+  });
+
+  // mousedown statt click: so greift die Auswahl, bevor das Feld den Fokus verliert.
+  document.addEventListener("mousedown", function (e) {
+    var eintrag = e.target.closest(".produktsuche-treffer li.treffer");
+    if (eintrag) {
+      e.preventDefault();
+      waehlen(eintrag.closest(".produktsuche").querySelector("input[data-produktsuche]"), eintrag);
+      return;
+    }
+    document.querySelectorAll(".produktsuche-treffer").forEach(function (liste) {
+      if (!liste.contains(e.target)) { schliessen(liste); }
+    });
+  });
+})();
+</script>
+
+<style>
+  .produktsuche { position: relative; }
+  .produktsuche-treffer {
+    position: absolute; z-index: 20; left: 0; right: 0; top: 100%;
+    margin: 2px 0 0; padding: 4px 0; list-style: none;
+    max-height: 320px; overflow-y: auto;
+    background: #fff; border: 1px solid var(--rand); border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+  .produktsuche-treffer li { padding: 7px 10px; font-size: 0.92em; }
+  .produktsuche-treffer li.treffer { cursor: pointer; display: flex; justify-content: space-between; gap: 12px; }
+  .produktsuche-treffer li.treffer:hover, .produktsuche-treffer li.aktiv { background: #eef4f4; }
+</style>
+{% if ist_neu %}{{ kunden_bestellart|json_script:"kunden-bestellart" }}{% endif %}
+<script>
+// Neue Bestellung: Mit der Kundenauswahl die Standard-Bestellart des Kunden
+// vorauswählen. Danach bleibt die Bestellart von Hand änderbar.
+(function () {
+  var daten = document.getElementById("kunden-bestellart");
+  var kunde = document.getElementById("id_kunde");
+  var art = document.getElementById("id_art");
+  if (!daten || !kunde || !art) return;
+  var bestellart = JSON.parse(daten.textContent);
+  kunde.addEventListener("change", function () {
+    var wert = bestellart[kunde.value];
+    if (wert && art.value !== wert) {
+      art.value = wert;
+      art.dispatchEvent(new Event("change"));
+    }
+  });
+})();
+</script>
+<script>
+// Bestellart umschalten: Kennzeichen und Erklärung oben passend einblenden.
+(function () {
+  var auswahl = document.getElementById("id_art");
+  if (!auswahl) return;
+  auswahl.addEventListener("change", function () {
+    document.querySelectorAll("[data-art]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-art") !== auswahl.value;
+    });
+  });
+})();
+</script>
+{% endblock %}

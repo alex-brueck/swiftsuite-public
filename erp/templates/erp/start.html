@@ -1,0 +1,125 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n static %}{% get_current_language as aktive_sprache %}
+{% block titel %}Swiftsuite{% endblock %}
+
+{% block kopf %}{% if user.is_authenticated %}{{ block.super }}{% endif %}{% endblock %}
+{% block marke %}{% endblock %}
+
+{% block inhalt %}
+<style>
+.start { max-width: 1000px; margin: 0 auto; padding: 18px 0 30px; }
+.start-logo { display: block; margin: 8px auto 26px; width: min(520px, 88%); height: auto; }
+.start-gruss { text-align: center; color: var(--text-leise); margin: -10px 0 26px; font-size: 14px; }
+
+/* Anmeldung */
+.anmeldung { max-width: 400px; margin: 0 auto; padding: 24px 26px 22px; }
+.anmeldung h1 { font-size: 18px; margin-bottom: 4px; }
+.anmeldung .feldgruppe + .feldgruppe { margin-top: 14px; }
+.anmeldung .knopf.haupt { width: 100%; min-height: 44px; font-size: 14px; margin-top: 20px; }
+.sprachleiste { display: flex; justify-content: center; gap: 6px; margin: 0 0 22px; flex-wrap: wrap; }
+.sprachleiste button { min-height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--rand-stark); background: var(--flaeche); font: inherit; font-size: 13px; color: var(--text-mittel); cursor: pointer; }
+.sprachleiste button[aria-pressed="true"] { background: var(--akzent); border-color: var(--akzent); color: #fff; font-weight: 600; }
+
+/* Kacheln */
+.kacheln { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.kachel { grid-column: span 2; display: flex; gap: 14px; align-items: flex-start; padding: 18px; min-height: 128px;
+  background: var(--flaeche); border: 1px solid var(--rand); border-radius: 12px; text-decoration: none; color: var(--text);
+  transition: border-color .12s, box-shadow .12s, transform .12s; }
+.kachel.gross { grid-column: span 3; }
+.kachel.voll { grid-column: 1 / -1; min-height: 0; }
+.kachel:hover { border-color: var(--akzent); box-shadow: 0 4px 14px rgba(16, 65, 108, .10); transform: translateY(-1px); color: var(--text); }
+.kachel:focus-visible { outline: 3px solid var(--tuerkis); outline-offset: 2px; }
+.kachel-symbol { flex: none; width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: var(--akzent-hell); color: var(--akzent); }
+.kachel.gross .kachel-symbol { background: var(--akzent); color: #fff; }
+.kachel-symbol svg { width: 24px; height: 24px; }
+.kachel-titel { font-size: 15.5px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.3; }
+.kachel-zusatz { display: inline-block; margin-top: 4px; padding: 2px 9px; border-radius: 10px; font-size: 12px; font-weight: 600; background: var(--tuerkis-hell); color: var(--tuerkis-dunkel); }
+.kachel-text { margin-top: 7px; font-size: 12.5px; color: var(--text-leise); line-height: 1.45; }
+.kachel-nr { color: var(--text-leise); font-weight: 600; margin-right: 4px; }
+.start-zahlen { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; font-size: 13px; color: var(--text-leise); }
+.start-zahlen a { text-decoration: none; }
+.start-zahlen strong { color: var(--text); }
+@media (max-width: 760px) {
+  .kacheln { grid-template-columns: 1fr; }
+  .kachel, .kachel.gross, .kachel.voll { grid-column: auto; min-height: 0; }
+}
+</style>
+
+<div class="start">
+  <img class="start-logo" src="{% static 'erp/swiftsuite-logo.png' %}" alt="Swiftsuite – Lean ERP Software" width="1167" height="286">
+
+  {% if not user.is_authenticated %}
+
+    <form class="sprachleiste" action="{% url 'set_language' %}" method="post" aria-label="{% translate 'Sprache' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      {% for code, bezeichnung in sprachen %}
+        <button type="submit" name="language" value="{{ code }}" aria-pressed="{% if code == aktive_sprache %}true{% else %}false{% endif %}" lang="{{ code }}">{{ bezeichnung }}</button>
+      {% endfor %}
+    </form>
+
+    <section class="karte anmeldung">
+      <h1>{% translate "Anmelden" %}</h1>
+      <p class="klein leise" style="margin: 0 0 18px">{% translate "Bitte mit Benutzername und Passwort anmelden." %}</p>
+
+      {% if form.non_field_errors %}
+        <div class="hinweis fehler">{% translate "Benutzername oder Passwort ist falsch." %}</div>
+      {% endif %}
+      {% if ohne_benutzer %}
+        <div class="hinweis warnung">
+          {% blocktranslate %}Es ist noch kein Benutzer angelegt. Im Projektordner einmalig <code>python manage.py createsuperuser</code> ausführen.{% endblocktranslate %}
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'erp:start' %}">
+        {% csrf_token %}
+        {% if weiter %}<input type="hidden" name="next" value="{{ weiter }}">{% endif %}
+        {% for feld in form %}
+          <div class="feldgruppe">
+            <label for="{{ feld.id_for_label }}">{{ feld.label }}</label>
+            {{ feld }}
+          </div>
+        {% endfor %}
+        <button type="submit" class="knopf haupt">{% translate "Anmelden" %}</button>
+      </form>
+    </section>
+
+  {% else %}
+
+    <p class="start-gruss">{% blocktranslate with name=user.get_username %}Angemeldet als {{ name }}. Was steht an?{% endblocktranslate %}</p>
+
+    <nav class="kacheln" aria-label="{% translate 'Wichtigste Vorgänge' %}">
+      {% for kachel in kacheln %}
+        <a class="kachel{% if kachel.haupt %} gross{% endif %}{% if kachel.voll %} voll{% endif %}" href="{{ kachel.url }}">
+          <span class="kachel-symbol" aria-hidden="true">
+            {% if kachel.symbol == "lager" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+            {% elif kachel.symbol == "strecke" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h11v9H2zM13 10h4l4 3v3h-8"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            {% elif kachel.symbol == "zahlung" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9.5v5M18 9.5v5"/></svg>
+            {% elif kachel.symbol == "bericht" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15v3M11 11v7M15 13v5M19 7v11"/></svg>
+            {% elif kachel.symbol == "produkt" %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+            {% else %}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg>
+            {% endif %}
+          </span>
+          <span>
+            <span class="kachel-titel"><span class="kachel-nr">{{ kachel.nr }}.</span>{{ kachel.titel }}</span><br>
+            {% if kachel.zusatz %}<span class="kachel-zusatz">{{ kachel.zusatz }}</span>{% endif %}
+            <span class="kachel-text" style="display: block">{{ kachel.text }}</span>
+          </span>
+        </a>
+      {% endfor %}
+    </nav>
+
+    <div class="start-zahlen">
+      <a href="{% url 'erp:lieferungen' %}">{% translate "Offene Entwürfe" %}: <strong class="zahl">{{ anzahl_entwuerfe|anzahl }}</strong></a>
+      <a href="{% url 'erp:zahlungen' %}">{% translate "Offene Forderungen" %}: <strong class="zahl">{{ offene_forderungen|geld:"VND" }} VND</strong></a>
+    </div>
+
+  {% endif %}
+</div>
+{% endblock %}

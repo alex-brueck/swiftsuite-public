@@ -1,0 +1,65 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Rechnungen" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Rechnungen" %}</h1>
+    <p>{% translate "Rechnungen entstehen bei der Freigabe einer Lieferung und werden nicht mehr verändert." %}</p>
+  </div>
+</div>
+
+<div class="kennzahlen">
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Offene Forderungen" %}</div>
+    <div class="wert zahl">{{ offene_forderungen|geld:"VND" }} <span class="einheit">VND</span></div>
+  </div>
+</div>
+
+<section class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Rechnung" %}</th>
+          <th scope="col">{% translate "Datum" %}</th>
+          <th scope="col">{% translate "Kunde" %}</th>
+          <th scope="col" class="rechts">{% translate "Gesamt" %}</th>
+          <th scope="col" class="rechts">{% translate "Offen" %}</th>
+          <th scope="col">{% translate "Fällig" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for rechnung in rechnungen %}
+          <tr>
+            <td>
+              <a href="{% url 'erp:rechnung_detail' rechnung.pk %}" class="fett zahl">{{ rechnung.rechnung_nr }}</a>
+              <div class="klein leise">{% blocktranslate with nummer=rechnung.lieferung.lieferung_nr %}zu {{ nummer }}{% endblocktranslate %}</div>
+            </td>
+            <td class="zahl leise">{{ rechnung.rechnungsdatum|date:"d.m.Y" }}</td>
+            <td>{{ rechnung.empfaenger_name }}</td>
+            <td class="rechts zahl fett">{{ rechnung.gesamtbetrag|geld:rechnung.waehrung }}</td>
+            <td class="rechts zahl">{{ rechnung.offener_betrag|geld:rechnung.waehrung }}</td>
+            <td class="zahl leise">{{ rechnung.faelligkeitsdatum|date:"d.m.Y" }}</td>
+            <td>
+              {% if rechnung.ist_ueberfaellig %}
+                <span class="status ueberfaellig">{% translate "überfällig" %}</span>
+              {% elif rechnung.zahlungsstatus == "bezahlt" %}
+                <span class="status bezahlt">{% translate "bezahlt" %}</span>
+              {% elif rechnung.zahlungsstatus == "teilweise" %}
+                <span class="status offen">{% translate "teilweise" %}</span>
+              {% else %}
+                <span class="status offen">{% translate "offen" %}</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="leise">{% translate "Noch keine Rechnungen. Sie entstehen bei der Freigabe einer Lieferung." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,219 @@
+{% load erp_format i18n static %}{% get_current_language as aktive_sprache %}<!doctype html>
+<html lang="{{ aktive_sprache }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titel %}Swiftsuite{% endblock %}</title>
+<link rel="icon" type="image/png" href="{% static 'erp/swiftsuite-icon-180.png' %}">
+<link rel="apple-touch-icon" href="{% static 'erp/swiftsuite-icon-180.png' %}">
+<style>
+/* Die Gestaltung steht absichtlich in einer Datei und braucht keine
+   Schriften aus dem Internet. So funktioniert die App auch offline. */
+:root {
+  --grund: #f5f6f7;
+  --flaeche: #ffffff;
+  --rand: #e2e6e5;
+  --rand-stark: #d6dbda;
+  --text: #16211f;
+  --text-mittel: #3e4a47;
+  --text-leise: #5b6764;
+  /* Farben aus dem Swiftsuite-Logo: Dunkelblau und Türkis. Die Verwaltung
+     (templates/admin/base_site.html) verwendet dieselben Werte. */
+  --akzent: #10416c;
+  --akzent-dunkel: #0a2c4b;
+  --akzent-hell: #e8eff6;
+  --tuerkis: #20b2bf;
+  --tuerkis-dunkel: #157f89;
+  --tuerkis-hell: #e3f5f7;
+  --warn-text: #6b4600;
+  --warn-flaeche: #fdf3dc;
+  --warn-rand: #ebd9a8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+a { color: var(--akzent); }
+a:hover { color: var(--akzent-dunkel); }
+h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.015em; margin: 0; }
+h2 { font-size: 15px; font-weight: 600; margin: 0; }
+
+.kopf {
+  background: var(--flaeche);
+  border-bottom: 1px solid var(--rand);
+  padding: 10px 20px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+}
+.marke { display: flex; align-items: center; text-decoration: none; margin-right: 6px; }
+.marke img { height: 38px; width: auto; display: block; }
+.kopf-trenner { width: 1px; align-self: stretch; background: var(--rand); }
+.benutzer { display: flex; align-items: center; gap: 8px; }
+.benutzer form { margin: 0; }
+.knopf-text { background: none; border: 0; padding: 0; font: inherit; font-size: 12.5px; color: var(--akzent); cursor: pointer; text-decoration: underline; }
+.navi { display: flex; flex-wrap: wrap; gap: 2px; flex: 1 1 auto; }
+.navi a { min-height: 36px; padding: 0 12px; border-radius: 8px; display: inline-flex; align-items: center; text-decoration: none; color: var(--text-mittel); font-weight: 500; }
+.navi a:hover { background: var(--grund); }
+.navi a.aktiv { background: var(--akzent-hell); color: var(--akzent-dunkel); font-weight: 600; }
+.kopf-rechts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12.5px; color: var(--text-leise); }
+
+.inhalt { max-width: 1240px; margin: 0 auto; padding: 20px; }
+.seitenkopf { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.seitenkopf p { margin: 5px 0 0; font-size: 13px; color: var(--text-leise); }
+
+.karte { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px; }
+.karte-polster { padding: 16px 18px; }
+.karte + .karte { margin-top: 16px; }
+
+.kennzahlen { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.kennzahl { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px; padding: 14px 16px; }
+.kennzahl .bezeichnung { font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--text-leise); }
+.kennzahl .wert { margin-top: 7px; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.kennzahl .wert .einheit { font-size: 13px; font-weight: 600; color: var(--text-leise); }
+.kennzahl.warnend .wert { color: #8a5a00; }
+
+table.liste { width: 100%; border-collapse: collapse; }
+.tabellenrahmen { overflow-x: auto; }
+table.liste th {
+  text-align: left; padding: 10px 14px; background: #fafbfb;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase;
+  color: var(--text-leise); border-bottom: 1px solid var(--rand); white-space: nowrap;
+}
+table.liste th.rechts { text-align: right; }
+table.liste td { padding: 11px 14px; border-bottom: 1px solid #eef1f0; vertical-align: top; }
+table.liste tr:last-child td { border-bottom: 0; }
+.rechts { text-align: right; }
+.zahl { font-variant-numeric: tabular-nums; }
+.leise { color: var(--text-leise); }
+.klein { font-size: 12px; }
+.fett { font-weight: 600; }
+
+.marke-pille, .status { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: 500; background: #f0f2f2; color: var(--text-mittel); }
+.status.entwurf { background: #f0f2f2; color: var(--text-mittel); font-weight: 600; }
+.status.freigegeben { background: var(--akzent-hell); color: var(--akzent-dunkel); font-weight: 600; }
+.status.offen { background: var(--warn-flaeche); color: var(--warn-text); font-weight: 600; }
+.status.bezahlt { background: var(--akzent-hell); color: var(--akzent-dunkel); font-weight: 600; }
+.status.ueberfaellig { background: #fae6e2; color: #7a2f1d; font-weight: 600; }
+.status.guthaben { background: var(--tuerkis-hell); color: var(--tuerkis-dunkel); font-weight: 600; }
+.status.beschaffung { background: var(--tuerkis-hell); color: var(--tuerkis-dunkel); font-weight: 600; }
+.warnzahl { display: inline-block; padding: 3px 8px; border-radius: 6px; background: var(--warn-flaeche); color: var(--warn-text); font-weight: 700; }
+
+.knopf, button.knopf, a.knopf {
+  min-height: 38px; padding: 0 15px; border-radius: 8px; border: 1px solid var(--rand-stark);
+  background: var(--flaeche); color: var(--text); font: inherit; font-size: 13px; font-weight: 500;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  text-decoration: none;
+}
+.knopf:hover { background: var(--grund); }
+.knopf.haupt { background: var(--akzent); border-color: var(--akzent); color: #fff; font-weight: 600; }
+.knopf.haupt:hover { background: var(--akzent-dunkel); color: #fff; }
+.knopf:disabled { opacity: 0.5; cursor: not-allowed; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.hinweis { border-radius: 10px; padding: 12px 15px; margin-bottom: 16px; font-size: 13px; line-height: 1.55; border: 1px solid; }
+.hinweis.warnung { background: var(--warn-flaeche); border-color: var(--warn-rand); color: var(--warn-text); }
+.hinweis.erfolg { background: var(--akzent-hell); border-color: #b6c9dc; color: var(--akzent-dunkel); }
+.hinweis.fehler { background: #fae6e2; border-color: #eec4ba; color: #7a2f1d; }
+.hinweis.info { background: var(--flaeche); border-color: var(--rand); color: var(--text-mittel); }
+
+.feld { width: 100%; min-height: 38px; padding: 7px 10px; border: 1px solid var(--rand-stark); border-radius: 8px; background: var(--flaeche); font: inherit; font-size: 13px; color: var(--text); }
+.feld-klein { max-width: 130px; }
+.feldgruppe { display: flex; flex-direction: column; gap: 5px; }
+.feldgruppe label { font-size: 12px; font-weight: 600; color: var(--text-mittel); }
+.feldgruppe .hilfe { font-size: 11.5px; color: var(--text-leise); }
+.feldgruppe .fehler { font-size: 12px; color: #7a2f1d; }
+.raster2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.filterzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 12px 14px; border-bottom: 1px solid var(--rand); }
+.spalten { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.spalte-breit { flex: 999 1 540px; min-width: 0; }
+.spalte-schmal { flex: 1 1 290px; min-width: 260px; }
+.summenzeile { display: flex; justify-content: space-between; gap: 14px; padding: 4px 0; }
+.summenzeile.gesamt { font-size: 16px; font-weight: 700; border-top: 2px solid var(--text); margin-top: 7px; padding-top: 9px; }
+
+@media (max-width: 640px) {
+  .kopf { padding: 10px 14px; }
+  .inhalt { padding: 14px; }
+  .navi a { padding: 0 10px; }
+}
+</style>
+</head>
+<body>
+
+{% block kopf %}
+<header class="kopf">
+  {% block marke %}
+  <a class="marke" href="{% url 'erp:start' %}" title="{% translate 'Zum Hauptmenü' %}">
+    <img src="{% static 'erp/swiftsuite-logo.png' %}" alt="Swiftsuite" width="156" height="38">
+  </a>
+  {% endblock %}
+
+  <nav class="navi" aria-label="{% translate 'Hauptnavigation' %}">
+    <a href="{% url 'erp:start' %}" {% if bereich == 'start' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Start" %}</a>
+    <a href="{% url 'erp:produkte' %}" {% if bereich == 'produkte' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Produkte" %}</a>
+    <a href="{% url 'erp:bewegungen' %}" {% if bereich == 'bewegungen' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Bewegungen" %}</a>
+    <a href="{% url 'erp:lieferungen' %}" {% if bereich == 'lieferungen' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Lieferungen" %}</a>
+    <a href="{% url 'erp:rechnungen' %}" {% if bereich == 'rechnungen' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Rechnungen" %}</a>
+    <a href="{% url 'erp:zahlungen' %}" {% if bereich == 'zahlungen' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Zahlungen" %}</a>
+    <a href="{% url 'erp:konten' %}" {% if bereich == 'konten' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Kundenkonten" %}</a>
+    <a href="{% url 'erp:berichte' %}" {% if bereich == 'berichte' %}class="aktiv" aria-current="page"{% endif %}>{% translate "Berichte" %}</a>
+    <a href="/admin/">{% translate "Verwaltung" %}</a>
+  </nav>
+
+  <div class="kopf-rechts">
+    <form action="{% url 'set_language' %}" method="post" style="display: flex; align-items: center; gap: 6px">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <label for="sprachwahl" class="klein">{% translate "Sprache" %}</label>
+      <select id="sprachwahl" name="language" class="feld" style="min-height: 32px; width: auto" onchange="this.form.submit()">
+        {% for code, bezeichnung in sprachen %}
+          <option value="{{ code }}" {% if code == aktive_sprache %}selected{% endif %}>{{ bezeichnung }}</option>
+        {% endfor %}
+      </select>
+      <noscript><button type="submit" class="knopf" style="min-height: 32px">{% translate "Wechseln" %}</button></noscript>
+    </form>
+    {% if lagerorte %}
+      <form method="get" action="" style="display: flex; align-items: center; gap: 6px">
+        <label for="lagerwahl" class="klein">{% translate "Lager" %}</label>
+        <select id="lagerwahl" name="lager" class="feld" style="min-height: 32px; width: auto" onchange="this.form.submit()">
+          {% for ort in lagerorte %}
+            <option value="{{ ort.lager_id }}" {% if aktives_lager and ort.pk == aktives_lager.pk %}selected{% endif %}>{{ ort.lager_id }}</option>
+          {% endfor %}
+        </select>
+      </form>
+    {% endif %}
+    {% if aktueller_kurs %}
+      <span>1 EUR = {{ aktueller_kurs.kurs|kurs }} VND</span>
+    {% else %}
+      <span style="color: #8a5a00; font-weight: 600">{% translate "Kein Wechselkurs erfasst" %}</span>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <span class="kopf-trenner" aria-hidden="true"></span>
+      <div class="benutzer">
+        <span>{{ user.get_username }}</span>
+        <form method="post" action="{% url 'abmelden' %}">
+          {% csrf_token %}
+          <button type="submit" class="knopf-text">{% translate "Abmelden" %}</button>
+        </form>
+      </div>
+    {% endif %}
+  </div>
+</header>
+{% endblock %}
+
+<main class="inhalt">
+  {% if messages %}
+    {% for nachricht in messages %}
+      <div class="hinweis {% if nachricht.level_tag == 'success' %}erfolg{% elif nachricht.level_tag == 'error' %}fehler{% elif nachricht.level_tag == 'warning' %}warnung{% else %}info{% endif %}">{{ nachricht }}</div>
+    {% endfor %}
+  {% endif %}
+
+  {% block inhalt %}{% endblock %}
+</main>
+
+</body>
+</html>

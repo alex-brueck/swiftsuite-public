@@ -1,0 +1,59 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+{% block hinweis_produktfilter %}{% include "erp/_hinweis_belegebene.html" %}{% endblock %}
+
+{% block bericht %}
+<div class="kennzahlen">
+  <a class="kennzahl {% if summen.ueberfaellig %}warnend{% endif %}" style="text-decoration: none; color: inherit" href="?{{ filter_qs }}&amp;nur=ueberfaellig">
+    <div class="bezeichnung">{% translate "Überfällig" %}</div><div class="wert zahl">{{ summen.ueberfaellig|anzahl }}</div>
+  </a>
+  <a class="kennzahl" style="text-decoration: none; color: inherit" href="?{{ filter_qs }}&amp;nur=aktiv">
+    <div class="bezeichnung">{% translate "Regelmäßig" %}</div><div class="wert zahl">{{ summen.aktiv|anzahl }}</div>
+  </a>
+  <a class="kennzahl" style="text-decoration: none; color: inherit" href="?{{ filter_qs }}&amp;nur=einmalig">
+    <div class="bezeichnung">{% translate "Einmalig" %}</div><div class="wert zahl">{{ summen.einmalig|anzahl }}</div>
+  </a>
+  <a class="kennzahl" style="text-decoration: none; color: inherit" href="?{{ filter_qs }}&amp;nur=inaktiv">
+    <div class="bezeichnung">{% translate "Inaktiv (über 1 Jahr)" %}</div><div class="wert zahl">{{ summen.inaktiv|anzahl }}</div>
+  </a>
+</div>
+<div class="hinweis info klein">
+  {% blocktranslate with tag=summen.bezug|datum %}„Überfällig“: mindestens drei Bestelltage im Zeitraum, und seit der letzten Bestellung ist mehr als das 1,5-Fache des üblichen Abstands vergangen (Bezugstag {{ tag }}: letzter Verkauf im Datenbestand). Kunden ohne Bestellung seit über einem Jahr stehen unter „Inaktiv“. Mehrere Bestellungen am selben Tag zählen als ein Bestelltag. Tipp: einen langen Zeitraum wählen, z. B. „Letzte 12 Monate“ oder „Gesamter Zeitraum“.{% endblocktranslate %}
+  {% if nur %}<a href="?{{ filter_qs }}">{% translate "Alle zeigen" %}</a>{% endif %}
+</div>
+
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>{% translate "Kunde" %}</th><th>{% translate "Status" %}</th>
+        <th class="rechts">{% translate "Bestellungen" %}</th><th class="rechts">{% translate "Umsatz netto" %}</th>
+        <th class="rechts">{% translate "Erste Bestellung" %}</th><th class="rechts">{% translate "Letzte Bestellung" %}</th>
+        <th class="rechts">{% translate "Ø Abstand (Tage)" %}</th><th class="rechts">{% translate "Tage seit letzter" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for z in seite %}
+          <tr>
+            <td>{{ z.name }}<div class="klein leise">{{ z.kundennummer }}</div></td>
+            <td><span class="status {% if z.status == 'ueberfaellig' %}ueberfaellig{% elif z.status == 'aktiv' %}bezahlt{% else %}einmalig{% endif %}">{{ z.statusname }}</span>
+              {% if z.faellig_seit %}<div class="klein leise">{% blocktranslate with tage=z.faellig_seit %}seit {{ tage }} Tagen fällig{% endblocktranslate %}</div>{% endif %}</td>
+            <td class="rechts zahl">{{ z.bestellungen|anzahl }}</td>
+            <td class="rechts zahl">{{ z.umsatz|geld:"VND" }}</td>
+            <td class="rechts zahl">{{ z.erste|datum }}</td>
+            <td class="rechts zahl">{{ z.letzte|datum }}</td>
+            <td class="rechts zahl">{{ z.schnitt_tage|anzahl }}</td>
+            <td class="rechts zahl fett">{{ z.seit|anzahl }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="leise">{% translate "Keine Verkäufe für diese Filter." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include "erp/_seitenleiste.html" %}
+</div>
+{% endblock %}

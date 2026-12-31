@@ -1,0 +1,73 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+{% block hinweis_produktfilter %}{% include "erp/_hinweis_belegebene.html" %}{% endblock %}
+
+{% block bericht %}
+<div class="umschalter">
+  <span class="leise">{% translate "Als verloren gilt ein Kunde nach" %}</span>
+  <span class="gruppe" role="group">
+    {% for wert, name in fenster_auswahl %}<a href="?{{ filter_qs }}{% if wert != 6 %}&amp;fenster={{ wert }}{% endif %}" class="{% if fenster == wert %}aktiv{% endif %}">{{ name }}</a>{% endfor %}
+  </span>
+  <span class="leise">{% translate "ohne Kauf" %}</span>
+</div>
+<div class="hinweis info klein">
+  {% blocktranslate with fenster=fenster %}Neu: erster Kauf überhaupt in diesem Monat. Wiederkehrend: Kauf in diesem Monat und auch in den {{ fenster }} Monaten davor. Reaktiviert: hat früher gekauft, dann {{ fenster }} Monate nicht. Verloren: letzter Kauf genau {{ fenster }} Monate zuvor, seitdem keiner.{% endblocktranslate %}
+</div>
+
+{% include "erp/_diagramm.html" %}
+
+<h2 class="unterueberschrift">{% translate "Je Monat" %}</h2>
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>{% translate "Monat" %}</th><th class="rechts">{% translate "Aktive Kunden" %}</th>
+        <th class="rechts">{% translate "Neu" %}</th><th class="rechts">{% translate "Wiederkehrend" %}</th>
+        <th class="rechts">{% translate "Reaktiviert" %}</th><th class="rechts">{% translate "Verloren" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for z in zeilen reversed %}
+          <tr>
+            <td class="zahl">{{ z.monat|date:"m/Y" }}</td>
+            <td class="rechts zahl fett">{{ z.aktiv }}</td>
+            <td class="rechts zahl">{{ z.neu }}</td>
+            <td class="rechts zahl">{{ z.wiederkehrend }}</td>
+            <td class="rechts zahl">{{ z.reaktiviert }}</td>
+            <td class="rechts zahl">{{ z.verloren }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="leise">{% translate "Keine Verkäufe für diese Filter." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if kohorten %}
+<h2 class="unterueberschrift">{% translate "Kohorten nach Jahr des Erstkaufs" %}</h2>
+<p class="klein leise" style="margin: -4px 0 10px">{% translate "Wie viele Kunden eines Erstkauf-Jahrgangs in den Folgejahren noch gekauft haben." %}</p>
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>{% translate "Erstkauf" %}</th><th class="rechts">{% translate "Kunden" %}</th>
+        {% for j in jahre %}<th class="rechts">{{ j }}</th>{% endfor %}
+      </tr></thead>
+      <tbody>
+        {% for k in kohorten %}
+          <tr>
+            <td class="zahl">{{ k.jahr }}</td>
+            <td class="rechts zahl leise">{{ k.groesse }}</td>
+            {% for w in k.werte %}<td class="rechts zahl">{% if w is None %}<span class="leise">·</span>{% else %}{{ w }}{% endif %}</td>{% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+{% endblock %}

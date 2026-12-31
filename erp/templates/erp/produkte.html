@@ -1,0 +1,132 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}{% get_current_language as aktive_sprache %}
+{% block titel %}{% translate "Produkte und Bestand" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Produkte und Bestand" %}</h1>
+    <p>
+      {% if aktives_lager %}{% blocktranslate with kennung=aktives_lager.lager_id name=aktives_lager.name %}Lager {{ kennung }} · {{ name }}{% endblocktranslate %}{% else %}{% translate "Kein Lager angelegt" %}{% endif %}
+    </p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="/admin/erp/produkt/add/">{% translate "Neues Produkt" %}</a>
+    <a class="knopf haupt" href="{% url 'erp:lieferung_neu' %}?art=lager">{% translate "Neue Bestellung (Lagerware)" %}</a>
+  </div>
+</div>
+
+<div class="kennzahlen">
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Aktive Artikel" %}</div>
+    <div class="wert zahl">{{ anzahl_aktiv|anzahl }}</div>
+  </div>
+  <div class="kennzahl {% if anzahl_knapp %}warnend{% endif %}">
+    <div class="bezeichnung">{% translate "Unter Mindestbestand" %}</div>
+    <div class="wert zahl">{{ anzahl_knapp|anzahl }}</div>
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Offene Entwürfe" %}</div>
+    <div class="wert zahl">{{ anzahl_entwuerfe|anzahl }}</div>
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Offene Forderungen" %}</div>
+    <div class="wert zahl">{{ offene_forderungen|geld:"VND" }} <span class="einheit">VND</span></div>
+  </div>
+</div>
+
+{% if anzahl_knapp %}
+  <div class="hinweis warnung">
+    <strong>{% blocktranslate with anzahl=anzahl_knapp %}{{ anzahl }} Artikel unter Mindestbestand.{% endblocktranslate %}</strong>
+    {% translate "Vor der nächsten Lieferfreigabe prüfen, sonst reicht der Bestand nicht." %}
+    {% if not nur_knapp %}<a href="?knapp=1">{% translate "Nur diese anzeigen" %}</a>{% endif %}
+  </div>
+{% endif %}
+
+{% if not aktives_lager %}
+  <div class="hinweis warnung">
+    {% blocktranslate %}Es ist noch kein Lagerort angelegt. Lege in der Verwaltung mindestens ein Lager an und markiere es als Standard-Ausgangslager, oder führe <code>python manage.py demodaten</code> aus.{% endblocktranslate %}
+  </div>
+{% endif %}
+
+<section class="karte" aria-label="{% translate 'Produktliste' %}">
+  <form class="filterzeile" method="get" action="">
+    <input type="search" name="q" value="{{ suche }}" placeholder="{% translate 'Name, Marke, SKU oder Code suchen' %}" class="feld" style="max-width: 280px">
+    <select name="kategorie" class="feld" style="width: auto">
+      <option value="">{% translate "Alle Kategorien" %}</option>
+      {% for haupt, unter in kategoriebaum %}
+        <optgroup label="{{ haupt|kategoriename:aktive_sprache }}">
+          <option value="{{ haupt.code }}" {% if kategorie == haupt.code %}selected{% endif %}>{{ haupt|kategoriename:aktive_sprache }} – {% translate "alle" %}</option>
+          {% for u in unter %}
+            <option value="{{ u.code }}" {% if kategorie == u.code %}selected{% endif %}>{{ u|kategoriename:aktive_sprache }}</option>
+          {% endfor %}
+        </optgroup>
+      {% endfor %}
+    </select>
+    <label class="klein" style="display: inline-flex; align-items: center; gap: 6px">
+      <input type="checkbox" name="knapp" value="1" {% if nur_knapp %}checked{% endif %}> {% translate "nur unter Mindestbestand" %}
+    </label>
+    <label class="klein" style="display: inline-flex; align-items: center; gap: 6px">
+      <input type="checkbox" name="alle" value="1" {% if alle_zeigen %}checked{% endif %}> {% translate "auch inaktive" %}
+    </label>
+    {% if aktives_lager %}<input type="hidden" name="lager" value="{{ aktives_lager.lager_id }}">{% endif %}
+    <button type="submit" class="knopf">{% translate "Filtern" %}</button>
+  </form>
+
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Artikel" %}</th>
+          <th scope="col">{% translate "SKU" %}</th>
+          <th scope="col">{% translate "Kategorie" %}</th>
+          <th scope="col" class="rechts">{% translate "Bestand" %}</th>
+          <th scope="col" class="rechts">{% translate "Mindest" %}</th>
+          <th scope="col" class="rechts">{% translate "EK EUR" %}</th>
+          <th scope="col" class="rechts" title="{% if aktueller_kurs %}1 EUR = {{ aktueller_kurs.kurs|kurs }} VND ({{ aktueller_kurs.kursdatum|date:'d.m.Y' }}){% endif %}">{% translate "EK VND" %}</th>
+          <th scope="col" class="rechts">{% translate "VK VND" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for produkt in produkte %}
+          <tr>
+            <td>
+              <a href="/admin/erp/produkt/{{ produkt.pk }}/change/" class="fett">{{ produkt|produktname:aktive_sprache }}</a>
+              {% if not produkt.aktiv %}<span class="marke-pille">{% translate "inaktiv" %}</span>{% endif %}
+              <div class="klein leise">{{ produkt|nebenname:aktive_sprache }}</div>
+            </td>
+            <td class="zahl leise">{{ produkt.sku_intern }}{% if produkt.marke %}<div class="klein">{{ produkt.marke }}</div>{% endif %}</td>
+            <td>{% if produkt.kategorie %}<span class="marke-pille" title="{{ produkt.kategorie.hauptkategorie|kategoriename:aktive_sprache }}">{{ produkt.kategorie|kategoriename:aktive_sprache }}</span>{% endif %}</td>
+            <td class="rechts zahl">
+              {% if produkt.bestand_summe < produkt.mindestbestand %}
+                <span class="warnzahl">{{ produkt.bestand_summe|anzahl }}</span>
+              {% else %}
+                <span class="fett">{{ produkt.bestand_summe|anzahl }}</span>
+              {% endif %}
+            </td>
+            <td class="rechts zahl leise">{{ produkt.mindestbestand|anzahl }}</td>
+            <td class="rechts zahl leise">{{ produkt.einkaufspreis_eur|geld:"EUR" }}</td>
+            <td class="rechts zahl leise">{{ produkt.ek_vnd|geld:"VND" }}</td>
+            <td class="rechts zahl fett">{{ produkt.verkaufspreis_vnd|geld:"VND" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="leise">{% translate "Keine Produkte gefunden." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if seite.paginator.num_pages > 1 %}
+  <nav class="karte-polster klein" style="display: flex; gap: 12px; align-items: center; justify-content: center" aria-label="{% translate 'Seiten' %}">
+    {% if seite.has_previous %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}seite={{ seite.previous_page_number }}">← {% translate "Zurück" %}</a>{% endif %}
+    <span class="leise">{% blocktranslate with nummer=seite.number gesamt=seite.paginator.num_pages anzahl=seite.paginator.count %}Seite {{ nummer }} von {{ gesamt }} · {{ anzahl }} Artikel{% endblocktranslate %}</span>
+    {% if seite.has_next %}<a href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}seite={{ seite.next_page_number }}">{% translate "Weiter" %} →</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  <div class="karte-polster" style="background: #fafbfb; border-top: 1px solid var(--rand); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center">
+    <span class="klein leise">{% translate "Der Bestand ist die Summe der Lagerbewegungen und kein Eingabefeld." %}</span>
+    <a href="{% url 'erp:bewegungen' %}" class="klein fett">{% translate "Bewegungen ansehen" %} →</a>
+  </div>
+</section>
+{% endblock %}

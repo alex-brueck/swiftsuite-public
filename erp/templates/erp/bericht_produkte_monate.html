@@ -1,0 +1,66 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+
+{% block bericht %}
+<style>
+.matrix th, .matrix td { padding: 7px 9px !important; font-size: 12.5px; }
+.matrix th:first-child, .matrix td:first-child { position: sticky; left: 0; background: var(--flaeche); z-index: 1; min-width: 240px; max-width: 320px; }
+.matrix thead th:first-child { background: #fafbfb; }
+.matrix tr.summe td { font-weight: 700; border-top: 2px solid var(--text); background: #fafbfb; }
+.matrix td.null { color: #c4cac9; }
+</style>
+
+<div class="umschalter">
+  <span class="gruppe" role="group" aria-label="{% translate 'Ebene' %}">
+    {% for code, name in ebenen %}<a href="?{{ filter_qs }}&amp;ebene={{ code }}{% if wert != 'umsatz' %}&amp;wert={{ wert }}{% endif %}" class="{% if ebene == code %}aktiv{% endif %}">{{ name }}</a>{% endfor %}
+  </span>
+  <span class="gruppe" role="group" aria-label="{% translate 'Wert' %}">
+    {% for code, name in werte_auswahl %}<a href="?{{ filter_qs }}&amp;wert={{ code }}{% if ebene != 'produkt' %}&amp;ebene={{ ebene }}{% endif %}" class="{% if wert == code %}aktiv{% endif %}">{{ name }}</a>{% endfor %}
+  </span>
+  <span class="leise">{% translate "Positionen gibt es aus KiotViet ab 2023." %}</span>
+</div>
+
+{% include "erp/_diagramm.html" %}
+
+<div class="karte" style="margin-top: 16px">
+  <div class="tabellenrahmen">
+    <table class="liste matrix">
+      <thead>
+        <tr>
+          <th>{% for code, name in ebenen %}{% if code == ebene %}{{ name }}{% endif %}{% endfor %}</th>
+          {% for m in monate %}<th class="rechts">{{ m|date:"m/y" }}</th>{% endfor %}
+          <th class="rechts">{% translate "Gesamt" %}</th>
+          <th class="rechts">{% translate "Anteil" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for z in zeilen %}
+          <tr>
+            <td>{{ z.name }}{% if z.code %}<div class="klein leise">{{ z.code }}</div>{% endif %}</td>
+            {% for w in z.werte %}<td class="rechts zahl{% if not w %} null{% endif %}">{% if w %}{% if format == "geld" %}{{ w|geld:"VND" }}{% else %}{{ w|anzahl }}{% endif %}{% else %}·{% endif %}</td>{% endfor %}
+            <td class="rechts zahl fett">{% if format == "geld" %}{{ z.summe|geld:"VND" }}{% else %}{{ z.summe|anzahl }}{% endif %}</td>
+            <td class="rechts zahl">{{ z.anteil|prozent_eins }} %</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="3" class="leise">{% translate "Keine Verkäufe für diese Filter." %}</td></tr>
+        {% endfor %}
+        {% if zeilen %}
+          <tr class="summe">
+            <td>{% translate "Gesamt" %}{% if weitere %}<div class="klein leise" style="font-weight: 400">{% blocktranslate with anzahl=anzahl_zeilen|anzahl %}alle {{ anzahl }} Zeilen{% endblocktranslate %}</div>{% endif %}</td>
+            {% for w in summen %}<td class="rechts zahl">{% if format == "geld" %}{{ w|geld:"VND" }}{% else %}{{ w|anzahl }}{% endif %}</td>{% endfor %}
+            <td class="rechts zahl">{% if format == "geld" %}{{ gesamt|geld:"VND" }}{% else %}{{ gesamt|anzahl }}{% endif %}</td>
+            <td class="rechts zahl">100 %</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+  {% if weitere %}
+    <div class="seitenleiste"><span class="leise">{% blocktranslate with anzahl=weitere|anzahl %}Angezeigt sind die 100 stärksten Zeilen; {{ anzahl }} weitere stehen im Excel-Download.{% endblocktranslate %}</span></div>
+  {% endif %}
+</div>
+{% endblock %}

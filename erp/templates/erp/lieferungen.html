@@ -1,0 +1,60 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Lieferungen" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Lieferungen" %}</h1>
+    <p>{% translate "Entwürfe lassen sich ändern. Freigegebene Lieferungen sind gesperrt." %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="{% url 'erp:lieferung_neu' %}?art=kundenbezogen">{% translate "Neue Bestellung (Kundenbezogene Beschaffung)" %}</a>
+    <a class="knopf haupt" href="{% url 'erp:lieferung_neu' %}?art=lager">{% translate "Neue Bestellung (Lagerware)" %}</a>
+  </div>
+</div>
+
+<section class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Lieferschein" %}</th>
+          <th scope="col">{% translate "Datum" %}</th>
+          <th scope="col">{% translate "Kunde" %}</th>
+          <th scope="col">{% translate "Lager" %}</th>
+          <th scope="col" class="rechts">{% translate "Positionen" %}</th>
+          <th scope="col" class="rechts">{% translate "Zwischensumme" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Rechnung" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lieferung in lieferungen %}
+          <tr>
+            <td><a href="{% url 'erp:lieferung_detail' lieferung.pk %}" class="fett zahl">{{ lieferung.lieferung_nr }}</a></td>
+            <td class="zahl leise">{{ lieferung.lieferdatum|date:"d.m.Y" }}</td>
+            <td>
+              {{ lieferung.kunde.name_firma }}
+              <div class="klein leise">{{ lieferung.kunde.kundennummer }}{% if lieferung.ist_kundenbezogen %} · <span class="status beschaffung">{% translate "Kundenbezogen" %}</span>{% endif %}</div>
+            </td>
+            <td class="leise">{{ lieferung.lager.lager_id }}</td>
+            <td class="rechts zahl">{{ lieferung.positionen.count }}</td>
+            <td class="rechts zahl">{{ lieferung.zwischensumme|geld:lieferung.waehrung }}</td>
+            <td><span class="status {% if lieferung.ist_freigegeben %}freigegeben{% else %}entwurf{% endif %}">{{ lieferung.get_status_display }}</span></td>
+            <td>
+              {% if lieferung.rechnung %}
+                <a href="{% url 'erp:rechnung_detail' lieferung.rechnung.pk %}" class="zahl">{{ lieferung.rechnung.rechnung_nr }}</a>
+              {% else %}
+                <span class="leise">–</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="8" class="leise">{% translate "Noch keine Lieferungen." %} <a href="{% url 'erp:lieferung_neu' %}">{% translate "Erste Lieferung anlegen" %}</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

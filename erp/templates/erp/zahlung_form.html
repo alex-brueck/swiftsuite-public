@@ -1,0 +1,35 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Neuer Zahlungseingang" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Neuer Zahlungseingang" %}</h1>
+    <p>{% translate "Rechnung auswählen, Betrag und Datum erfassen. Teilzahlungen sind möglich." %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="{% url 'erp:zahlungen' %}">{% translate "Abbrechen" %}</a>
+  </div>
+</div>
+
+<form method="post" action="{% url 'erp:zahlung_neu' %}" class="karte karte-polster" style="max-width: 720px">
+  {% csrf_token %}
+  {% if form.fields.rechnung.queryset.exists %}
+    <div class="raster2">
+      {% for feld in form %}
+        <div class="feldgruppe"{% if feld.name == "rechnung" or feld.name == "notiz" %} style="grid-column: 1 / -1"{% endif %}>
+          <label for="{{ feld.id_for_label }}">{{ feld.label }}</label>
+          {{ feld }}
+          {% for fehler in feld.errors %}<span class="fehler">{{ fehler }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="knopfreihe" style="margin-top: 18px">
+      <button type="submit" class="knopf haupt">{% translate "Zahlung erfassen" %}</button>
+    </div>
+  {% else %}
+    <p class="leise" style="margin: 0">{% translate "Es gibt keine offenen Rechnungen." %}</p>
+  {% endif %}
+</form>
+{% endblock %}

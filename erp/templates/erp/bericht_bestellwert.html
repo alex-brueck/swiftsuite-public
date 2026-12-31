@@ -1,0 +1,70 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+{% block hinweis_produktfilter %}{% include "erp/_hinweis_belegebene.html" %}{% endblock %}
+
+{% block bericht %}
+<div class="kennzahlen">
+  <div class="kennzahl"><div class="bezeichnung">{% translate "Bestellungen" %}</div><div class="wert zahl">{{ summen.bestellungen|anzahl }}</div></div>
+  <div class="kennzahl"><div class="bezeichnung">{% translate "Ø Bestellwert" %}</div><div class="wert zahl">{{ summen.schnitt|geld:"VND" }} <span class="einheit">VND</span></div></div>
+  <div class="kennzahl"><div class="bezeichnung">{% translate "Median" %}</div><div class="wert zahl">{{ summen.median|geld:"VND" }} <span class="einheit">VND</span></div></div>
+</div>
+<div class="hinweis info klein">{% translate "Der Median ist der mittlere Bestellwert: Die Hälfte der Bestellungen liegt darunter, die Hälfte darüber. Anders als der Durchschnitt wird er von wenigen Großaufträgen kaum verzerrt." %}</div>
+
+{% include "erp/_diagramm.html" %}
+
+<h2 class="unterueberschrift">{% translate "Je Monat" %}</h2>
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>{% translate "Monat" %}</th><th class="rechts">{% translate "Bestellungen" %}</th>
+        <th class="rechts">{% translate "Umsatz netto" %}</th><th class="rechts">{% translate "Ø Bestellwert" %}</th>
+        <th class="rechts">{% translate "Median" %}</th><th class="rechts">{% translate "Größte Bestellung" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for z in monate reversed %}
+          <tr>
+            <td class="zahl">{{ z.monat|date:"m/Y" }}</td>
+            <td class="rechts zahl">{{ z.bestellungen|anzahl }}</td>
+            <td class="rechts zahl">{{ z.umsatz|geld:"VND" }}</td>
+            <td class="rechts zahl fett">{{ z.schnitt|geld:"VND" }}</td>
+            <td class="rechts zahl">{{ z.median|geld:"VND" }}</td>
+            <td class="rechts zahl leise">{{ z.max|geld:"VND" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="leise">{% translate "Keine Verkäufe für diese Filter." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h2 class="unterueberschrift">{% translate "Je Kunde" %}</h2>
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>{% translate "Kunde" %}</th><th class="rechts">{% translate "Bestellungen" %}</th>
+        <th class="rechts">{% translate "Umsatz netto" %}</th><th class="rechts">{% translate "Ø Bestellwert" %}</th>
+        <th class="rechts">{% translate "Median" %}</th><th class="rechts">{% translate "Größte Bestellung" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for z in kunden %}
+          <tr>
+            <td>{{ z.name }}<div class="klein leise">{{ z.kundennummer }}</div></td>
+            <td class="rechts zahl">{{ z.bestellungen|anzahl }}</td>
+            <td class="rechts zahl">{{ z.umsatz|geld:"VND" }}</td>
+            <td class="rechts zahl fett">{{ z.schnitt|geld:"VND" }}</td>
+            <td class="rechts zahl">{{ z.median|geld:"VND" }}</td>
+            <td class="rechts zahl leise">{{ z.max|geld:"VND" }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+# Python / virtuelle Umgebung
+.venv/
+__pycache__/
+*.pyc
+
+# Echte Daten und Backups – niemals ins Repository
+db.sqlite3
+*.sqlite3
+backups/
+
+# Geheimnisse
+.env
+
+# System
+.DS_Store
+Thumbs.db
+.vscode/

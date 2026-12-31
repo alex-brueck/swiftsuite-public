@@ -1,0 +1,49 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Saldenkorrektur" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Saldenkorrektur" %}</h1>
+    <p>{% translate "Berichtigt den Saldo eines Kundenkontos, z. B. um eine Altforderung nachzutragen. Rechnungen und Umsätze in den Berichten ändern sich nicht." %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="{% url 'erp:konten' %}">{% translate "Abbrechen" %}</a>
+  </div>
+</div>
+
+<form method="post" action="{% url 'erp:saldenkorrektur_neu' %}" class="karte karte-polster" style="max-width: 720px">
+  {% csrf_token %}
+  {% if vorschau %}
+    {% for feld in form %}{{ feld.as_hidden }}{% endfor %}
+    <input type="hidden" name="alter_saldo" value="{{ vorschau.alt|stringformat:'s' }}">
+    <h2>{% translate "Vorschau" %}: {{ vorschau.kunde }}</h2>
+    <div style="margin-top: 12px">
+      <div class="summenzeile"><span class="leise">{% translate "Bisheriger Saldo" %}</span><span class="zahl">{{ vorschau.alt|geld_waehrung:vorschau.waehrung }}</span></div>
+      <div class="summenzeile"><span class="leise">{% translate "Korrektur" %}</span><span class="zahl">{% if vorschau.differenz > 0 %}+{% endif %}{{ vorschau.differenz|geld_waehrung:vorschau.waehrung }}</span></div>
+      <div class="summenzeile gesamt"><span>{% translate "Neuer Saldo" %}</span><span class="zahl">{{ vorschau.neu|geld_waehrung:vorschau.waehrung }}</span></div>
+      <div class="summenzeile"><span class="leise">{% translate "Datum" %}</span><span class="zahl">{{ form.cleaned_data.datum|datum }}</span></div>
+      <div class="summenzeile"><span class="leise">{% translate "Begründung" %}</span><span>{{ form.cleaned_data.begruendung }}</span></div>
+    </div>
+    <div class="knopfreihe" style="margin-top: 18px">
+      <button type="submit" name="aktion" value="buchen" class="knopf haupt">{% translate "Korrektur buchen" %}</button>
+      <button type="submit" name="aktion" value="zurueck" class="knopf">{% translate "Zurück" %}</button>
+    </div>
+  {% else %}
+    <div class="raster2">
+      {% for feld in form %}
+        <div class="feldgruppe"{% if feld.name == "kunde" or feld.name == "begruendung" %} style="grid-column: 1 / -1"{% endif %}>
+          <label for="{{ feld.id_for_label }}">{{ feld.label }}</label>
+          {{ feld }}
+          {% if feld.name == "betrag" %}<span class="hilfe">{{ feld.help_text }}</span>{% endif %}
+          {% for fehler in feld.errors %}<span class="fehler">{{ fehler }}</span>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="knopfreihe" style="margin-top: 18px">
+      <button type="submit" name="aktion" value="vorschau" class="knopf haupt">{% translate "Vorschau anzeigen" %}</button>
+    </div>
+  {% endif %}
+</form>
+{% endblock %}

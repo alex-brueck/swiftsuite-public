@@ -1,0 +1,50 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+
+{% block bericht %}
+<div class="umschalter">
+  <span class="gruppe" role="group" aria-label="{% translate 'Ebene' %}">
+    {% for code, name in ebenen %}<a href="?{{ filter_qs }}{% if code != 'produkt' %}&amp;ebene={{ code }}{% endif %}{% if mindestanzahl != 3 %}&amp;min={{ mindestanzahl }}{% endif %}" class="{% if ebene == code %}aktiv{% endif %}">{{ name }}</a>{% endfor %}
+  </span>
+  <span class="leise">{% translate "mindestens" %}</span>
+  <span class="gruppe" role="group">
+    {% for m in mindest_auswahl %}<a href="?{{ filter_qs }}{% if ebene != 'produkt' %}&amp;ebene={{ ebene }}{% endif %}{% if m != 3 %}&amp;min={{ m }}{% endif %}" class="{% if mindestanzahl == m %}aktiv{% endif %}">{{ m }}</a>{% endfor %}
+  </span>
+  <span class="leise">{% translate "gemeinsame Bestellungen" %}</span>
+</div>
+<div class="hinweis info klein">
+  {% blocktranslate with n=summen.bestellungen|anzahl mehrere=summen.mehrere|anzahl paare=summen.paare|anzahl %}{{ n }} Bestellungen mit Positionen, davon {{ mehrere }} mit mehr als einem Artikel; {{ paare }} Paare erfüllen die Mindestanzahl.{% endblocktranslate %}
+  {% translate "„Mit A auch B“: Anteil der Bestellungen mit A, in denen auch B steht. Lift über 1: Die beiden werden öfter zusammen gekauft, als der Zufall erwarten ließe – ein Hinweis für Bündelangebote. Produktfilter wählen Paare mit mindestens einem passenden Artikel aus." %}
+</div>
+
+<div class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead><tr>
+        <th>A</th><th>B</th>
+        <th class="rechts">{% translate "Gemeinsame Bestellungen" %}</th>
+        <th class="rechts">{% translate "Mit A auch B" %}</th><th class="rechts">{% translate "Mit B auch A" %}</th>
+        <th class="rechts">{% translate "Lift" %}</th>
+      </tr></thead>
+      <tbody>
+        {% for z in zeilen %}
+          <tr>
+            <td>{{ z.name_a }}<div class="klein leise">{{ z.code_a }} · {{ z.anzahl_a|anzahl }}×</div></td>
+            <td>{{ z.name_b }}<div class="klein leise">{{ z.code_b }} · {{ z.anzahl_b|anzahl }}×</div></td>
+            <td class="rechts zahl fett">{{ z.gemeinsam|anzahl }}</td>
+            <td class="rechts zahl">{{ z.a_dann_b|prozent_eins }} %</td>
+            <td class="rechts zahl">{{ z.b_dann_a|prozent_eins }} %</td>
+            <td class="rechts zahl">{{ z.lift|prozent_eins }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="leise">{% translate "Keine Paare für diese Filter. Mindestanzahl senken oder Zeitraum verlängern." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

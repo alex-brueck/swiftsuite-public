@@ -1,0 +1,169 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}{% get_current_language as aktive_sprache %}
+{% block titel %}{{ rechnung.rechnung_nr }} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% blocktranslate with nummer=rechnung.rechnung_nr %}Rechnung {{ nummer }}{% endblocktranslate %}
+      {% if rechnung.ist_ueberfaellig %}
+        <span class="status ueberfaellig">{% translate "überfällig" %}</span>
+      {% else %}
+        <span class="status {% if rechnung.zahlungsstatus == 'bezahlt' %}bezahlt{% else %}offen{% endif %}">{{ rechnung.zahlungsstatus_anzeige }}</span>
+      {% endif %}
+    </h1>
+    <p>
+      <a href="{% url 'erp:konto_detail' rechnung.kunde_id %}" title="{% translate 'Zum Kundenkonto' %}">{{ rechnung.empfaenger_kundennummer }} · {{ rechnung.empfaenger_name }}</a> ·
+      {% translate "Rechnungsdatum" %} {{ rechnung.rechnungsdatum|date:"d.m.Y" }} ·
+      {% translate "zu Lieferung" %} <a href="{% url 'erp:lieferung_detail' rechnung.lieferung.pk %}">{{ rechnung.lieferung.lieferung_nr }}</a>
+    </p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="{% url 'erp:lieferschein' rechnung.lieferung.pk %}" target="_blank" rel="noopener">{% translate "Lieferschein" %}</a>
+    <a class="knopf haupt" href="{% url 'erp:rechnung_beleg' rechnung.pk %}" target="_blank" rel="noopener">{% translate "Rechnung drucken" %}</a>
+  </div>
+</div>
+
+<div class="spalten">
+  <div class="spalte-breit">
+
+    <section class="karte" aria-label="{% translate 'Rechnungspositionen' %}">
+      <div class="karte-polster"><h2>{% translate "Positionen" %}</h2></div>
+      <div class="tabellenrahmen">
+        <table class="liste">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Pos." %}</th>
+              <th scope="col">{% translate "Artikel" %}</th>
+              <th scope="col" class="rechts">{% translate "Menge" %}</th>
+              <th scope="col">{% translate "Einheit" %}</th>
+              <th scope="col" class="rechts">{% translate "Einzelpreis" %}</th>
+              <th scope="col" class="rechts">{% translate "Rabatt" %}</th>
+              <th scope="col" class="rechts">{% translate "Summe" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for position in positionen %}
+              <tr>
+                <td class="leise zahl">{{ position.position_nr }}</td>
+                <td>
+                  <span class="fett">{{ position|bezeichnung:aktive_sprache }}</span>
+                  <div class="klein leise">{{ position.sku }} · {{ position|nebenbezeichnung:aktive_sprache }}</div>
+                </td>
+                <td class="rechts zahl fett">{{ position.menge|anzahl }}</td>
+                <td class="leise">{{ position.einheit_anzeige }}</td>
+                <td class="rechts zahl leise">{{ position.einzelpreis|geld:rechnung.waehrung }}</td>
+                <td class="rechts zahl leise">{% if position.rabatt_prozent %}{{ position.rabatt_prozent|prozent }} %{% else %}–{% endif %}</td>
+                <td class="rechts zahl fett">{{ position.summe|geld:rechnung.waehrung }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="karte" aria-label="{% translate 'Zahlungen' %}">
+      <div class="karte-polster"><h2>{% translate "Zahlungen" %}</h2></div>
+      <div class="tabellenrahmen">
+        <table class="liste">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Datum" %}</th>
+              <th scope="col" class="rechts">{% translate "Betrag" %}</th>
+              <th scope="col">{% translate "Notiz" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for zahlung in zahlungen %}
+              <tr>
+                <td class="zahl leise">{{ zahlung.datum|date:"d.m.Y" }}</td>
+                <td class="rechts zahl fett">{{ zahlung.betrag|geld:rechnung.waehrung }}</td>
+                <td class="leise">{{ zahlung.notiz }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="3" class="leise">{% translate "Noch keine Zahlung erfasst." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if rechnung.offener_betrag > 0 %}
+        <form method="post" action="{% url 'erp:zahlung_erfassen' rechnung.pk %}" class="karte-polster" style="background: #fafbfb; border-top: 1px solid var(--rand)">
+          {% csrf_token %}
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end">
+            {% for feld in zahlungsform %}
+              <div class="feldgruppe" style="flex: 1 1 160px">
+                <label for="{{ feld.id_for_label }}">{{ feld.label }}</label>
+                {{ feld }}
+                {% for fehler in feld.errors %}<span class="fehler">{{ fehler }}</span>{% endfor %}
+              </div>
+            {% endfor %}
+            <button type="submit" class="knopf">{% translate "Zahlung erfassen" %}</button>
+          </div>
+        </form>
+      {% endif %}
+    </section>
+
+  </div>
+
+  <aside class="spalte-schmal">
+
+    <section class="karte karte-polster">
+      <h2>{% translate "Beträge" %}</h2>
+      <div style="margin-top: 12px">
+        <div class="summenzeile"><span class="leise">{% translate "Zwischensumme" %}</span><span class="zahl">{{ rechnung.zwischensumme|geld:rechnung.waehrung }}</span></div>
+        {% if rechnung.rabatt_betrag %}
+          <div class="summenzeile"><span class="leise">{% translate "Rabatt" %}</span><span class="zahl">{{ rechnung.rabatt_betrag|geld:rechnung.waehrung }}</span></div>
+        {% endif %}
+        <div class="summenzeile">
+          <span class="leise">{% translate "Umsatzsteuer" %}{% if rechnung.ust_ausgewiesen %} {{ rechnung.ust_satz_prozent|prozent }} %{% endif %}</span>
+          <span class="zahl">{% if rechnung.ust_ausgewiesen %}{{ rechnung.ust_betrag|geld:rechnung.waehrung }}{% else %}{% translate "nicht ausgewiesen" %}{% endif %}</span>
+        </div>
+        <div class="summenzeile gesamt"><span>{% translate "Gesamt" %}</span><span class="zahl">{{ rechnung.gesamtbetrag|geld_waehrung:rechnung.waehrung }}</span></div>
+        <div class="summenzeile"><span class="leise">{% translate "Bezahlt" %}</span><span class="zahl">{{ rechnung.bezahlt_betrag|geld:rechnung.waehrung }}</span></div>
+        <div class="summenzeile"><span class="fett">{% translate "Offen" %}</span><span class="zahl fett">{{ rechnung.offener_betrag|geld:rechnung.waehrung }}</span></div>
+      </div>
+      <p class="klein leise" style="margin: 12px 0 0">
+        {% translate "Fällig am" %} {{ rechnung.faelligkeitsdatum|date:"d.m.Y" }} ·
+        {% blocktranslate with tage=rechnung.zahlungsziel_tage %}Zahlungsziel {{ tage }} Tage{% endblocktranslate %}
+      </p>
+    </section>
+
+    <section class="karte karte-polster">
+      <h2>{% translate "Festgeschriebener Wechselkurs" %}</h2>
+      {% if rechnung.kurs_wert %}
+        <p style="margin: 8px 0 0">
+          1 {{ rechnung.kurs_basiswaehrung }} = <span class="fett zahl">{{ rechnung.kurs_wert|kurs }}</span> {{ rechnung.kurs_zielwaehrung }}
+        </p>
+        <p class="klein leise" style="margin: 6px 0 0">
+          {% translate "Quelle" %} {{ rechnung.kurs_quelle }} · {% translate "Stand" %} {{ rechnung.kurs_datum|date:"d.m.Y" }}<br>
+          {% translate "entspricht" %} {{ rechnung.betrag_in_basiswaehrung|geld:"EUR" }} {{ rechnung.kurs_basiswaehrung }}
+        </p>
+        <p class="klein leise" style="margin: 10px 0 0">
+          {% translate "Ein später aktualisierter Kurs verändert diesen Beleg nicht." %}
+        </p>
+      {% else %}
+        <p class="klein leise" style="margin: 8px 0 0">
+          {% translate "Bei der Freigabe war kein Wechselkurs erfasst. Der Beleg nennt deshalb keinen EUR-Gegenwert." %}
+        </p>
+      {% endif %}
+    </section>
+
+    <section class="karte karte-polster">
+      <h2>{% translate "Rechnungsempfänger" %}</h2>
+      <p style="margin: 8px 0 0">
+        <span class="fett">{{ rechnung.empfaenger_name }}</span><br>
+        {{ rechnung.rechnung_strasse }}<br>
+        {{ rechnung.rechnung_plz }} {{ rechnung.rechnung_stadt }}<br>
+        {% if rechnung.rechnung_provinz %}{{ rechnung.rechnung_provinz }}<br>{% endif %}
+        {{ rechnung.rechnung_land }}
+        {% if rechnung.empfaenger_steuer_id %}<br><span class="leise">{% translate "Steuer-ID" %} {{ rechnung.empfaenger_steuer_id }}</span>{% endif %}
+      </p>
+      <p class="klein leise" style="margin: 10px 0 0">
+        {% translate "Kopie aus den Kundendaten vom Tag der Rechnungsstellung." %}
+      </p>
+    </section>
+
+  </aside>
+</div>
+{% endblock %}

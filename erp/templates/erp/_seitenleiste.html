@@ -1,0 +1,9 @@
+{% load i18n %}{% if seite.paginator.num_pages > 1 %}
+<div class="seitenleiste">
+  <span>{% blocktranslate with nr=seite.number von=seite.paginator.num_pages %}Seite {{ nr }} von {{ von }}{% endblocktranslate %}</span>
+  <span class="knopfreihe">
+    {% if seite.has_previous %}<a class="knopf" href="?{{ bericht_qs }}&amp;seite={{ seite.previous_page_number }}">← {% translate "Zurück" %}</a>{% endif %}
+    {% if seite.has_next %}<a class="knopf" href="?{{ bericht_qs }}&amp;seite={{ seite.next_page_number }}">{% translate "Weiter" %} →</a>{% endif %}
+  </span>
+</div>
+{% endif %}

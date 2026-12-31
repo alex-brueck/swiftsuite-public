@@ -1,0 +1,93 @@
+{% extends "erp/berichte_basis.html" %}
+{% load erp_format i18n %}
+
+{% block berichtsknoepfe %}
+  <a class="knopf haupt" href="?{{ bericht_qs }}&amp;format=xlsx">{% translate "Excel herunterladen" %}</a>
+{% endblock %}
+
+{% block bericht %}
+<div class="kennzahlen">
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Umsatz netto" %}</div>
+    <div class="wert zahl">{{ summen.umsatz|geld:"VND" }} <span class="einheit">VND</span></div>
+    {% if mit_vergleich %}<div class="veraenderung {% if summen.veraenderung > 0 %}plus{% elif summen.veraenderung < 0 %}minus{% endif %}">{{ summen.veraenderung|veraenderung }}</div>{% endif %}
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Kunden mit Kauf" %}</div>
+    <div class="wert zahl">{{ summen.kunden|anzahl }}</div>
+    {% if mit_vergleich %}<div class="veraenderung">{% blocktranslate with neu=summen.neu verloren=summen.verloren %}{{ neu }} neu · {{ verloren }} ohne Kauf{% endblocktranslate %}</div>{% endif %}
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Rohertrag" %} <span class="pille-folgt">{% translate "geschätzt" %}</span></div>
+    <div class="wert zahl">{% if summen.rohertrag is not None %}{{ summen.rohertrag|geld:"VND" }} <span class="einheit">VND</span>{% else %}–{% endif %}</div>
+    {% if summen.marge is not None %}<div class="veraenderung">{% translate "Marge" %} {{ summen.marge|anzahl }} %</div>{% endif %}
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "EK-Abdeckung" %}</div>
+    <div class="wert zahl">{% if summen.ek_abdeckung is not None %}{{ summen.ek_abdeckung|anzahl }} <span class="einheit">%</span>{% else %}–{% endif %}</div>
+    <div class="veraenderung" style="font-weight: 400; color: var(--text-leise)">{% translate "Anteil des Umsatzes mit bekanntem EK" %}</div>
+  </div>
+</div>
+
+<div class="hinweis info klein">
+  {% translate "Rohertrag = Nettoumsatz minus Einkaufspreis. Für KiotViet-Verkäufe ist der EK geschätzt (aktueller EK in EUR × aktueller Kurs), weil der Export keinen Einstandspreis enthält; Swiftsuite-Rechnungen nutzen den bei der Freigabe festgeschriebenen EK. Positionen ohne EK zählen nicht zum Rohertrag. Rohertrag gibt es nur für Verkäufe mit Positionen (KiotViet ab 2023)." %}
+</div>
+
+{% include "erp/_diagramm.html" %}
+
+<div class="karte" style="margin-top: 16px">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead>
+        <tr>
+          <th class="rechts">#</th>
+          <th>{% translate "Kunde" %}</th>
+          {% with qs=filter_qs %}
+          <th class="rechts"><a href="?{{ qs }}">{% translate "Umsatz netto" %}{% if sortierung == "umsatz" %} ↓{% endif %}</a></th>
+          <th class="rechts">{% translate "Anteil" %}</th>
+          <th class="rechts"><a href="?{{ qs }}&amp;sortierung=bestellungen">{% translate "Bestellungen" %}{% if sortierung == "bestellungen" %} ↓{% endif %}</a></th>
+          <th class="rechts"><a href="?{{ qs }}&amp;sortierung=schnitt">{% translate "Ø Bestellwert" %}{% if sortierung == "schnitt" %} ↓{% endif %}</a></th>
+          <th class="rechts"><a href="?{{ qs }}&amp;sortierung=letzte">{% translate "Letzte Bestellung" %}{% if sortierung == "letzte" %} ↓{% endif %}</a></th>
+          <th class="rechts"><a href="?{{ qs }}&amp;sortierung=rohertrag">{% translate "Rohertrag" %}{% if sortierung == "rohertrag" %} ↓{% endif %}</a></th>
+          <th class="rechts">{% translate "Marge" %}</th>
+          {% if mit_vergleich %}
+            <th class="rechts">{% translate "Vergleichszeitraum" %}</th>
+            <th class="rechts"><a href="?{{ qs }}&amp;sortierung=veraenderung">{% translate "Veränderung" %}{% if sortierung == "veraenderung" %} ↓{% endif %}</a></th>
+          {% endif %}
+          {% endwith %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for z in seite %}
+          <tr>
+            <td class="rechts leise zahl">{{ z.rang }}</td>
+            <td>{{ z.name }}<div class="klein leise">{{ z.kundennummer }}</div></td>
+            <td class="rechts zahl fett">{{ z.umsatz|geld:"VND" }}</td>
+            <td class="rechts zahl">{% if z.umsatz %}{{ z.anteil|prozent_eins }} %{% endif %}</td>
+            <td class="rechts zahl">{{ z.bestellungen|anzahl }}</td>
+            <td class="rechts zahl">{{ z.schnitt|geld:"VND" }}</td>
+            <td class="rechts zahl">{{ z.letzte|datum }}</td>
+            <td class="rechts zahl">{% if z.rohertrag is not None %}{{ z.rohertrag|geld:"VND" }}{% else %}<span class="leise">–</span>{% endif %}</td>
+            <td class="rechts zahl">{% if z.marge is not None %}{{ z.marge|prozent_eins }} %{% if z.ek_abdeckung < 80 %}<div class="klein leise" title="{% translate 'EK-Abdeckung' %}">EK {{ z.ek_abdeckung|anzahl }} %</div>{% endif %}{% else %}<span class="leise">–</span>{% endif %}</td>
+            {% if mit_vergleich %}
+              <td class="rechts zahl leise">{{ z.vorher|geld:"VND" }}</td>
+              <td class="rechts zahl"><span class="veraenderung {% if z.veraenderung > 0 %}plus{% elif z.veraenderung < 0 %}minus{% endif %}">{{ z.veraenderung|veraenderung }}</span></td>
+            {% endif %}
+          </tr>
+        {% empty %}
+          <tr><td colspan="11" class="leise">{% translate "Keine Verkäufe für diese Filter." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if seite.paginator.num_pages > 1 %}
+    <div class="seitenleiste">
+      <span>{% blocktranslate with nr=seite.number von=seite.paginator.num_pages %}Seite {{ nr }} von {{ von }}{% endblocktranslate %}</span>
+      <span class="knopfreihe">
+        {% if seite.has_previous %}<a class="knopf" href="?{{ bericht_qs }}&amp;seite={{ seite.previous_page_number }}">← {% translate "Zurück" %}</a>{% endif %}
+        {% if seite.has_next %}<a class="knopf" href="?{{ bericht_qs }}&amp;seite={{ seite.next_page_number }}">{% translate "Weiter" %} →</a>{% endif %}
+      </span>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

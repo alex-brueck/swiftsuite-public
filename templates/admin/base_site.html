@@ -1,0 +1,110 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+{% comment %}
+  Verwaltung (Django-Admin) im Erscheinungsbild von Swiftsuite.
+
+  Die Farben sind dieselben wie in erp/templates/erp/base.html. Der dunkle
+  Modus des Admins ist abgeschaltet, damit beide Bereiche gleich aussehen.
+  Oben links steht das Logo, daneben ein gut sichtbarer Knopf zurück zum
+  Hauptmenü (Startseite).
+{% endcomment %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Swiftsuite{% endblock %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="icon" type="image/png" href="{% static 'erp/swiftsuite-icon-180.png' %}">
+<style>
+html[data-theme="light"], html[data-theme="dark"], html[data-theme="auto"], :root {
+  color-scheme: light;
+  --primary: #10416c;
+  --secondary: #10416c;
+  --accent: #20b2bf;
+  --primary-fg: #fff;
+
+  --body-fg: #16211f;
+  --body-bg: #fff;
+  --body-quiet-color: #5b6764;
+  --body-medium-color: #3e4a47;
+
+  --header-color: #3e4a47;
+  --header-branding-color: #10416c;
+  --header-bg: #fff;
+  --header-link-color: #10416c;
+
+  --breadcrumbs-fg: #3e4a47;
+  --breadcrumbs-link-fg: #10416c;
+  --breadcrumbs-bg: #e8eff6;
+
+  --link-fg: #10416c;
+  --link-hover-color: #0a2c4b;
+  --link-selected-fg: #10416c;
+
+  --hairline-color: #e2e6e5;
+  --border-color: #d6dbda;
+  --darkened-bg: #f5f6f7;
+  --selected-bg: #e8eff6;
+  --selected-row: #fdf3dc;
+
+  --button-bg: #10416c;
+  --button-hover-bg: #0a2c4b;
+  --default-button-bg: #20b2bf;
+  --default-button-hover-bg: #157f89;
+  --object-tools-bg: #10416c;
+  --object-tools-hover-bg: #0a2c4b;
+
+  --font-family-primary: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+}
+body { background: #f5f6f7; }
+#header {
+  background: #fff;
+  border-bottom: 1px solid #e2e6e5;
+  padding: 10px 24px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+#branding { align-items: center; gap: 18px; flex-wrap: wrap; }
+#site-name { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+#site-name a { display: flex; align-items: center; }
+#site-name img { height: 38px; width: auto; display: block; }
+.bereich-name { color: #5b6764; font-weight: 600; font-size: 14px; padding-left: 12px; border-left: 1px solid #e2e6e5; }
+#header a.zurueck-hauptmenue:link, #header a.zurueck-hauptmenue:visited {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 18px; border-radius: 8px;
+  background: #10416c; color: #fff; font-weight: 600; font-size: 14px;
+  text-decoration: none; box-shadow: 0 2px 6px rgba(16, 65, 108, .25);
+}
+#header a.zurueck-hauptmenue:hover, #header a.zurueck-hauptmenue:focus { background: #0a2c4b; color: #fff; text-decoration: none; }
+a.zurueck-hauptmenue svg { width: 18px; height: 18px; }
+#user-tools { color: #5b6764; font-size: 12.5px; text-transform: none; letter-spacing: 0; }
+#user-tools a, #logout-form button { color: #10416c; border-bottom: 0; text-decoration: underline; }
+.theme-toggle { display: none !important; }
+div.breadcrumbs { padding: 10px 24px; border-bottom: 1px solid #d6e2ee; }
+.module h2, .module caption, .inline-group h2 { background: #10416c; color: #fff; }
+.module h2 a, .module caption a, .module caption a:link, .module caption a:visited, .inline-group h2 a { color: #fff; }
+#content { padding: 20px 24px; }
+#nav-sidebar .current-app .section:link, #nav-sidebar .current-app .section:visited { color: #fff; font-weight: 700; }
+#nav-sidebar .current-model { background: #e8eff6; }
+.button.default, input[type=submit].default, .submit-row input.default { background: #10416c; }
+.button.default:hover, input[type=submit].default:hover { background: #0a2c4b; }
+@media (max-width: 767px) {
+  #header { padding: 10px 14px; }
+  #branding { width: 100%; justify-content: space-between; }
+}
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+  <a href="{% url 'admin:index' %}" title="{% translate 'Verwaltung' %}"><img src="{% static 'erp/swiftsuite-logo.png' %}" alt="Swiftsuite" width="156" height="38"></a>
+  <span class="bereich-name">{% translate "Verwaltung" %}</span>
+</div>
+<a class="zurueck-hauptmenue" href="{% url 'erp:start' %}">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  {% translate "Zurück zum Hauptmenü" %}
+</a>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,50 @@
+{% load static %}
+{% comment %}
+Einfaches Diagramm mit Chart.js (lokale Datei, kein CDN: die App laeuft auch
+offline). Erwartet die Kontextvariable "diagramm" mit typ ("balken" oder
+"linie"), beschriftungen und reihen [{name, werte}].
+{% endcomment %}
+{% if diagramm and diagramm.beschriftungen %}
+<div class="karte diagrammkarte">
+  <div style="position: relative; height: {{ diagramm.hoehe|default:300 }}px">
+    <canvas id="berichtsdiagramm" role="img" aria-label="{{ bericht_titel }}"></canvas>
+  </div>
+</div>
+{{ diagramm|json_script:"diagramm-daten" }}
+<script src="{% static 'erp/vendor/chart-4.6.4.umd.min.js' %}"></script>
+<script>
+(function () {
+  var d = JSON.parse(document.getElementById("diagramm-daten").textContent);
+  var farben = ["#10416c", "#20b2bf", "#e08a2e", "#7a5195", "#4c9a2a", "#c2453a"];
+  var zahl = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 0 });
+  var horizontal = d.typ === "balken";
+  var balken = d.typ !== "linie";
+  var gestapelt = d.typ === "stapel";
+  new Chart(document.getElementById("berichtsdiagramm"), {
+    type: balken ? "bar" : "line",
+    data: {
+      labels: d.beschriftungen,
+      datasets: d.reihen.map(function (r, i) {
+        var farbe = r.farbe || (horizontal && i > 0 ? "#b7c7d6" : farben[i % farben.length]);
+        return { label: r.name, data: r.werte, backgroundColor: farbe, borderColor: farbe,
+                 borderWidth: balken ? 0 : (i === 0 ? 3 : 1.5), pointRadius: balken ? 0 : 2, tension: 0,
+                 borderRadius: balken ? 3 : 0, borderDash: r.gestrichelt ? [6, 4] : [] };
+      })
+    },
+    options: {
+      indexAxis: horizontal ? "y" : "x",
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: d.reihen.length > 1, position: "bottom" },
+        tooltip: { callbacks: { label: function (c) { return c.dataset.label + ": " + zahl.format(Math.abs(c.raw)); } } }
+      },
+      scales: {
+        x: { stacked: gestapelt, ticks: { callback: function (v) { return horizontal ? zahl.format(v) : this.getLabelForValue(v); } }, grid: { display: horizontal } },
+        y: { stacked: gestapelt, ticks: { callback: function (v) { return horizontal ? this.getLabelForValue(v).slice(0, 28) : zahl.format(v); } } }
+      }
+    }
+  });
+})();
+</script>
+{% endif %}

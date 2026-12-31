@@ -1,0 +1,2273 @@
+# Übersetzungen für Swiftsuite – Tiếng Việt.
+#
+# Die msgid-Zeilen sind die deutschen Originaltexte aus den Templates und
+# aus erp/models.py. Übersetzt wird nur die msgstr-Zeile darunter.
+#
+# Nach jeder Änderung an dieser Datei ausführen:
+#     python manage.py uebersetzungen
+# Das erzeugt die daneben liegende django.mo, die Django tatsächlich liest.
+# Danach den Entwicklungsserver neu starten.
+#
+# Eine leere msgstr-Zeile bedeutet: Django zeigt den deutschen Text an.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Swiftsuite 1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-29 15:50+0000\n"
+"PO-Revision-Date: 2026-10-29 15:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: erp/templates/erp/produkte.html:40
+msgid "%(anzahl)s Artikel unter Mindestbestand."
+msgstr "%(anzahl)s sản phẩm dưới tồn kho tối thiểu."
+
+#: erp/constants.py:79
+msgid "API"
+msgstr "API"
+
+#: erp/templates/erp/lieferung_form.html:12
+#: erp/templates/erp/lieferung_form.html:92
+msgid "Abbrechen"
+msgstr "Hủy"
+
+#: erp/models.py:358
+msgid "Abrufzeitpunkt"
+msgstr "Thời điểm truy xuất"
+
+#: erp/models.py:157
+msgid "Adresse"
+msgstr "Địa chỉ"
+
+#: erp/models.py:92
+msgid "Adresszeile 1"
+msgstr "Địa chỉ dòng 1"
+
+#: erp/models.py:93
+msgid "Adresszeile 2"
+msgstr "Địa chỉ dòng 2"
+
+#: erp/constants.py:73
+#: erp/models.py:239
+#: erp/models.py:319
+msgid "Aktiv"
+msgstr "Đang hoạt động"
+
+#: erp/templates/erp/produkte.html:21
+msgid "Aktive Artikel"
+msgstr "Sản phẩm đang hoạt động"
+
+#: erp/templates/erp/produkte.html:56
+msgid "Alle Kategorien"
+msgstr "Tất cả danh mục"
+
+#: erp/templates/erp/lieferung_detail.html:57
+#: erp/templates/erp/produkte.html:75
+#: erp/templates/erp/rechnung_detail.html:37
+msgid "Artikel"
+msgstr "Sản phẩm"
+
+#: erp/templates/erp/produkte.html:54
+msgid "Artikel, SKU oder ID suchen"
+msgstr "Tìm sản phẩm, SKU hoặc mã"
+
+#: erp/models.py:163
+msgid "Aus diesem Lager werden Lieferungen vorbelegt."
+msgstr "Các đợt giao hàng được điền sẵn từ kho này."
+
+#: erp/models.py:460
+msgid "Ausgangslager"
+msgstr "Kho xuất"
+
+#: erp/constants.py:80
+msgid "Bank"
+msgstr "Ngân hàng"
+
+#: erp/models.py:102
+msgid "Bankverbindung / Zahlungshinweis"
+msgstr "Thông tin ngân hàng / hướng dẫn thanh toán"
+
+#: erp/models.py:345
+msgid "Basiswährung"
+msgstr "Tiền tệ gốc"
+
+#: erp/templates/erp/lieferung_detail.html:20
+msgid "Bearbeiten"
+msgstr "Sửa"
+
+#: erp/templates/erp/rechnung_detail.html:147
+msgid "Bei der Freigabe war kein Wechselkurs erfasst. Der Beleg nennt deshalb keinen EUR-Gegenwert."
+msgstr "Khi phát hành chưa có tỷ giá nào được ghi nhận. Vì vậy chứng từ không nêu giá trị tương đương EUR."
+
+#: erp/models.py:352
+msgid "Beispiel: 28000 bedeutet 1 EUR = 28.000 VND."
+msgstr "Ví dụ: 28000 nghĩa là 1 EUR = 28.000 VND."
+
+#: erp/models.py:203
+msgid "Beschreibung (Deutsch)"
+msgstr "Mô tả (tiếng Đức)"
+
+#: erp/models.py:204
+msgid "Beschreibung (English)"
+msgstr "Mô tả (tiếng Anh)"
+
+#: erp/models.py:205
+msgid "Beschreibung (Tiếng Việt)"
+msgstr "Mô tả (tiếng Việt)"
+
+#: erp/templates/erp/produkte.html:78
+msgid "Bestand"
+msgstr "Tồn kho"
+
+#: erp/templates/erp/lieferung_detail.html:61
+msgid "Bestand jetzt"
+msgstr "Tồn kho hiện tại"
+
+#: erp/templates/erp/lieferung_detail.html:61
+msgid "Bestand nach Freigabe"
+msgstr "Tồn kho sau khi phát hành"
+
+#: erp/constants.py:65
+msgid "Bestandskorrektur"
+msgstr "Điều chỉnh tồn kho"
+
+#: erp/models.py:830
+#: erp/templates/erp/rechnung_detail.html:72
+msgid "Betrag"
+msgstr "Số tiền"
+
+#: erp/templates/erp/rechnung_detail.html:112
+msgid "Beträge"
+msgstr "Số tiền"
+
+#: erp/templates/erp/bewegungen.html:21
+msgid "Bewegung"
+msgstr "Biến động"
+
+#: erp/models.py:398
+msgid "Bewegung-ID"
+msgstr "Mã biến động"
+
+#: erp/templates/erp/base.html:140
+msgid "Bewegungen"
+msgstr "Biến động kho"
+
+#: erp/templates/erp/produkte.html:114
+msgid "Bewegungen ansehen"
+msgstr "Xem biến động"
+
+#: erp/models.py:408
+msgid "Bewegungstyp"
+msgstr "Loại biến động"
+
+#: erp/templates/erp/rechnung_detail.html:123
+msgid "Bezahlt"
+msgstr "Đã thanh toán"
+
+#: erp/models.py:563
+#: erp/models.py:786
+msgid "Bezeichnung (Deutsch)"
+msgstr "Tên gọi (tiếng Đức)"
+
+#: erp/models.py:564
+#: erp/models.py:787
+msgid "Bezeichnung (English)"
+msgstr "Tên gọi (tiếng Anh)"
+
+#: erp/models.py:565
+#: erp/models.py:788
+msgid "Bezeichnung (Tiếng Việt)"
+msgstr "Tên gọi (tiếng Việt)"
+
+#: erp/models.py:234
+msgid "Bruttogewicht (kg)"
+msgstr "Khối lượng cả bao bì (kg)"
+
+#: erp/models.py:96
+msgid "Bundesland / Provinz"
+msgstr "Tỉnh / thành"
+
+#: erp/models.py:399
+#: erp/templates/erp/bewegungen.html:22
+#: erp/templates/erp/lieferungen.html:22
+#: erp/templates/erp/rechnung_detail.html:71
+#: erp/templates/erp/rechnungen.html:26
+msgid "Datum"
+msgstr "Ngày"
+
+#: erp/templates/erp/produkte.html:113
+msgid "Der Bestand ist die Summe der Lagerbewegungen und kein Eingabefeld."
+msgstr "Tồn kho là tổng các biến động kho, không phải ô nhập liệu."
+
+#: erp/templates/erp/lieferung_detail.html:42
+msgid "Der Bestand reicht nicht für alle Positionen."
+msgstr "Tồn kho không đủ cho tất cả các dòng."
+
+#: erp/templates/erp/lieferung_detail.html:32
+msgid "Der Bestand wurde einmalig abgebucht und Rechnung %(nummer)s wurde angelegt."
+msgstr "Tồn kho đã bị trừ một lần và hóa đơn %(nummer)s đã được tạo."
+
+#: erp/templates/erp/lieferung_detail.html:32
+msgid "Der Bestand wurde einmalig abgebucht."
+msgstr "Tồn kho đã bị trừ một lần."
+
+#: erp/templates/erp/lieferung_detail.html:43
+msgid "Die Freigabe würde abgelehnt. Buche zuerst einen Wareneingang oder verringere die Mengen."
+msgstr "Việc phát hành sẽ bị từ chối. Hãy ghi nhận nhập kho trước hoặc giảm số lượng."
+
+#: erp/templates/erp/lieferung_detail.html:33
+msgid "Die Positionen sind jetzt gesperrt."
+msgstr "Các dòng hiện đã bị khóa."
+
+#: erp/templates/erp/lieferung_detail.html:37
+msgid "Diese Lieferung hat noch keine Positionen."
+msgstr "Đợt giao hàng này chưa có dòng nào."
+
+#: erp/templates/erp/lieferung_detail.html:122
+msgid "Dieser Schritt bucht den Bestand ab und erzeugt die Rechnung. Er ist die einzige Stelle, an der Bestand abgeht, und lässt sich nicht zurücknehmen."
+msgstr "Bước này trừ tồn kho và tạo hóa đơn. Đây là nơi duy nhất hàng rời kho và không thể hoàn tác."
+
+#: erp/models.py:317
+#: erp/models.py:469
+#: erp/models.py:679
+#: erp/templates/erp/lieferung_detail.html:142
+msgid "Dokumentensprache"
+msgstr "Ngôn ngữ chứng từ"
+
+#: erp/templates/erp/beleg_basis.html:96
+msgid "Drucken / Als PDF speichern"
+msgstr "In / Lưu dạng PDF"
+
+#: erp/models.py:99
+#: erp/models.py:309
+msgid "E-Mail"
+msgstr "Email"
+
+#: erp/templates/erp/produkte.html:80
+msgid "EK EUR"
+msgstr "Giá mua EUR"
+
+#: erp/templates/erp/rechnung_detail.html:143
+msgid "Ein später aktualisierter Kurs verändert diesen Beleg nicht."
+msgstr "Tỷ giá cập nhật sau không làm thay đổi chứng từ này."
+
+#: erp/models.py:212
+#: erp/models.py:566
+#: erp/models.py:789
+#: erp/templates/erp/lieferung_detail.html:59
+#: erp/templates/erp/rechnung_detail.html:39
+msgid "Einheit"
+msgstr "Đơn vị"
+
+#: erp/models.py:216
+msgid "Einkaufspreis EUR"
+msgstr "Giá mua EUR"
+
+#: erp/models.py:570
+#: erp/models.py:791
+#: erp/templates/erp/lieferung_detail.html:60
+#: erp/templates/erp/lieferung_form.html:54
+#: erp/templates/erp/rechnung_detail.html:40
+msgid "Einzelpreis"
+msgstr "Đơn giá"
+
+#: erp/templates/erp/lieferung_form.html:40
+msgid "Einzelpreis leer lassen übernimmt den Verkaufspreis aus dem Produkt."
+msgstr "Để trống đơn giá sẽ lấy giá bán từ sản phẩm."
+
+#: erp/constants.py:41
+msgid "Elektronik"
+msgstr "Điện tử"
+
+#: erp/models.py:684
+msgid "Empfänger"
+msgstr "Người nhận"
+
+#: erp/models.py:450
+#: erp/templates/erp/beleg_lieferschein.html:5
+msgid "Entwurf"
+msgstr "Bản nháp"
+
+#: erp/templates/erp/lieferung_form.html:91
+msgid "Entwurf speichern"
+msgstr "Lưu bản nháp"
+
+#: erp/templates/erp/lieferungen.html:9
+msgid "Entwürfe lassen sich ändern. Freigegebene Lieferungen sind gesperrt."
+msgstr "Bản nháp có thể sửa. Đợt giao hàng đã phát hành sẽ bị khóa."
+
+#: erp/models.py:414
+msgid "Erfasst von"
+msgstr "Người ghi nhận"
+
+#: erp/models.py:103
+msgid "Erscheint im Fussbereich der Rechnung."
+msgstr "Xuất hiện ở phần chân hóa đơn."
+
+#: erp/templates/erp/lieferungen.html:53
+msgid "Erste Lieferung anlegen"
+msgstr "Tạo đợt giao hàng đầu tiên"
+
+#: erp/models.py:416
+#: erp/models.py:484
+#: erp/models.py:721
+msgid "Erstellt am"
+msgstr "Tạo lúc"
+
+#: erp/templates/erp/produkte.html:48
+msgid "Es ist noch kein Lagerort angelegt. Lege in der Verwaltung mindestens ein Lager an und markiere es als Standard-Ausgangslager, oder führe <code>python manage.py demodaten</code> aus."
+msgstr "Chưa có kho nào được tạo. Hãy tạo ít nhất một kho trong phần quản trị và đánh dấu là kho xuất mặc định, hoặc chạy <code>python manage.py demodaten</code>."
+
+#: erp/templates/erp/rechnung_detail.html:133
+msgid "Festgeschriebener Wechselkurs"
+msgstr "Tỷ giá đã chốt"
+
+#: erp/templates/erp/produkte.html:68
+msgid "Filtern"
+msgstr "Lọc"
+
+#: erp/models.py:132
+#: erp/models.py:133
+msgid "Firmendaten"
+msgstr "Thông tin công ty"
+
+#: erp/models.py:91
+msgid "Firmenname"
+msgstr "Tên công ty"
+
+#: erp/models.py:451
+msgid "Freigegeben"
+msgstr "Đã phát hành"
+
+#: erp/models.py:483
+msgid "Freigegeben am"
+msgstr "Phát hành lúc"
+
+#: erp/templates/erp/lieferung_detail.html:31
+msgid "Freigegeben."
+msgstr "Đã phát hành."
+
+#: erp/templates/erp/rechnungen.html:30
+msgid "Fällig"
+msgstr "Đến hạn"
+
+#: erp/templates/erp/rechnung_detail.html:127
+msgid "Fällig am"
+msgstr "Đến hạn ngày"
+
+#: erp/templates/erp/rechnung_detail.html:122
+#: erp/templates/erp/rechnungen.html:28
+msgid "Gesamt"
+msgstr "Tổng cộng"
+
+#: erp/models.py:717
+msgid "Gesamtbetrag"
+msgstr "Tổng cộng"
+
+#: erp/templates/erp/lieferung_detail.html:110
+msgid "Gewicht brutto"
+msgstr "Khối lượng cả bao bì"
+
+#: erp/templates/erp/base.html:138
+msgid "Hauptnavigation"
+msgstr "Điều hướng chính"
+
+#: erp/constants.py:37
+msgid "Haushalt"
+msgstr "Đồ gia dụng"
+
+#: erp/constants.py:74
+msgid "Inaktiv"
+msgstr "Không hoạt động"
+
+#: erp/models.py:320
+msgid "Interne Notizen"
+msgstr "Ghi chú nội bộ"
+
+#: erp/models.py:197
+msgid "Interne SKU"
+msgstr "SKU nội bộ"
+
+#: erp/models.py:52
+msgid "Jahr"
+msgstr "Năm"
+
+#: erp/templates/erp/bewegungen.html:9
+msgid "Jede Bestandsveränderung mit Referenz auf ihren Beleg. Die letzten 300 Einträge."
+msgstr "Mọi thay đổi tồn kho kèm tham chiếu chứng từ. 300 bản ghi gần nhất."
+
+#: erp/constants.py:49
+msgid "Karton"
+msgstr "Thùng"
+
+#: erp/models.py:208
+#: erp/templates/erp/produkte.html:77
+msgid "Kategorie"
+msgstr "Danh mục"
+
+#: erp/templates/erp/produkte.html:10
+msgid "Kein Lager angelegt"
+msgstr "Chưa tạo kho nào"
+
+#: erp/templates/erp/base.html:171
+msgid "Kein Wechselkurs erfasst"
+msgstr "Chưa có tỷ giá"
+
+#: erp/templates/erp/produkte.html:106
+msgid "Keine Produkte gefunden."
+msgstr "Không tìm thấy sản phẩm nào."
+
+#: erp/constants.py:42
+msgid "Kleidung"
+msgstr "Quần áo"
+
+#: erp/models.py:294
+msgid "Kontaktperson"
+msgstr "Người liên hệ"
+
+#: erp/templates/erp/rechnung_detail.html:163
+msgid "Kopie aus den Kundendaten vom Tag der Rechnungsstellung."
+msgstr "Bản sao dữ liệu khách hàng tại ngày lập hóa đơn."
+
+#: erp/constants.py:38
+msgid "Kosmetik"
+msgstr "Mỹ phẩm"
+
+#: erp/models.py:323
+#: erp/models.py:457
+#: erp/models.py:674
+#: erp/templates/erp/lieferungen.html:23
+#: erp/templates/erp/rechnungen.html:27
+msgid "Kunde"
+msgstr "Khách hàng"
+
+#: erp/templates/erp/lieferung_form.html:24
+msgid "Kunde und Lieferadresse"
+msgstr "Khách hàng và địa chỉ giao hàng"
+
+#: erp/models.py:324
+msgid "Kunden"
+msgstr "Khách hàng"
+
+#: erp/models.py:288
+msgid "Kunden-ID"
+msgstr "Mã khách hàng nội bộ"
+
+#: erp/models.py:289
+#: erp/models.py:685
+msgid "Kundennummer"
+msgstr "Mã khách hàng"
+
+#: erp/models.py:291
+msgid "Kundentyp"
+msgstr "Loại khách hàng"
+
+#: erp/models.py:697
+msgid "Kurs"
+msgstr "Tỷ giá"
+
+#: erp/models.py:351
+msgid "Kurs Basis → Ziel"
+msgstr "Tỷ giá gốc → đích"
+
+#: erp/models.py:342
+msgid "Kurs-ID"
+msgstr "Mã tỷ giá"
+
+#: erp/models.py:694
+msgid "Kurs: Basiswährung"
+msgstr "Tỷ giá: tiền tệ gốc"
+
+#: erp/models.py:695
+msgid "Kurs: Zielwährung"
+msgstr "Tỷ giá: tiền tệ đích"
+
+#: erp/models.py:343
+#: erp/models.py:700
+msgid "Kursdatum"
+msgstr "Ngày tỷ giá"
+
+#: erp/models.py:699
+msgid "Kursquelle"
+msgstr "Nguồn tỷ giá"
+
+#: erp/models.py:405
+#: erp/templates/erp/base.html:160
+#: erp/templates/erp/bewegungen.html:24
+#: erp/templates/erp/lieferung_detail.html:14
+#: erp/templates/erp/lieferungen.html:24
+msgid "Lager"
+msgstr "Kho"
+
+#: erp/templates/erp/produkte.html:10
+msgid "Lager %(kennung)s · %(name)s"
+msgstr "Kho %(kennung)s · %(name)s"
+
+#: erp/models.py:154
+msgid "Lager-ID"
+msgstr "Mã kho"
+
+#: erp/models.py:419
+msgid "Lagerbewegung"
+msgstr "Biến động tồn kho"
+
+#: erp/models.py:420
+#: erp/templates/erp/bewegungen.html:3
+#: erp/templates/erp/bewegungen.html:8
+msgid "Lagerbewegungen"
+msgstr "Biến động tồn kho"
+
+#: erp/models.py:155
+msgid "Lagername"
+msgstr "Tên kho"
+
+#: erp/models.py:168
+msgid "Lagerort"
+msgstr "Địa điểm kho"
+
+#: erp/models.py:169
+msgid "Lagerorte"
+msgstr "Địa điểm kho"
+
+#: erp/models.py:159
+msgid "Lagerstatus"
+msgstr "Trạng thái kho"
+
+#: erp/models.py:97
+#: erp/models.py:156
+#: erp/models.py:477
+#: erp/models.py:691
+msgid "Land"
+msgstr "Quốc gia"
+
+#: erp/constants.py:40
+msgid "Lebensmittel"
+msgstr "Thực phẩm"
+
+#: erp/models.py:571
+msgid "Leer lassen übernimmt den Verkaufspreis aus dem Produkt."
+msgstr "Để trống sẽ lấy giá bán từ sản phẩm."
+
+#: erp/models.py:53
+msgid "Letzter Wert"
+msgstr "Giá trị cuối"
+
+#: erp/templates/erp/lieferung_detail.html:136
+msgid "Lieferadresse"
+msgstr "Địa chỉ giao hàng"
+
+#: erp/models.py:210
+msgid "Lieferant"
+msgstr "Nhà cung cấp"
+
+#: erp/models.py:463
+#: erp/templates/erp/lieferung_detail.html:13
+msgid "Lieferdatum"
+msgstr "Ngày giao hàng"
+
+#: erp/constants.py:66
+msgid "Lieferfreigabe"
+msgstr "Phát hành giao hàng"
+
+#: erp/models.py:579
+msgid "Lieferposition"
+msgstr "Dòng giao hàng"
+
+#: erp/models.py:580
+msgid "Lieferpositionen"
+msgstr "Dòng giao hàng"
+
+#: erp/templates/erp/lieferung_detail.html:22
+#: erp/templates/erp/lieferungen.html:21
+#: erp/templates/erp/rechnung_detail.html:22
+msgid "Lieferschein"
+msgstr "Phiếu giao hàng"
+
+#: erp/models.py:454
+msgid "Lieferscheinnummer"
+msgstr "Số phiếu giao hàng"
+
+#: erp/models.py:487
+#: erp/models.py:670
+msgid "Lieferung"
+msgstr "Đợt giao hàng"
+
+#: erp/templates/erp/lieferung_detail.html:8
+#: erp/templates/erp/lieferung_form.html:8
+msgid "Lieferung %(nummer)s"
+msgstr "Đợt giao hàng %(nummer)s"
+
+#: erp/templates/erp/lieferung_detail.html:128
+msgid "Lieferung %(nummer)s verbindlich freigeben? Der Bestand wird abgebucht und die Rechnung wird erstellt."
+msgstr "Phát hành chính thức đợt giao hàng %(nummer)s? Tồn kho sẽ bị trừ và hóa đơn sẽ được tạo."
+
+#: erp/models.py:307
+msgid "Lieferung: Land"
+msgstr "Giao hàng: quốc gia"
+
+#: erp/models.py:304
+msgid "Lieferung: PLZ"
+msgstr "Giao hàng: mã bưu chính"
+
+#: erp/models.py:306
+msgid "Lieferung: Provinz"
+msgstr "Giao hàng: tỉnh"
+
+#: erp/models.py:305
+msgid "Lieferung: Stadt"
+msgstr "Giao hàng: thành phố"
+
+#: erp/models.py:303
+msgid "Lieferung: Straße"
+msgstr "Giao hàng: đường"
+
+#: erp/models.py:488
+#: erp/templates/erp/base.html:141
+#: erp/templates/erp/lieferungen.html:3
+#: erp/templates/erp/lieferungen.html:8
+msgid "Lieferungen"
+msgstr "Đợt giao hàng"
+
+#: erp/constants.py:52
+msgid "Liter"
+msgstr "Lít"
+
+#: erp/templates/erp/lieferung_form.html:57
+msgid "Löschen"
+msgstr "Xóa"
+
+#: erp/constants.py:78
+msgid "Manuell"
+msgstr "Thủ công"
+
+#: erp/models.py:357
+msgid "Manuell gesetzt"
+msgstr "Đặt thủ công"
+
+#: erp/models.py:568
+#: erp/models.py:790
+#: erp/templates/erp/bewegungen.html:26
+#: erp/templates/erp/lieferung_detail.html:58
+#: erp/templates/erp/lieferung_form.html:53
+#: erp/templates/erp/rechnung_detail.html:38
+msgid "Menge"
+msgstr "Số lượng"
+
+#: erp/models.py:410
+msgid "Menge (+/-)"
+msgstr "Số lượng (+/-)"
+
+#: erp/templates/erp/lieferung_detail.html:109
+msgid "Menge gesamt"
+msgstr "Tổng số lượng"
+
+#: erp/templates/erp/produkte.html:79
+msgid "Mindest"
+msgstr "Tối thiểu"
+
+#: erp/models.py:229
+msgid "Mindestbestand"
+msgstr "Tồn kho tối thiểu"
+
+#: erp/models.py:200
+msgid "Name (Deutsch)"
+msgstr "Tên (tiếng Đức)"
+
+#: erp/models.py:201
+msgid "Name (English)"
+msgstr "Tên (tiếng Anh)"
+
+#: erp/models.py:202
+msgid "Name (Tiếng Việt)"
+msgstr "Tên (tiếng Việt)"
+
+#: erp/models.py:293
+msgid "Name / Firma"
+msgstr "Tên / công ty"
+
+#: erp/models.py:231
+msgid "Nettogewicht (kg)"
+msgstr "Khối lượng tịnh (kg)"
+
+#: erp/templates/erp/lieferung_form.html:3
+#: erp/templates/erp/lieferung_form.html:8
+#: erp/templates/erp/lieferungen.html:12
+#: erp/templates/erp/produkte.html:15
+msgid "Neue Lieferung"
+msgstr "Đợt giao hàng mới"
+
+#: erp/templates/erp/produkte.html:14
+msgid "Neues Produkt"
+msgstr "Sản phẩm mới"
+
+#: erp/templates/erp/bewegungen.html:45
+msgid "Noch keine Bewegungen erfasst."
+msgstr "Chưa ghi nhận biến động nào."
+
+#: erp/templates/erp/lieferungen.html:53
+msgid "Noch keine Lieferungen."
+msgstr "Chưa có đợt giao hàng nào."
+
+#: erp/templates/erp/lieferung_detail.html:87
+msgid "Noch keine Positionen erfasst."
+msgstr "Chưa nhập dòng nào."
+
+#: erp/templates/erp/rechnungen.html:59
+msgid "Noch keine Rechnungen. Sie entstehen bei der Freigabe einer Lieferung."
+msgstr "Chưa có hóa đơn nào. Hóa đơn được tạo khi phát hành đợt giao hàng."
+
+#: erp/templates/erp/rechnung_detail.html:84
+msgid "Noch keine Zahlung erfasst."
+msgstr "Chưa ghi nhận thanh toán nào."
+
+#: erp/models.py:662
+msgid "Noch nicht bezahlt"
+msgstr "Chưa thanh toán"
+
+#: erp/models.py:359
+#: erp/models.py:415
+#: erp/models.py:481
+#: erp/models.py:576
+#: erp/models.py:831
+#: erp/templates/erp/lieferung_detail.html:96
+#: erp/templates/erp/lieferung_form.html:56
+#: erp/templates/erp/rechnung_detail.html:73
+msgid "Notiz"
+msgstr "Ghi chú"
+
+#: erp/models.py:165
+#: erp/models.py:240
+msgid "Notizen"
+msgstr "Ghi chú"
+
+#: erp/models.py:56
+msgid "Nummernkreis"
+msgstr "Dãy số chứng từ"
+
+#: erp/models.py:57
+msgid "Nummernkreise"
+msgstr "Dãy số chứng từ"
+
+#: erp/templates/erp/produkte.html:42
+msgid "Nur diese anzeigen"
+msgstr "Chỉ hiển thị những sản phẩm này"
+
+#: erp/templates/erp/rechnung_detail.html:124
+#: erp/templates/erp/rechnungen.html:29
+msgid "Offen"
+msgstr "Còn lại"
+
+#: erp/templates/erp/produkte.html:29
+msgid "Offene Entwürfe"
+msgstr "Bản nháp đang mở"
+
+#: erp/templates/erp/produkte.html:33
+#: erp/templates/erp/rechnungen.html:15
+msgid "Offene Forderungen"
+msgstr "Khoản phải thu"
+
+#: erp/models.py:94
+#: erp/models.py:474
+#: erp/models.py:688
+msgid "PLZ"
+msgstr "Mã bưu chính"
+
+#: erp/constants.py:48
+msgid "Packung"
+msgstr "Gói"
+
+#: erp/templates/erp/lieferung_detail.html:56
+#: erp/templates/erp/rechnung_detail.html:36
+msgid "Pos."
+msgstr "STT"
+
+#: erp/models.py:556
+#: erp/models.py:780
+msgid "Position"
+msgstr "Dòng"
+
+#: erp/templates/erp/lieferung_detail.html:51
+#: erp/templates/erp/lieferung_detail.html:108
+#: erp/templates/erp/lieferung_detail.html:50
+#: erp/templates/erp/lieferung_form.html:39
+#: erp/templates/erp/lieferungen.html:25
+#: erp/templates/erp/rechnung_detail.html:31
+msgid "Positionen"
+msgstr "Các dòng"
+
+#: erp/constants.py:58
+msgid "Privatkunde"
+msgstr "Khách hàng cá nhân"
+
+#: erp/models.py:245
+#: erp/models.py:401
+#: erp/models.py:558
+#: erp/models.py:782
+#: erp/templates/erp/bewegungen.html:23
+#: erp/templates/erp/lieferung_form.html:52
+msgid "Produkt"
+msgstr "Sản phẩm"
+
+#: erp/models.py:196
+msgid "Produkt-ID"
+msgstr "Mã sản phẩm"
+
+#: erp/models.py:246
+#: erp/templates/erp/base.html:139
+msgid "Produkte"
+msgstr "Sản phẩm"
+
+#: erp/templates/erp/produkte.html:3
+#: erp/templates/erp/produkte.html:8
+msgid "Produkte und Bestand"
+msgstr "Sản phẩm và tồn kho"
+
+#: erp/templates/erp/lieferung_detail.html:38
+msgid "Produkte und Mengen erfassen"
+msgstr "Nhập sản phẩm và số lượng"
+
+#: erp/templates/erp/lieferung_form.html:9
+msgid "Produkte und Mengen erfassen. Der Bestand wird erst bei der Freigabe abgebucht."
+msgstr "Nhập sản phẩm và số lượng. Tồn kho chỉ bị trừ khi phát hành."
+
+#: erp/templates/erp/produkte.html:52
+msgid "Produktliste"
+msgstr "Danh sách sản phẩm"
+
+#: erp/models.py:476
+#: erp/models.py:690
+msgid "Provinz"
+msgstr "Tỉnh"
+
+#: erp/models.py:355
+#: erp/templates/erp/rechnung_detail.html:139
+msgid "Quelle"
+msgstr "Nguồn"
+
+#: erp/models.py:707
+#: erp/templates/erp/rechnung_detail.html:41
+#: erp/templates/erp/rechnung_detail.html:116
+msgid "Rabatt"
+msgstr "Giảm giá"
+
+#: erp/templates/erp/lieferung_form.html:55
+msgid "Rabatt %"
+msgstr "Giảm giá %"
+
+#: erp/models.py:574
+#: erp/models.py:793
+msgid "Rabatt in Prozent"
+msgstr "Giảm giá theo phần trăm"
+
+#: erp/models.py:724
+#: erp/models.py:826
+#: erp/templates/erp/lieferungen.html:28
+#: erp/templates/erp/rechnungen.html:25
+msgid "Rechnung"
+msgstr "Hóa đơn"
+
+#: erp/templates/erp/lieferung_detail.html:24
+#: erp/templates/erp/rechnung_detail.html:8
+msgid "Rechnung %(nummer)s"
+msgstr "Hóa đơn %(nummer)s"
+
+#: erp/templates/erp/rechnung_detail.html:23
+msgid "Rechnung drucken"
+msgstr "In hóa đơn"
+
+#: erp/models.py:301
+msgid "Rechnung: Land"
+msgstr "Hóa đơn: quốc gia"
+
+#: erp/models.py:298
+msgid "Rechnung: PLZ"
+msgstr "Hóa đơn: mã bưu chính"
+
+#: erp/models.py:300
+msgid "Rechnung: Provinz"
+msgstr "Hóa đơn: tỉnh"
+
+#: erp/models.py:299
+msgid "Rechnung: Stadt"
+msgstr "Hóa đơn: thành phố"
+
+#: erp/models.py:297
+msgid "Rechnung: Straße"
+msgstr "Hóa đơn: đường"
+
+#: erp/models.py:725
+#: erp/templates/erp/base.html:142
+#: erp/templates/erp/rechnungen.html:3
+#: erp/templates/erp/rechnungen.html:8
+msgid "Rechnungen"
+msgstr "Hóa đơn"
+
+#: erp/templates/erp/rechnungen.html:9
+msgid "Rechnungen entstehen bei der Freigabe einer Lieferung und werden nicht mehr verändert."
+msgstr "Hóa đơn được tạo khi phát hành đợt giao hàng và sau đó không thay đổi nữa."
+
+#: erp/models.py:676
+#: erp/templates/erp/rechnung_detail.html:17
+msgid "Rechnungsdatum"
+msgstr "Ngày hóa đơn"
+
+#: erp/templates/erp/rechnung_detail.html:153
+msgid "Rechnungsempfänger"
+msgstr "Người nhận hóa đơn"
+
+#: erp/models.py:667
+msgid "Rechnungsnummer"
+msgstr "Số hóa đơn"
+
+#: erp/models.py:798
+msgid "Rechnungsposition"
+msgstr "Dòng hóa đơn"
+
+#: erp/models.py:799
+#: erp/templates/erp/rechnung_detail.html:30
+msgid "Rechnungspositionen"
+msgstr "Dòng hóa đơn"
+
+#: erp/models.py:413
+#: erp/templates/erp/bewegungen.html:27
+msgid "Referenz"
+msgstr "Tham chiếu"
+
+#: erp/models.py:226
+msgid "Referenzkurs EUR → VND"
+msgstr "Tỷ giá tham chiếu EUR → VND"
+
+#: erp/models.py:223
+msgid "Referenzpreis EUR"
+msgstr "Giá tham chiếu EUR"
+
+#: erp/models.py:412
+msgid "Referenztyp"
+msgstr "Loại tham chiếu"
+
+#: erp/models.py:118
+msgid "Reine Darstellungs- und Berechnungsoption. Sie ist keine Aussage darüber, ob Umsatzsteuer rechtlich geschuldet ist. Steuersatz und Pflichtangaben vor dem Produktivbetrieb fachlich klären."
+msgstr "Chỉ là tùy chọn hiển thị và tính toán. Đây không phải là kết luận về việc có phải nộp thuế GTGT hay không. Hãy xác nhận thuế suất và các thông tin bắt buộc với chuyên gia trước khi sử dụng chính thức."
+
+#: erp/models.py:562
+#: erp/models.py:785
+#: erp/templates/erp/produkte.html:76
+msgid "SKU"
+msgstr "SKU"
+
+#: erp/models.py:198
+msgid "SKU des Lieferanten"
+msgstr "SKU của nhà cung cấp"
+
+#: erp/models.py:51
+msgid "Schlüssel"
+msgstr "Khóa"
+
+#: erp/models.py:480
+#: erp/templates/erp/lieferung_detail.html:144
+msgid "Sendungsreferenz"
+msgstr "Mã vận đơn"
+
+#: erp/constants.py:54
+msgid "Set"
+msgstr "Bộ"
+
+#: erp/constants.py:81
+msgid "Sonstige"
+msgstr "Khác"
+
+#: erp/constants.py:43
+#: erp/constants.py:60
+msgid "Sonstiges"
+msgstr "Khác"
+
+#: erp/models.py:479
+#: erp/templates/erp/lieferung_detail.html:143
+msgid "Spediteur"
+msgstr "Đơn vị vận chuyển"
+
+#: erp/constants.py:39
+msgid "Spielwaren"
+msgstr "Đồ chơi"
+
+#: erp/templates/erp/base.html:150
+msgid "Sprache"
+msgstr "Ngôn ngữ"
+
+#: erp/models.py:95
+#: erp/models.py:475
+#: erp/models.py:689
+msgid "Stadt"
+msgstr "Thành phố"
+
+#: erp/templates/erp/rechnung_detail.html:139
+msgid "Stand"
+msgstr "Cập nhật"
+
+#: erp/models.py:162
+msgid "Standard-Ausgangslager"
+msgstr "Kho xuất mặc định"
+
+#: erp/models.py:107
+msgid "Standard-Dokumentensprache"
+msgstr "Ngôn ngữ chứng từ mặc định"
+
+#: erp/models.py:110
+msgid "Standard-Rechnungswährung"
+msgstr "Tiền tệ hóa đơn mặc định"
+
+#: erp/models.py:113
+msgid "Standard-Zahlungsziel (Tage)"
+msgstr "Điều khoản thanh toán mặc định (ngày)"
+
+#: erp/models.py:465
+#: erp/templates/erp/lieferungen.html:27
+#: erp/templates/erp/rechnungen.html:31
+msgid "Status"
+msgstr "Trạng thái"
+
+#: erp/models.py:295
+#: erp/models.py:686
+#: erp/templates/erp/rechnung_detail.html:160
+msgid "Steuer-ID"
+msgstr "Mã số thuế"
+
+#: erp/models.py:714
+msgid "Steuerbetrag"
+msgstr "Tiền thuế"
+
+#: erp/models.py:719
+msgid "Steuerhinweis"
+msgstr "Ghi chú thuế"
+
+#: erp/models.py:128
+msgid "Steuerlicher Pflichthinweis auf der Rechnung"
+msgstr "Ghi chú thuế bắt buộc trên hóa đơn"
+
+#: erp/models.py:711
+msgid "Steuersatz"
+msgstr "Thuế suất"
+
+#: erp/models.py:125
+msgid "Steuersatz in Prozent"
+msgstr "Thuế suất theo phần trăm"
+
+#: erp/constants.py:69
+msgid "Storno"
+msgstr "Hủy"
+
+#: erp/models.py:473
+#: erp/models.py:687
+msgid "Straße"
+msgstr "Đường"
+
+#: erp/constants.py:47
+msgid "Stück"
+msgstr "Cái"
+
+#: erp/models.py:795
+#: erp/templates/erp/lieferung_detail.html:62
+#: erp/templates/erp/rechnung_detail.html:42
+msgid "Summe"
+msgstr "Thành tiền"
+
+#: erp/templates/erp/lieferung_detail.html:106
+msgid "Summen"
+msgstr "Tổng hợp"
+
+#: erp/models.py:663
+msgid "Teilweise bezahlt"
+msgstr "Thanh toán một phần"
+
+#: erp/models.py:100
+#: erp/models.py:310
+msgid "Telefon"
+msgstr "Điện thoại"
+
+#: erp/constants.py:68
+msgid "Transfer Ausgang"
+msgstr "Chuyển ra kho"
+
+#: erp/constants.py:67
+msgid "Transfer Eingang"
+msgstr "Chuyển vào kho"
+
+#: erp/templates/erp/bewegungen.html:25
+msgid "Typ"
+msgstr "Loại"
+
+#: erp/models.py:98
+msgid "USt-ID"
+msgstr "Mã số thuế GTGT"
+
+#: erp/templates/erp/rechnung_detail.html:119
+msgid "Umsatzsteuer"
+msgstr "Thuế GTGT"
+
+#: erp/models.py:117
+msgid "Umsatzsteuer auf Rechnungen ausweisen"
+msgstr "Kê khai thuế GTGT trên hóa đơn"
+
+#: erp/models.py:709
+msgid "Umsatzsteuer ausgewiesen"
+msgstr "Có kê khai thuế GTGT"
+
+#: erp/templates/erp/lieferung_detail.html:114
+msgid "Umsatzsteuer und Gesamtbetrag entstehen mit der Rechnung bei der Freigabe."
+msgstr "Thuế GTGT và tổng cộng được tạo cùng hóa đơn khi phát hành."
+
+#: erp/templates/erp/produkte.html:25
+msgid "Unter Mindestbestand"
+msgstr "Dưới tồn kho tối thiểu"
+
+#: erp/constants.py:59
+msgid "Unternehmen"
+msgstr "Doanh nghiệp"
+
+#: erp/models.py:237
+msgid "Ursprungsland"
+msgstr "Nước xuất xứ"
+
+#: erp/templates/erp/produkte.html:81
+msgid "VK VND"
+msgstr "Giá bán VND"
+
+#: erp/templates/erp/lieferung_detail.html:120
+#: erp/templates/erp/lieferung_detail.html:129
+msgid "Verbindlich freigeben"
+msgstr "Phát hành chính thức"
+
+#: erp/models.py:220
+msgid "Verbindlicher Verkaufspreis. Der EUR-Wert ist nur Referenz."
+msgstr "Giá bán chính thức. Giá trị EUR chỉ để tham khảo."
+
+#: erp/models.py:219
+msgid "Verkaufspreis VND"
+msgstr "Giá bán VND"
+
+#: erp/models.py:236
+msgid "Verpackungsinfo"
+msgstr "Thông tin đóng gói"
+
+#: erp/templates/erp/base.html:143
+msgid "Verwaltung"
+msgstr "Quản trị"
+
+#: erp/models.py:664
+msgid "Vollständig bezahlt"
+msgstr "Đã thanh toán đủ"
+
+#: erp/templates/erp/produkte.html:41
+msgid "Vor der nächsten Lieferfreigabe prüfen, sonst reicht der Bestand nicht."
+msgstr "Hãy kiểm tra trước lần phát hành giao hàng tiếp theo, nếu không tồn kho sẽ không đủ."
+
+#: erp/constants.py:64
+msgid "Wareneingang"
+msgstr "Nhập kho"
+
+#: erp/templates/erp/bewegungen.html:12
+msgid "Wareneingang erfassen"
+msgstr "Ghi nhận nhập kho"
+
+#: erp/models.py:362
+msgid "Wechselkurs"
+msgstr "Tỷ giá"
+
+#: erp/models.py:363
+msgid "Wechselkurse"
+msgstr "Tỷ giá"
+
+#: erp/templates/erp/base.html:156
+msgid "Wechseln"
+msgstr "Chuyển"
+
+#: erp/models.py:467
+#: erp/models.py:677
+msgid "Währung"
+msgstr "Tiền tệ"
+
+#: erp/models.py:834
+msgid "Zahlung"
+msgstr "Thanh toán"
+
+#: erp/templates/erp/rechnung_detail.html:101
+msgid "Zahlung erfassen"
+msgstr "Ghi nhận thanh toán"
+
+#: erp/models.py:835
+#: erp/templates/erp/rechnung_detail.html:66
+#: erp/templates/erp/rechnung_detail.html:65
+msgid "Zahlungen"
+msgstr "Thanh toán"
+
+#: erp/models.py:829
+msgid "Zahlungsdatum"
+msgstr "Ngày thanh toán"
+
+#: erp/models.py:313
+msgid "Zahlungswährung"
+msgstr "Tiền tệ thanh toán"
+
+#: erp/templates/erp/rechnung_detail.html:128
+msgid "Zahlungsziel %(tage)s Tage"
+msgstr "Điều khoản thanh toán %(tage)s ngày"
+
+#: erp/models.py:315
+#: erp/models.py:681
+msgid "Zahlungsziel (Tage)"
+msgstr "Điều khoản thanh toán (ngày)"
+
+#: erp/templates/erp/lieferung_form.html:86
+msgid "Zeile hinzufügen"
+msgstr "Thêm dòng"
+
+#: erp/models.py:348
+msgid "Zielwährung"
+msgstr "Tiền tệ đích"
+
+#: erp/models.py:410
+msgid "Zugang positiv, Abgang negativ."
+msgstr "Nhập là số dương, xuất là số âm."
+
+#: erp/models.py:704
+#: erp/templates/erp/lieferung_detail.html:111
+#: erp/templates/erp/lieferungen.html:26
+#: erp/templates/erp/rechnung_detail.html:114
+msgid "Zwischensumme"
+msgstr "Tổng phụ"
+
+#: erp/templates/erp/produkte.html:65
+msgid "auch inaktive"
+msgstr "kể cả không hoạt động"
+
+#: erp/templates/erp/rechnungen.html:50
+msgid "bezahlt"
+msgstr "đã thanh toán"
+
+#: erp/templates/erp/rechnung_detail.html:140
+msgid "entspricht"
+msgstr "tương đương"
+
+#: erp/templates/erp/lieferung_detail.html:15
+msgid "freigegeben am"
+msgstr "phát hành ngày"
+
+#: erp/templates/erp/produkte.html:89
+msgid "inaktiv"
+msgstr "không hoạt động"
+
+#: erp/templates/erp/rechnung_detail.html:120
+msgid "nicht ausgewiesen"
+msgstr "không kê khai"
+
+#: erp/templates/erp/produkte.html:62
+msgid "nur unter Mindestbestand"
+msgstr "chỉ dưới tồn kho tối thiểu"
+
+#: erp/templates/erp/rechnungen.html:54
+msgid "offen"
+msgstr "chưa thanh toán"
+
+#: erp/templates/erp/rechnungen.html:52
+msgid "teilweise"
+msgstr "một phần"
+
+#: erp/templates/erp/rechnungen.html:39
+msgid "zu %(nummer)s"
+msgstr "cho %(nummer)s"
+
+#: erp/templates/erp/rechnung_detail.html:18
+msgid "zu Lieferung"
+msgstr "cho đợt giao hàng"
+
+#: erp/templates/erp/rechnung_detail.html:10
+#: erp/templates/erp/rechnungen.html:48
+msgid "überfällig"
+msgstr "quá hạn"
+
+msgid "alle"
+msgstr "tất cả"
+
+msgid "Code"
+msgstr "Mã"
+
+msgid "Hauptkategorie"
+msgstr "Danh mục chính"
+
+msgid "Leer lassen, wenn dies selbst eine Hauptkategorie ist."
+msgstr "Để trống nếu đây là danh mục chính."
+
+msgid "Reihenfolge"
+msgstr "Thứ tự"
+
+msgid "Kategorien"
+msgstr "Danh mục"
+
+msgid "Möglichst eine Unterkategorie wählen."
+msgstr "Nên chọn danh mục con."
+
+msgid "Manuell angelegt"
+msgstr "Tạo thủ công"
+
+msgid "KiotViet"
+msgstr "KiotViet"
+
+msgid "Online-/Ladenfund"
+msgstr "Tìm thấy online / tại cửa hàng"
+
+msgid "manuell gepflegt"
+msgstr "nhập thủ công"
+
+msgid "maschinell übersetzt"
+msgstr "dịch máy"
+
+msgid "geprüft"
+msgstr "đã kiểm tra"
+
+msgid "Leer lassen: Swiftsuite vergibt eine eigene Nummer (P00001 …). Produkte aus KiotViet behalten ihren KiotViet-Code."
+msgstr "Để trống: Swiftsuite tự cấp mã (P00001 …). Sản phẩm từ KiotViet giữ mã KiotViet."
+
+msgid "Leer lassen: wird wie die Produkt-ID gesetzt."
+msgstr "Để trống: lấy theo mã sản phẩm."
+
+msgid "Marke"
+msgstr "Thương hiệu"
+
+msgid "Herkunft"
+msgstr "Nguồn gốc"
+
+msgid "KiotViet-Code"
+msgstr "Mã KiotViet"
+
+msgid "KiotViet-Codes"
+msgstr "Mã KiotViet"
+
+msgid "Schlüssel für den wiederholten Abgleich mit KiotViet."
+msgstr "Khóa để đồng bộ lặp lại với KiotViet."
+
+msgid "Angelegt in KiotViet"
+msgstr "Ngày tạo trên KiotViet"
+
+msgid "Händler"
+msgstr "Nhà bán lẻ"
+
+msgid "Quell-URL"
+msgstr "Đường dẫn nguồn"
+
+msgid "Übersetzungsstatus DE"
+msgstr "Trạng thái dịch DE"
+
+msgid "Übersetzungsstatus EN"
+msgstr "Trạng thái dịch EN"
+
+msgid "Übersetzungsstatus VI"
+msgstr "Trạng thái dịch VI"
+
+msgid "führend"
+msgstr "mã chính"
+
+msgid "zusammengeführt"
+msgstr "đã gộp"
+
+msgid "gelöscht (vor 2023)"
+msgstr "đã xóa (trước 2023)"
+
+msgid "Führender Code"
+msgstr "Mã chính"
+
+msgid "Name, Marke, SKU oder Code suchen"
+msgstr "Tìm theo tên, thương hiệu, SKU hoặc mã"
+
+msgid "EK VND"
+msgstr "Giá mua VND"
+
+msgid "Seiten"
+msgstr "Trang"
+
+msgid "Zurück"
+msgstr "Trước"
+
+msgid "Weiter"
+msgstr "Tiếp"
+
+msgid "Seite %(nummer)s von %(gesamt)s · %(anzahl)s Artikel"
+msgstr "Trang %(nummer)s / %(gesamt)s · %(anzahl)s sản phẩm"
+
+msgid "Namen und Beschreibungen"
+msgstr "Tên và mô tả"
+
+msgid "Preise"
+msgstr "Giá"
+
+msgid "Lager und Versand"
+msgstr "Kho và vận chuyển"
+
+msgid "Produkt suchen: Name, SKU oder Code"
+msgstr "Tìm sản phẩm: tên, SKU hoặc mã"
+
+msgid "Keine Treffer"
+msgstr "Không có kết quả"
+
+# --- Swiftsuite: Startseite, Anmeldung, kundenbezogene Beschaffung, Zahlungen ---
+
+msgid "Lagerware"
+msgstr "Hàng có sẵn trong kho"
+
+msgid "Kundenbezogene Beschaffung"
+msgstr "Mua hàng theo đơn của khách"
+
+msgid "Kundenbezogene Beschaffung."
+msgstr "Mua hàng theo đơn của khách."
+
+msgid "Kundenbezogen"
+msgstr "Theo đơn khách"
+
+msgid "Bestellart"
+msgstr "Loại đơn hàng"
+
+msgid "Kundenbezogene Beschaffung bucht bei der Freigabe Wareneingang und Abgang zugleich, ohne Bestandsprüfung."
+msgstr "Mua hàng theo đơn của khách: khi duyệt sẽ ghi nhập kho và xuất kho cùng lúc, không kiểm tra tồn kho."
+
+msgid "Rechnung auswählen"
+msgstr "Chọn hóa đơn"
+
+msgid "Benutzername"
+msgstr "Tên đăng nhập"
+
+msgid "Passwort"
+msgstr "Mật khẩu"
+
+msgid "Neue Bestellung"
+msgstr "Đơn hàng mới"
+
+msgid "Neue Bestellung (Lagerware)"
+msgstr "Đơn hàng mới (hàng có sẵn)"
+
+msgid "Neue Bestellung (Kundenbezogene Beschaffung)"
+msgstr "Đơn hàng mới (mua theo đơn khách)"
+
+msgid "Ware aus dem Lager. Die Freigabe prüft und bucht den Bestand."
+msgstr "Hàng lấy từ kho. Khi duyệt sẽ kiểm tra và trừ tồn kho."
+
+msgid "Ware wird eigens für den Kunden eingekauft. Eingang und Abgang werden zugleich gebucht."
+msgstr "Hàng được mua riêng cho khách. Nhập kho và xuất kho được ghi cùng lúc."
+
+msgid "Neuer Zahlungseingang"
+msgstr "Ghi nhận thanh toán mới"
+
+msgid "Zahlung einer offenen Rechnung zuordnen."
+msgstr "Gán khoản thanh toán cho hóa đơn chưa thanh toán."
+
+
+msgid "Produkt mit Namen, Preisen und Kategorie anlegen."
+msgstr "Tạo sản phẩm với tên, giá và danh mục."
+
+msgid "Neuer Umrechnungskurs"
+msgstr "Tỷ giá mới"
+
+msgid "EUR/VND-Kurs mit Datum erfassen."
+msgstr "Nhập tỷ giá EUR/VND kèm ngày."
+
+msgid "Zahlungseingänge zu Rechnungen. Teilzahlungen sind möglich."
+msgstr "Các khoản thanh toán cho hóa đơn. Có thể thanh toán từng phần."
+
+msgid "Offene Rechnungen"
+msgstr "Hóa đơn chưa thanh toán"
+
+msgid "Zahlungseingänge"
+msgstr "Các khoản đã nhận"
+
+msgid "fällig"
+msgstr "đến hạn"
+
+msgid "Alle Rechnungen sind bezahlt."
+msgstr "Tất cả hóa đơn đã được thanh toán."
+
+msgid "Wareneingang und Abgang wurden einmalig gebucht."
+msgstr "Nhập kho và xuất kho đã được ghi một lần."
+
+msgid "Rechnung %(nummer)s wurde angelegt."
+msgstr "Đã tạo hóa đơn %(nummer)s."
+
+msgid "Der Bestand wird nicht geprüft. Die Freigabe bucht für jedes Produkt einen Wareneingang und den gleich großen Abgang; der Lagerbestand bleibt unverändert."
+msgstr "Không kiểm tra tồn kho. Khi duyệt, mỗi sản phẩm được ghi một lần nhập kho và một lần xuất kho bằng nhau; tồn kho không thay đổi."
+
+msgid "Dieser Schritt bucht Wareneingang und Abgang und erzeugt die Rechnung. Er lässt sich nicht zurücknehmen."
+msgstr "Bước này ghi nhập kho, xuất kho và tạo hóa đơn. Không thể hoàn tác."
+
+msgid "Anmelden"
+msgstr "Đăng nhập"
+
+msgid "Bitte mit Benutzername und Passwort anmelden."
+msgstr "Vui lòng đăng nhập bằng tên đăng nhập và mật khẩu."
+
+msgid "Benutzername oder Passwort ist falsch."
+msgstr "Tên đăng nhập hoặc mật khẩu không đúng."
+
+msgid "Es ist noch kein Benutzer angelegt. Im Projektordner einmalig <code>python manage.py createsuperuser</code> ausführen."
+msgstr "Chưa có người dùng nào. Hãy chạy một lần <code>python manage.py createsuperuser</code> trong thư mục dự án."
+
+msgid "Angemeldet als %(name)s. Was steht an?"
+msgstr "Đã đăng nhập: %(name)s. Hôm nay cần làm gì?"
+
+msgid "Wichtigste Vorgänge"
+msgstr "Công việc chính"
+
+msgid "Zum Hauptmenü"
+msgstr "Về menu chính"
+
+msgid "Start"
+msgstr "Trang chủ"
+
+msgid "Abmelden"
+msgstr "Đăng xuất"
+
+msgid "Produkte und Mengen erfassen. Die Ware wird eigens für den Kunden beschafft: Bei der Freigabe werden Wareneingang und Abgang zugleich gebucht, ohne Bestandsprüfung."
+msgstr "Nhập sản phẩm và số lượng. Hàng được mua riêng cho khách: khi duyệt, nhập kho và xuất kho được ghi cùng lúc, không kiểm tra tồn kho."
+
+msgid "Rechnung auswählen, Betrag und Datum erfassen. Teilzahlungen sind möglich."
+msgstr "Chọn hóa đơn, nhập số tiền và ngày. Có thể thanh toán từng phần."
+
+msgid "Es gibt keine offenen Rechnungen."
+msgstr "Không có hóa đơn nào chưa thanh toán."
+
+msgid "Zurück zum Hauptmenü"
+msgstr "Quay lại menu chính"
+
+msgid "Standard-Bestellart"
+msgstr "Loại đơn hàng mặc định"
+
+msgid "Wird bei einer neuen Bestellung mit der Kundenauswahl vorausgewählt und bleibt änderbar."
+msgstr "Được chọn sẵn khi chọn khách hàng cho đơn hàng mới; vẫn có thể thay đổi."
+
+# Berichte (E5b)
+msgid "KiotViet und Swiftsuite"
+msgstr "KiotViet và Swiftsuite"
+
+msgid "Nur KiotViet"
+msgstr "Chỉ KiotViet"
+
+msgid "Nur Swiftsuite"
+msgstr "Chỉ Swiftsuite"
+
+msgid "Eigener Zeitraum"
+msgstr "Khoảng thời gian tùy chọn"
+
+msgid "Dieser Monat"
+msgstr "Tháng này"
+
+msgid "Letzte 3 Monate"
+msgstr "3 tháng gần nhất"
+
+msgid "Letzte 12 Monate"
+msgstr "12 tháng gần nhất"
+
+msgid "Dieses Jahr"
+msgstr "Năm nay"
+
+msgid "Letztes Jahr"
+msgstr "Năm ngoái"
+
+msgid "Gesamter Zeitraum"
+msgstr "Toàn bộ thời gian"
+
+msgid "Kein Vergleich"
+msgstr "Không so sánh"
+
+msgid "Vorperiode"
+msgstr "Kỳ trước"
+
+msgid "Vorjahr"
+msgstr "Năm trước"
+
+msgid "Umsatz und Absatz je Produkt und Monat"
+msgstr "Doanh thu và số lượng theo sản phẩm và tháng"
+
+msgid "Matrix Produkt × Monat, auch je Kategorie."
+msgstr "Bảng sản phẩm × tháng, cũng theo danh mục."
+
+msgid "Top- und Flop-Produkte"
+msgstr "Sản phẩm bán chạy và bán chậm"
+
+msgid "Ranglisten nach Umsatz, Menge und Kunden; stärkste Rückgänge."
+msgstr "Xếp hạng theo doanh thu, số lượng và khách hàng; giảm mạnh nhất."
+
+msgid "Umsatz und Gewinn je Kunde"
+msgstr "Doanh thu và lợi nhuận theo khách hàng"
+
+msgid "Umsatz, Anteil, Bestellungen, Rohertrag, Veränderung."
+msgstr "Doanh thu, tỷ trọng, đơn hàng, lãi gộp, thay đổi."
+
+msgid "Bestellhäufigkeit"
+msgstr "Tần suất đặt hàng"
+
+msgid "Abstände zwischen Bestellungen, überfällige Kunden."
+msgstr "Khoảng cách giữa các đơn, khách hàng quá hạn."
+
+msgid "Ø Bestellwert"
+msgstr "Giá trị đơn trung bình"
+
+msgid "Durchschnitt und Median je Monat und Kunde."
+msgstr "Trung bình và trung vị theo tháng và khách hàng."
+
+msgid "Häufig gemeinsam gekauft"
+msgstr "Thường được mua cùng nhau"
+
+msgid "Produkt- und Kategoriepaare in derselben Bestellung."
+msgstr "Cặp sản phẩm và danh mục trong cùng một đơn."
+
+msgid "Kundenbindung"
+msgstr "Giữ chân khách hàng"
+
+msgid "Aktive, neue, wiederkehrende und verlorene Kunden."
+msgstr "Khách hàng đang mua, mới, quay lại và đã mất."
+
+msgid "Ladenhüter"
+msgstr "Hàng tồn lâu"
+
+msgid "Produkte ohne Verkauf seit X Monaten."
+msgstr "Sản phẩm không bán được trong X tháng."
+
+msgid "Produktmargen und Preisentwicklung"
+msgstr "Biên lợi nhuận và diễn biến giá"
+
+msgid "Ø Verkaufspreis im Zeitverlauf, Marge mit EK."
+msgstr "Giá bán trung bình theo thời gian, biên lợi nhuận theo giá nhập."
+
+msgid "mit Versandkosten"
+msgstr "gồm phí vận chuyển"
+
+msgid "mit auffälligen Positionen"
+msgstr "gồm các dòng bất thường"
+
+msgid "Berichte"
+msgstr "Báo cáo"
+
+msgid "Umsatz nach Kunde, Produkt und Monat – mit Filtern, Excel-Download und Diagrammen."
+msgstr "Doanh thu theo khách hàng, sản phẩm và tháng – có bộ lọc, tải Excel và biểu đồ."
+
+msgid "Verkaufspositionen (Rohdaten)"
+msgstr "Dòng bán hàng (dữ liệu gốc)"
+
+msgid "Beleg"
+msgstr "Chứng từ"
+
+msgid "Artikelcode"
+msgstr "Mã hàng"
+
+msgid "Unterkategorie"
+msgstr "Danh mục con"
+
+msgid "Preis/Stück"
+msgstr "Đơn giá"
+
+msgid "Rabattanteil"
+msgstr "Phần giảm giá"
+
+msgid "Nettoumsatz"
+msgstr "Doanh thu thuần"
+
+msgid "Umsatz netto"
+msgstr "Doanh thu thuần"
+
+msgid "Bestellungen"
+msgstr "Đơn hàng"
+
+msgid "Kunden mit Kauf"
+msgstr "Khách hàng có mua"
+
+msgid "Mit Produktfiltern rechnen die Kennzahlen auf Positionsebene. Positionen gibt es aus KiotViet ab 2023."
+msgstr "Khi lọc theo sản phẩm, chỉ số được tính theo dòng hàng. Dòng hàng từ KiotViet có từ năm 2023."
+
+msgid "folgt"
+msgstr "sắp có"
+
+msgid "Eine Zeile je verkaufter Position mit allen Merkmalen – für eigene Auswertungen in Excel."
+msgstr "Mỗi dòng hàng đã bán một hàng với đầy đủ thuộc tính – để tự phân tích trong Excel."
+
+msgid "Noch keine Swiftsuite-Rechnungen; alle Verkäufe stammen aus KiotViet."
+msgstr "Chưa có hóa đơn Swiftsuite; mọi doanh số đều từ KiotViet."
+
+msgid "Noch keine Verkaufsdaten vorhanden. Die KiotViet-Historie wird mit <code>python manage.py import_kiotviet_verkaeufe</code> importiert; neue Rechnungen erscheinen automatisch."
+msgstr "Chưa có dữ liệu bán hàng. Nhập lịch sử KiotViet bằng <code>python manage.py import_kiotviet_verkaeufe</code>; hóa đơn mới sẽ tự động xuất hiện."
+
+msgid "Datenbestand: %(anzahl)s Verkäufe vom %(erstes)s bis %(letztes)s."
+msgstr "Dữ liệu: %(anzahl)s đơn bán từ %(erstes)s đến %(letztes)s."
+
+msgid "Stichtag KiotViet → Swiftsuite: %(tag)s."
+msgstr "Ngày chuyển KiotViet → Swiftsuite: %(tag)s."
+
+msgid "Zeitraum"
+msgstr "Khoảng thời gian"
+
+msgid "gesamt"
+msgstr "toàn bộ"
+
+msgid "ohne"
+msgstr "trừ"
+
+msgid "Datenstand"
+msgstr "Dữ liệu tính đến"
+
+msgid "Von – bis"
+msgstr "Từ – đến"
+
+msgid "Vergleich"
+msgstr "So sánh"
+
+msgid "Datenbasis"
+msgstr "Nguồn dữ liệu"
+
+msgid "Nur Kunden"
+msgstr "Chỉ khách hàng"
+
+msgid "Kunden ausschließen"
+msgstr "Loại trừ khách hàng"
+
+msgid "Produktfilter und Optionen"
+msgstr "Bộ lọc sản phẩm và tùy chọn"
+
+msgid "Preis/Stück (VND) von – bis"
+msgstr "Đơn giá (VND) từ – đến"
+
+msgid "Berichtssprache"
+msgstr "Ngôn ngữ báo cáo"
+
+msgid "Für Produkt- und Kategorienamen und den Excel-Download."
+msgstr "Cho tên sản phẩm, danh mục và tệp Excel."
+
+msgid "Optionen"
+msgstr "Tùy chọn"
+
+msgid "Versandkosten einbeziehen"
+msgstr "Tính cả phí vận chuyển"
+
+msgid "Auffällige Positionen einbeziehen"
+msgstr "Tính cả các dòng bất thường"
+
+msgid "Anwenden"
+msgstr "Áp dụng"
+
+msgid "Zurücksetzen"
+msgstr "Đặt lại"
+
+msgid "Filter"
+msgstr "Bộ lọc"
+
+msgid "Von"
+msgstr "Từ"
+
+msgid "Bis"
+msgstr "Đến"
+
+msgid "Kundennummer, mehrere mit Komma"
+msgstr "Mã khách hàng, nhiều mã cách nhau bằng dấu phẩy"
+
+msgid "z. B. K-0001"
+msgstr "ví dụ K-0001"
+
+msgid "Name oder Code"
+msgstr "Tên hoặc mã"
+
+msgid "Preis von"
+msgstr "Giá từ"
+
+msgid "Preis bis"
+msgstr "Giá đến"
+
+msgid "Excel herunterladen"
+msgstr "Tải Excel"
+
+msgid "Keine Verkäufe für diese Filter."
+msgstr "Không có doanh số cho bộ lọc này."
+
+msgid "Seite %(nr)s von %(von)s"
+msgstr "Trang %(nr)s / %(von)s"
+
+msgid "Alle Berichte"
+msgstr "Tất cả báo cáo"
+
+# Berichte #1 und #3 (E5c)
+msgid "Umsatz"
+msgstr "Doanh thu"
+
+msgid "Ohne Kategorie"
+msgstr "Chưa phân loại"
+
+msgid "Rang"
+msgstr "Hạng"
+
+msgid "Anteil"
+msgstr "Tỷ trọng"
+
+msgid "Letzte Bestellung"
+msgstr "Đơn gần nhất"
+
+msgid "Rohertrag"
+msgstr "Lãi gộp"
+
+msgid "Marge"
+msgstr "Biên lợi nhuận"
+
+msgid "EK-Abdeckung"
+msgstr "Tỷ lệ có giá nhập"
+
+msgid "Umsatz Vergleichszeitraum"
+msgstr "Doanh thu kỳ so sánh"
+
+msgid "Veränderung"
+msgstr "Thay đổi"
+
+msgid "Vergleichszeitraum"
+msgstr "Kỳ so sánh"
+
+msgid "geschätzt"
+msgstr "ước tính"
+
+msgid "Anteil des Umsatzes mit bekanntem EK"
+msgstr "Tỷ lệ doanh thu có giá nhập"
+
+msgid "Rohertrag = Nettoumsatz minus Einkaufspreis. Für KiotViet-Verkäufe ist der EK geschätzt (aktueller EK in EUR × aktueller Kurs), weil der Export keinen Einstandspreis enthält; Swiftsuite-Rechnungen nutzen den bei der Freigabe festgeschriebenen EK. Positionen ohne EK zählen nicht zum Rohertrag. Rohertrag gibt es nur für Verkäufe mit Positionen (KiotViet ab 2023)."
+msgstr "Lãi gộp = doanh thu thuần trừ giá nhập. Với đơn KiotViet, giá nhập được ước tính (giá nhập EUR hiện tại × tỷ giá hiện tại) vì tệp xuất không có giá vốn; hóa đơn Swiftsuite dùng giá nhập đã cố định khi duyệt. Dòng không có giá nhập không được tính. Lãi gộp chỉ có cho đơn có dòng hàng (KiotViet từ 2023)."
+
+msgid "%(neu)s neu · %(verloren)s ohne Kauf"
+msgstr "%(neu)s mới · %(verloren)s không mua"
+
+msgid "Positionen gibt es aus KiotViet ab 2023."
+msgstr "Dòng hàng KiotViet có từ năm 2023."
+
+msgid "Ebene"
+msgstr "Cấp"
+
+msgid "Wert"
+msgstr "Giá trị"
+
+msgid "alle %(anzahl)s Zeilen"
+msgstr "tất cả %(anzahl)s dòng"
+
+msgid "Angezeigt sind die 100 stärksten Zeilen; %(anzahl)s weitere stehen im Excel-Download."
+msgstr "Hiển thị 100 dòng lớn nhất; %(anzahl)s dòng còn lại có trong tệp Excel."
+
+# Berichte #2, #4, #5, #7 (E5c)
+msgid "3 Monate"
+msgstr "3 tháng"
+
+msgid "6 Monate"
+msgstr "6 tháng"
+
+msgid "12 Monate"
+msgstr "12 tháng"
+
+msgid "Ø Preis/Stück"
+msgstr "Đơn giá TB"
+
+msgid "regelmäßig"
+msgstr "đều đặn"
+
+msgid "einmalig"
+msgstr "một lần"
+
+msgid "Bestelltage"
+msgstr "Số ngày đặt hàng"
+
+msgid "Erste Bestellung"
+msgstr "Đơn đầu tiên"
+
+msgid "Ø Tage zwischen Bestellungen"
+msgstr "Số ngày TB giữa các đơn"
+
+msgid "Tage seit letzter Bestellung"
+msgstr "Số ngày từ đơn gần nhất"
+
+msgid "Monat"
+msgstr "Tháng"
+
+msgid "Median"
+msgstr "Trung vị"
+
+msgid "Größte Bestellung"
+msgstr "Đơn lớn nhất"
+
+msgid "Aktive Kunden"
+msgstr "Khách đang mua"
+
+msgid "Neu"
+msgstr "Mới"
+
+msgid "Wiederkehrend"
+msgstr "Quay lại"
+
+msgid "Reaktiviert"
+msgstr "Kích hoạt lại"
+
+msgid "Verloren"
+msgstr "Đã mất"
+
+msgid "Rangliste nach"
+msgstr "Xếp hạng theo"
+
+msgid "neu"
+msgstr "mới"
+
+msgid "Stärkste Rückgänge"
+msgstr "Giảm mạnh nhất"
+
+msgid "Jetzt"
+msgstr "Hiện tại"
+
+msgid "Differenz"
+msgstr "Chênh lệch"
+
+msgid "Keine Rückgänge."
+msgstr "Không có sản phẩm giảm."
+
+msgid "Für Rückgänge bitte einen begrenzten Zeitraum wählen."
+msgstr "Hãy chọn một khoảng thời gian cụ thể để xem mức giảm."
+
+msgid "%(anzahl)s Produkte mit Verkauf"
+msgstr "%(anzahl)s sản phẩm có bán"
+
+msgid "Top %(anzahl)s"
+msgstr "Top %(anzahl)s"
+
+msgid "Verglichen mit %(von)s – %(bis)s. %(anzahl)s Produkte, die damals verkauft wurden, haben jetzt keinen Verkauf."
+msgstr "So với %(von)s – %(bis)s. %(anzahl)s sản phẩm bán được khi đó nay không còn bán."
+
+msgid "Als verloren gilt ein Kunde nach"
+msgstr "Khách được coi là đã mất sau"
+
+msgid "ohne Kauf"
+msgstr "không mua"
+
+msgid "Je Monat"
+msgstr "Theo tháng"
+
+msgid "Je Kunde"
+msgstr "Theo khách hàng"
+
+msgid "Kohorten nach Jahr des Erstkaufs"
+msgstr "Nhóm theo năm mua đầu tiên"
+
+msgid "Wie viele Kunden eines Erstkauf-Jahrgangs in den Folgejahren noch gekauft haben."
+msgstr "Số khách của mỗi năm mua đầu tiên vẫn còn mua trong các năm sau."
+
+msgid "Erstkauf"
+msgstr "Mua lần đầu"
+
+msgid "Neu: erster Kauf überhaupt in diesem Monat. Wiederkehrend: Kauf in diesem Monat und auch in den %(fenster)s Monaten davor. Reaktiviert: hat früher gekauft, dann %(fenster)s Monate nicht. Verloren: letzter Kauf genau %(fenster)s Monate zuvor, seitdem keiner."
+msgstr "Mới: mua lần đầu tiên trong tháng này. Quay lại: mua trong tháng này và cả trong %(fenster)s tháng trước đó. Kích hoạt lại: từng mua, sau đó %(fenster)s tháng không mua. Đã mất: lần mua cuối đúng %(fenster)s tháng trước, từ đó không mua."
+
+msgid "Der Median ist der mittlere Bestellwert: Die Hälfte der Bestellungen liegt darunter, die Hälfte darüber. Anders als der Durchschnitt wird er von wenigen Großaufträgen kaum verzerrt."
+msgstr "Trung vị là giá trị đơn ở giữa: một nửa số đơn thấp hơn, một nửa cao hơn. Khác với trung bình, nó hầu như không bị vài đơn lớn làm lệch."
+
+msgid "Überfällig"
+msgstr "Quá hạn"
+
+msgid "Regelmäßig"
+msgstr "Đều đặn"
+
+msgid "Einmalig"
+msgstr "Một lần"
+
+msgid "Inaktiv (über 1 Jahr)"
+msgstr "Không hoạt động (trên 1 năm)"
+
+msgid "Alle zeigen"
+msgstr "Hiện tất cả"
+
+msgid "Ø Abstand (Tage)"
+msgstr "Khoảng cách TB (ngày)"
+
+msgid "Tage seit letzter"
+msgstr "Số ngày từ lần cuối"
+
+msgid "„Überfällig“: mindestens drei Bestelltage im Zeitraum, und seit der letzten Bestellung ist mehr als das 1,5-Fache des üblichen Abstands vergangen (Bezugstag %(tag)s: letzter Verkauf im Datenbestand). Kunden ohne Bestellung seit über einem Jahr stehen unter „Inaktiv“. Mehrere Bestellungen am selben Tag zählen als ein Bestelltag. Tipp: einen langen Zeitraum wählen, z. B. „Letzte 12 Monate“ oder „Gesamter Zeitraum“."
+msgstr "„Quá hạn“: ít nhất ba ngày đặt hàng trong kỳ, và từ đơn gần nhất đã quá 1,5 lần khoảng cách thông thường (ngày tham chiếu %(tag)s: lần bán cuối trong dữ liệu). Khách không đặt hàng trên một năm được xếp vào „Không hoạt động“. Nhiều đơn trong cùng một ngày được tính là một ngày đặt hàng. Mẹo: chọn khoảng thời gian dài, ví dụ „12 tháng gần nhất“ hoặc „Toàn bộ thời gian“."
+
+msgid "seit %(tage)s Tagen fällig"
+msgstr "quá hạn %(tage)s ngày"
+
+msgid "Dieser Bericht rechnet mit ganzen Bestellungen. Produktfilter (Kategorie, Marke, Produkt, Preis) wirken hier nicht."
+msgstr "Báo cáo này tính theo toàn bộ đơn hàng. Bộ lọc sản phẩm (danh mục, thương hiệu, sản phẩm, giá) không áp dụng ở đây."
+
+# Berichte #6, #8, #9 (E5c)
+msgid "A"
+msgstr "A"
+
+msgid "Code A"
+msgstr "Mã A"
+
+msgid "B"
+msgstr "B"
+
+msgid "Code B"
+msgstr "Mã B"
+
+msgid "Gemeinsame Bestellungen"
+msgstr "Số đơn mua cùng"
+
+msgid "Bestellungen mit A"
+msgstr "Số đơn có A"
+
+msgid "Bestellungen mit B"
+msgstr "Số đơn có B"
+
+msgid "Mit A auch B"
+msgstr "Có A thì cũng có B"
+
+msgid "Mit B auch A"
+msgstr "Có B thì cũng có A"
+
+msgid "Lift"
+msgstr "Lift"
+
+msgid "Letzter Verkauf"
+msgstr "Lần bán cuối"
+
+msgid "Tage seit letztem Verkauf"
+msgstr "Số ngày từ lần bán cuối"
+
+msgid "Verkaufspreis"
+msgstr "Giá bán"
+
+msgid "Umsatz bisher"
+msgstr "Doanh thu tích lũy"
+
+msgid "Menge bisher"
+msgstr "Số lượng tích lũy"
+
+msgid "Niedrigster Preis"
+msgstr "Giá thấp nhất"
+
+msgid "Höchster Preis"
+msgstr "Giá cao nhất"
+
+msgid "Letzter Kauf"
+msgstr "Lần mua cuối"
+
+msgid "Preis erster Monat"
+msgstr "Giá tháng đầu"
+
+msgid "Preis letzter Monat"
+msgstr "Giá tháng cuối"
+
+msgid "Preisveränderung"
+msgstr "Thay đổi giá"
+
+msgid "Listenpreis"
+msgstr "Giá niêm yết"
+
+msgid "EK (geschätzt)"
+msgstr "Giá nhập (ước tính)"
+
+msgid "Alle Produkte"
+msgstr "Tất cả sản phẩm"
+
+msgid "Preise je Kunde"
+msgstr "Giá theo khách hàng"
+
+msgid "Spanne"
+msgstr "Khoảng giá"
+
+msgid "mindestens"
+msgstr "ít nhất"
+
+msgid "gemeinsame Bestellungen"
+msgstr "đơn mua cùng"
+
+msgid "„Mit A auch B“: Anteil der Bestellungen mit A, in denen auch B steht. Lift über 1: Die beiden werden öfter zusammen gekauft, als der Zufall erwarten ließe – ein Hinweis für Bündelangebote. Produktfilter wählen Paare mit mindestens einem passenden Artikel aus."
+msgstr "„Có A thì cũng có B“: tỷ lệ đơn có A đồng thời có B. Lift trên 1: hai sản phẩm được mua cùng nhau nhiều hơn mức ngẫu nhiên – gợi ý cho combo. Bộ lọc sản phẩm chọn các cặp có ít nhất một sản phẩm phù hợp."
+
+msgid "Keine Paare für diese Filter. Mindestanzahl senken oder Zeitraum verlängern."
+msgstr "Không có cặp nào cho bộ lọc này. Hãy giảm mức tối thiểu hoặc kéo dài khoảng thời gian."
+
+msgid "%(n)s Bestellungen mit Positionen, davon %(mehrere)s mit mehr als einem Artikel; %(paare)s Paare erfüllen die Mindestanzahl."
+msgstr "%(n)s đơn có dòng hàng, trong đó %(mehrere)s đơn có nhiều hơn một sản phẩm; %(paare)s cặp đạt mức tối thiểu."
+
+msgid "Kein Verkauf seit"
+msgstr "Không bán được trong"
+
+msgid "Nur aktive Produkte"
+msgstr "Chỉ sản phẩm đang hoạt động"
+
+msgid "Auch inaktive Produkte zeigen"
+msgstr "Hiện cả sản phẩm ngừng hoạt động"
+
+msgid "davon mit Bestand"
+msgstr "còn tồn kho"
+
+msgid "Aktive Produkte nie verkauft"
+msgstr "Sản phẩm đang hoạt động chưa từng bán"
+
+msgid "Tage"
+msgstr "Ngày"
+
+msgid "Keine Ladenhüter für diese Filter."
+msgstr "Không có hàng tồn lâu cho bộ lọc này."
+
+msgid "Produkte mit früheren Verkäufen, aber keinem Verkauf zwischen %(grenze)s und %(bezug)s (letzter Verkauf im Datenbestand). Produkte mit Bestand stehen oben. Einen echten Lagerumschlag gibt es erst mit eigenen Lagerbewegungen in Swiftsuite; bei kundenbezogener Beschaffung ist er wenig aussagekräftig."
+msgstr "Sản phẩm từng bán nhưng không bán được từ %(grenze)s đến %(bezug)s (lần bán cuối trong dữ liệu). Sản phẩm còn tồn kho xếp trước. Vòng quay kho thực chỉ có khi có biến động kho trong Swiftsuite; với mua hàng theo khách, chỉ số này ít ý nghĩa."
+
+msgid "Für diese Produkte ist kein Einkaufspreis gepflegt; die Marge bleibt deshalb leer."
+msgstr "Các sản phẩm này chưa có giá nhập nên biên lợi nhuận để trống."
+
+msgid "Ein Klick auf ein Produkt zeigt den Preisverlauf und die Preise je Kunde."
+msgstr "Bấm vào sản phẩm để xem diễn biến giá và giá theo khách hàng."
+
+msgid "Die 100 umsatzstärksten von %(anzahl)s Produkten. Ø Preis = Nettoumsatz ÷ Menge (nach anteiligem Rabatt); Positionen mit Preis 0 zählen nicht. Preisveränderung: Ø Preis im letzten gegenüber dem ersten Verkaufsmonat des Zeitraums."
+msgstr "100 sản phẩm doanh thu cao nhất trong %(anzahl)s sản phẩm. Giá TB = doanh thu thuần ÷ số lượng (sau giảm giá phân bổ); dòng giá 0 không tính. Thay đổi giá: giá TB tháng bán cuối so với tháng bán đầu trong kỳ."
+
+msgid "Aktueller Saldo"
+msgstr "Số dư hiện tại"
+
+msgid "Alle Konten"
+msgstr "Tất cả tài khoản"
+
+msgid "Alle Kunden"
+msgstr "Tất cả khách hàng"
+
+msgid "Als Excel herunterladen"
+msgstr "Tải xuống Excel"
+
+msgid "Anzeigen"
+msgstr "Hiển thị"
+
+msgid "Begründung"
+msgstr "Lý do"
+
+msgid "Berichtigt den Saldo eines Kundenkontos, z. B. um eine Altforderung nachzutragen. Rechnungen und Umsätze in den Berichten ändern sich nicht."
+msgstr "Điều chỉnh số dư tài khoản khách hàng, ví dụ để ghi bổ sung khoản nợ cũ. Hóa đơn và doanh thu trong báo cáo không thay đổi."
+
+msgid "Betrag (+/-)"
+msgstr "Số tiền (+/-)"
+
+msgid "Bisheriger Saldo"
+msgstr "Số dư trước đây"
+
+msgid "Das Datum darf nicht in der Zukunft liegen."
+msgstr "Ngày không được ở trong tương lai."
+
+msgid "Der Saldo ändert sich dadurch nicht."
+msgstr "Số dư không thay đổi."
+
+msgid "Der Saldo hat sich inzwischen geändert. Bitte die Vorschau noch einmal prüfen."
+msgstr "Số dư đã thay đổi trong lúc này. Vui lòng kiểm tra lại bản xem trước."
+
+msgid "Differenz (+/-)"
+msgstr "Chênh lệch (+/-)"
+
+msgid "Eingabe als"
+msgstr "Nhập theo"
+
+msgid "Forderung"
+msgstr "Khoản phải thu"
+
+msgid "Forderungen, Zahlungen und Korrekturen je Kunde. Positiver Saldo: Forderung. Negativer Saldo: Guthaben des Kunden."
+msgstr "Khoản phải thu, thanh toán và điều chỉnh theo khách hàng. Số dư dương: khách còn nợ. Số dư âm: khách có tiền dư."
+
+msgid "Guthaben"
+msgstr "Tiền dư"
+
+msgid "Guthaben der Kunden"
+msgstr "Tiền dư của khách hàng"
+
+msgid "Guthaben des Kunden"
+msgstr "Tiền dư của khách hàng"
+
+msgid "Keine Konten für diese Auswahl."
+msgstr "Không có tài khoản nào cho lựa chọn này."
+
+msgid "Konten mit Bewegungen"
+msgstr "Tài khoản có giao dịch"
+
+msgid "Kontoauszug"
+msgstr "Sao kê tài khoản"
+
+msgid "Korrektur"
+msgstr "Điều chỉnh"
+
+msgid "Korrektur buchen"
+msgstr "Ghi nhận điều chỉnh"
+
+msgid "Kunde auswählen"
+msgstr "Chọn khách hàng"
+
+msgid "Kunde oder Kundennummer"
+msgstr "Khách hàng hoặc mã khách hàng"
+
+msgid "Kundenkonten"
+msgstr "Tài khoản khách hàng"
+
+msgid "Kundenkonto"
+msgstr "Tài khoản khách hàng"
+
+msgid "Letzte Bewegung"
+msgstr "Giao dịch gần nhất"
+
+msgid "Neuer Saldo"
+msgstr "Số dư mới"
+
+msgid "Noch keine Bewegungen. Das Konto beginnt bei 0."
+msgstr "Chưa có giao dịch. Tài khoản bắt đầu từ 0."
+
+msgid "Nächste Fälligkeit"
+msgstr "Ngày đến hạn tiếp theo"
+
+msgid "Positiv: Der Kunde schuldet mehr. Negativ: Der Kunde schuldet weniger."
+msgstr "Dương: khách nợ thêm. Âm: khách nợ ít hơn."
+
+msgid "Positiv: Der Kunde schuldet uns Geld. Negativ: Der Kunde hat ein Guthaben."
+msgstr "Dương: khách còn nợ. Âm: khách có tiền dư."
+
+msgid "Positiver Saldo: Forderung. Negativer Saldo: Guthaben des Kunden."
+msgstr "Số dư dương: khách còn nợ. Số dư âm: khách có tiền dư."
+
+msgid "Richtiger Saldo"
+msgstr "Số dư đúng"
+
+msgid "Saldenkorrektur"
+msgstr "Điều chỉnh số dư"
+
+msgid "Saldenkorrektur gebucht."
+msgstr "Đã ghi nhận điều chỉnh số dư."
+
+msgid "Saldenkorrekturen"
+msgstr "Điều chỉnh số dư"
+
+msgid "Saldo"
+msgstr "Số dư"
+
+msgid "Saldo korrigieren"
+msgstr "Điều chỉnh số dư"
+
+msgid "Vorgang"
+msgstr "Giao dịch"
+
+msgid "Vorschau"
+msgstr "Xem trước"
+
+msgid "Vorschau anzeigen"
+msgstr "Hiển thị xem trước"
+
+msgid "Zahlungseingang"
+msgstr "Khoản thanh toán nhận được"
+
+msgid "Zahlungsziel"
+msgstr "Thời hạn thanh toán"
+
+msgid "Zum Kundenkonto"
+msgstr "Đến tài khoản khách hàng"
+
+msgid "ausgeglichen"
+msgstr "đã cân bằng"
+
+msgid "davon überfällig"
+msgstr "trong đó quá hạn"
+
+msgid "%(tage)s Tage"
+msgstr "%(tage)s ngày"

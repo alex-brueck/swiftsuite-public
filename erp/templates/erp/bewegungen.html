@@ -1,0 +1,51 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}{% get_current_language as aktive_sprache %}
+{% block titel %}{% translate "Lagerbewegungen" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Lagerbewegungen" %}</h1>
+    <p>{% translate "Jede Bestandsveränderung mit Referenz auf ihren Beleg. Die letzten 300 Einträge." %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="/admin/erp/lagerbewegung/add/">{% translate "Wareneingang erfassen" %}</a>
+  </div>
+</div>
+
+<section class="karte">
+  <div class="tabellenrahmen">
+    <table class="liste">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Bewegung" %}</th>
+          <th scope="col">{% translate "Datum" %}</th>
+          <th scope="col">{% translate "Produkt" %}</th>
+          <th scope="col">{% translate "Lager" %}</th>
+          <th scope="col">{% translate "Typ" %}</th>
+          <th scope="col" class="rechts">{% translate "Menge" %}</th>
+          <th scope="col">{% translate "Referenz" %}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for bewegung in bewegungen %}
+          <tr>
+            <td class="zahl leise">{{ bewegung.bewegung_id }}</td>
+            <td class="zahl leise">{{ bewegung.datum|date:"d.m.Y" }}</td>
+            <td>
+              <span class="fett">{{ bewegung.produkt|produktname:aktive_sprache }}</span>
+              <div class="klein leise">{{ bewegung.produkt.sku_intern }}</div>
+            </td>
+            <td class="leise">{{ bewegung.lager.lager_id }}</td>
+            <td><span class="marke-pille">{{ bewegung.get_bewegungstyp_display }}</span></td>
+            <td class="rechts zahl fett">{% if bewegung.menge > 0 %}+{% endif %}{{ bewegung.menge }}</td>
+            <td class="klein leise">{{ bewegung.referenztyp }} {{ bewegung.referenz_id }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="7" class="leise">{% translate "Noch keine Bewegungen erfasst." %}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

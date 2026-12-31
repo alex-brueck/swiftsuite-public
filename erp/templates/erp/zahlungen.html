@@ -1,0 +1,87 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Zahlungen" %} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{% translate "Zahlungen" %}</h1>
+    <p>{% translate "Zahlungseingänge zu Rechnungen. Teilzahlungen sind möglich." %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf haupt" href="{% url 'erp:zahlung_neu' %}">{% translate "Neuer Zahlungseingang" %}</a>
+  </div>
+</div>
+
+<div class="kennzahlen">
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Offene Forderungen" %}</div>
+    <div class="wert zahl">{{ offene_forderungen|geld:"VND" }} <span class="einheit">VND</span></div>
+  </div>
+  <div class="kennzahl">
+    <div class="bezeichnung">{% translate "Offene Rechnungen" %}</div>
+    <div class="wert zahl">{{ offene_rechnungen|length|anzahl }}</div>
+  </div>
+</div>
+
+<div class="spalten">
+  <div class="spalte-breit">
+    <section class="karte" aria-label="{% translate 'Zahlungseingänge' %}">
+      <div class="karte-polster"><h2>{% translate "Zahlungseingänge" %}</h2></div>
+      <div class="tabellenrahmen">
+        <table class="liste">
+          <thead>
+            <tr>
+              <th scope="col">{% translate "Datum" %}</th>
+              <th scope="col">{% translate "Rechnung" %}</th>
+              <th scope="col">{% translate "Kunde" %}</th>
+              <th scope="col" class="rechts">{% translate "Betrag" %}</th>
+              <th scope="col">{% translate "Notiz" %}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for zahlung in zahlungen %}
+              <tr>
+                <td class="zahl leise">{{ zahlung.datum|date:"d.m.Y" }}</td>
+                <td><a href="{% url 'erp:rechnung_detail' zahlung.rechnung.pk %}" class="fett zahl">{{ zahlung.rechnung.rechnung_nr }}</a></td>
+                <td>{{ zahlung.rechnung.empfaenger_name }}</td>
+                <td class="rechts zahl fett">{{ zahlung.betrag|geld:zahlung.rechnung.waehrung }} <span class="leise klein">{{ zahlung.rechnung.waehrung }}</span></td>
+                <td class="leise">{{ zahlung.notiz }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="leise">{% translate "Noch keine Zahlung erfasst." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <aside class="spalte-schmal">
+    <section class="karte" aria-label="{% translate 'Offene Rechnungen' %}">
+      <div class="karte-polster"><h2>{% translate "Offene Rechnungen" %}</h2></div>
+      <div class="tabellenrahmen">
+        <table class="liste">
+          <tbody>
+            {% for rechnung in offene_rechnungen %}
+              <tr>
+                <td>
+                  <a href="{% url 'erp:rechnung_detail' rechnung.pk %}" class="fett zahl">{{ rechnung.rechnung_nr }}</a>
+                  {% if rechnung.ist_ueberfaellig %}<span class="status ueberfaellig">{% translate "überfällig" %}</span>{% endif %}
+                  <div class="klein leise">{{ rechnung.empfaenger_name }} · {% translate "fällig" %} {{ rechnung.faelligkeitsdatum|date:"d.m.Y" }}</div>
+                </td>
+                <td class="rechts">
+                  <span class="zahl fett">{{ rechnung.offener_betrag|geld:rechnung.waehrung }}</span>
+                  <div><a class="klein" href="{% url 'erp:zahlung_neu' %}?rechnung={{ rechnung.pk }}">{% translate "Zahlung erfassen" %}</a></div>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td class="leise">{% translate "Alle Rechnungen sind bezahlt." %}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

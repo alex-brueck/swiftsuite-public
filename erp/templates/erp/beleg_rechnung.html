@@ -1,0 +1,131 @@
+{% extends "erp/beleg_basis.html" %}
+{% load erp_format i18n %}
+{% block beleg_titel %}{{ t.rechnung }} {{ rechnung.rechnung_nr }}{% endblock %}
+{% block werkzeug_titel %}{{ t.rechnung }} {{ rechnung.rechnung_nr }}{% endblock %}
+{% block werkzeug_hinweis %}· {{ rechnung.get_dokumentensprache_display }}{% endblock %}
+
+{% block sprachwechsel %}
+  {% for code, bezeichnung in sprachen %}
+    {% if code != sprache %}
+      <a class="knopf" href="?sprache={{ code }}">{{ bezeichnung }}</a>
+    {% endif %}
+  {% endfor %}
+{% endblock %}
+
+{% block beleg_inhalt %}
+<h1 class="belegtitel">{{ t.rechnung }}</h1>
+
+<div class="kopfdaten">
+  <div class="adresse">
+    <div class="feldname">{{ t.empfaenger }}</div>
+    <div class="inhalt">
+      <strong>{{ rechnung.empfaenger_name }}</strong><br>
+      {{ t.kundennummer }} {{ rechnung.empfaenger_kundennummer }}<br>
+      {{ rechnung.rechnung_strasse }}<br>
+      {{ rechnung.rechnung_plz }} {{ rechnung.rechnung_stadt }}<br>
+      {% if rechnung.rechnung_provinz %}{{ rechnung.rechnung_provinz }}<br>{% endif %}
+      {{ rechnung.rechnung_land }}
+      {% if rechnung.empfaenger_steuer_id %}<br>{{ t.steuer_id }}: {{ rechnung.empfaenger_steuer_id }}{% endif %}
+    </div>
+  </div>
+  <div class="meta">
+    <table class="meta">
+      <tbody>
+        <tr><td>{{ t.rechnungsnummer }}</td><td class="wert">{{ rechnung.rechnung_nr }}</td></tr>
+        <tr><td>{{ t.rechnungsdatum }}</td><td class="wert">{{ rechnung.rechnungsdatum|date:"d.m.Y" }}</td></tr>
+        <tr><td>{{ t.lieferscheinnummer }}</td><td class="wert">{{ rechnung.lieferung.lieferung_nr }}</td></tr>
+        <tr><td>{{ t.faellig_am }}</td><td class="wert">{{ rechnung.faelligkeitsdatum|date:"d.m.Y" }}</td></tr>
+        <tr><td>{{ t.zahlungsziel }}</td><td class="wert">{{ rechnung.zahlungsziel_tage }} {{ t.tage }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<table class="posten">
+  <thead>
+    <tr>
+      <th style="width: 10mm">{{ t.pos }}</th>
+      <th>{{ t.artikel }}</th>
+      <th class="rechts mitte" style="width: 18mm">{{ t.menge }}</th>
+      <th class="rechts mitte" style="width: 30mm">{{ t.einzelpreis }}</th>
+      <th class="rechts" style="width: 32mm">{{ t.summe }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for position in positionen %}
+      <tr>
+        <td class="zahl">{{ position.position_nr }}</td>
+        <td>
+          <strong>{{ position|bezeichnung:sprache }}</strong>
+          <div class="zweitname">
+            {{ position.sku }} · {{ position|nebenbezeichnung:sprache }}
+            {% if position.rabatt_prozent %} · {{ t.rabatt }} {{ position.rabatt_prozent|prozent }} %{% endif %}
+          </div>
+        </td>
+        <td class="rechts mitte zahl">{{ position.menge|anzahl }} {{ position.einheit_anzeige }}</td>
+        <td class="rechts mitte zahl">{{ position.einzelpreis|geld:rechnung.waehrung }}</td>
+        <td class="rechts zahl"><strong>{{ position.summe|geld:rechnung.waehrung }}</strong></td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="summenblock">
+  <table class="summen">
+    <tbody>
+      <tr>
+        <td>{{ t.zwischensumme }}</td>
+        <td class="wert">{{ rechnung.zwischensumme|geld_waehrung:rechnung.waehrung }}</td>
+      </tr>
+      {% if rechnung.rabatt_betrag %}
+        <tr>
+          <td>{{ t.rabatt }}</td>
+          <td class="wert">{{ rechnung.rabatt_betrag|geld_waehrung:rechnung.waehrung }}</td>
+        </tr>
+      {% endif %}
+      <tr>
+        <td>{{ t.umsatzsteuer }}{% if rechnung.ust_ausgewiesen %} {{ rechnung.ust_satz_prozent|prozent }} %{% endif %}</td>
+        <td class="wert">
+          {% if rechnung.ust_ausgewiesen %}
+            {{ rechnung.ust_betrag|geld_waehrung:rechnung.waehrung }}
+          {% else %}
+            {{ t.nicht_ausgewiesen }}
+          {% endif %}
+        </td>
+      </tr>
+      <tr class="gesamt">
+        <td>{{ t.gesamt }}</td>
+        <td class="wert">{{ rechnung.gesamtbetrag|geld_waehrung:rechnung.waehrung }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="kasten">
+  {% if rechnung.kurs_wert %}
+    <strong>{{ t.wechselkurs }}:</strong>
+    1 {{ rechnung.kurs_basiswaehrung }} = {{ rechnung.kurs_wert|kurs }} {{ rechnung.kurs_zielwaehrung }} ·
+    {{ t.quelle }} {{ rechnung.kurs_quelle }} ·
+    {{ t.stand }} {{ rechnung.kurs_datum|date:"d.m.Y" }} ·
+    {{ t.entspricht }} {{ rechnung.betrag_in_basiswaehrung|geld:"EUR" }} {{ rechnung.kurs_basiswaehrung }}<br>
+  {% endif %}
+  <strong>{{ t.zahlungsstatus }}:</strong>
+  {{ rechnung.zahlungsstatus_anzeige }}
+  {% if rechnung.bezahlt_betrag %} · {{ rechnung.bezahlt_betrag|geld_waehrung:rechnung.waehrung }} {{ t.bezahlt }}{% endif %}
+  · {{ t.faellig_am }} {{ rechnung.faelligkeitsdatum|date:"d.m.Y" }}
+</div>
+
+<div class="fussnoten">
+  {% if rechnung.steuerhinweis %}
+    {{ rechnung.steuerhinweis|linebreaksbr }}
+  {% else %}
+    {{ t.steuerplatzhalter }}
+  {% endif %}
+  <br>
+  {% if firma.bankhinweis %}
+    {{ firma.bankhinweis|linebreaksbr }}
+  {% else %}
+    {{ t.bankplatzhalter }}
+  {% endif %}
+</div>
+{% endblock %}

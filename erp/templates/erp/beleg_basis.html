@@ -1,0 +1,118 @@
+{% load erp_format i18n %}<!doctype html>
+<html lang="{{ sprache }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block beleg_titel %}Beleg{% endblock %}</title>
+<style>
+/* A4-Beleg. Der Browser erzeugt daraus mit "Drucken" eine PDF-Datei.
+   Das ist bewusst so gelöst: der Browser bringt die Schriften für
+   vietnamesische Zeichen mit, eine serverseitige PDF-Bibliothek müsste
+   eine passende Schriftdatei erst mitbringen. */
+@page { size: A4; margin: 18mm 16mm; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: #f0f1f2; color: #16211f;
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+  font-size: 11pt; line-height: 1.5;
+}
+.werkzeugleiste {
+  background: #fff; border-bottom: 1px solid #e2e6e5; padding: 10px 16px;
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+}
+.werkzeugleiste .titel { font-size: 13px; font-weight: 700; }
+.werkzeugleiste .leise { font-size: 12px; color: #5b6764; font-weight: 400; }
+.knopf {
+  min-height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #d6dbda;
+  background: #fff; color: #16211f; font: inherit; font-size: 12.5px; font-weight: 500;
+  cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+}
+.knopf.haupt { background: #0f5f58; border-color: #0f5f58; color: #fff; font-weight: 600; }
+.blattrahmen { padding: 20px; display: flex; justify-content: center; }
+.blatt {
+  width: 210mm; min-height: 297mm; padding: 18mm 16mm;
+  background: #fff; border: 1px solid #e2e6e5;
+}
+.firmenkopf { text-align: center; padding-bottom: 14px; border-bottom: 2px solid #16211f; }
+.firmenkopf .name { font-size: 16pt; font-weight: 700; letter-spacing: 0.01em; }
+.firmenkopf .zeilen { margin-top: 4px; font-size: 8.5pt; color: #3e4a47; line-height: 1.6; }
+.belegtitel { margin: 18px 0 0; font-size: 15pt; font-weight: 700; }
+.entwurfhinweis {
+  margin-top: 8px; display: inline-block; padding: 3px 10px; border-radius: 4px;
+  background: #fdf3dc; color: #6b4600; font-size: 9pt; font-weight: 700;
+}
+.kopfdaten { display: flex; gap: 24px; align-items: flex-start; margin-top: 18px; }
+.kopfdaten .adresse { flex: 1 1 0; min-width: 0; }
+.kopfdaten .meta { flex: 0 0 62mm; }
+.feldname { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #5b6764; }
+.adresse .inhalt { margin-top: 5px; font-size: 10pt; line-height: 1.6; }
+table.meta { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+table.meta td { padding: 3px 0; }
+table.meta td.wert { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+table.posten { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 9.5pt; }
+table.posten th {
+  text-align: left; padding: 7px 0; border-bottom: 1px solid #16211f;
+  font-size: 7.5pt; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #3e4a47;
+}
+table.posten th.rechts, table.posten td.rechts { text-align: right; }
+table.posten td { padding: 9px 0; border-bottom: 1px solid #eef1f0; vertical-align: top; }
+table.posten td.mitte, table.posten th.mitte { padding-left: 8px; padding-right: 8px; }
+.zweitname { margin-top: 2px; font-size: 8pt; color: #5b6764; }
+.zahl { font-variant-numeric: tabular-nums; }
+.summenblock { margin-top: 18px; display: flex; justify-content: flex-end; }
+table.summen { width: 80mm; border-collapse: collapse; font-size: 10pt; }
+table.summen td { padding: 4px 0; }
+table.summen td.wert { text-align: right; font-variant-numeric: tabular-nums; }
+table.summen tr.gesamt td { border-top: 2px solid #16211f; padding-top: 8px; font-size: 12pt; font-weight: 700; }
+.kasten { margin-top: 18px; padding: 10px 12px; background: #f5f6f7; border: 1px solid #e2e6e5; font-size: 9pt; color: #3e4a47; line-height: 1.7; }
+.fussnoten { margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e6e5; font-size: 8.5pt; color: #5b6764; line-height: 1.7; }
+.unterschriften { margin-top: 26px; display: flex; gap: 20px; }
+.unterschriften div { flex: 1 1 0; }
+.unterschriftlinie { margin-top: 22px; border-top: 1px solid #16211f; padding-top: 4px; font-size: 8.5pt; color: #5b6764; }
+
+@media print {
+  body { background: #fff; }
+  .werkzeugleiste { display: none; }
+  .blattrahmen { padding: 0; }
+  .blatt { width: auto; min-height: 0; padding: 0; border: 0; }
+}
+@media (max-width: 680px) {
+  .blatt { width: 100%; padding: 16px; }
+  .blattrahmen { padding: 10px; }
+  .kopfdaten { flex-direction: column; gap: 14px; }
+  .kopfdaten .meta { flex: 1 1 auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="werkzeugleiste">
+  <div class="titel">
+    {% block werkzeug_titel %}{% endblock %}
+    <span class="leise">{% block werkzeug_hinweis %}{% endblock %}</span>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+    {% block sprachwechsel %}{% endblock %}
+    <button type="button" class="knopf haupt" onclick="window.print()">{% translate "Drucken / Als PDF speichern" %}</button>
+  </div>
+</div>
+
+<div class="blattrahmen">
+  <div class="blatt">
+
+    <div class="firmenkopf">
+      <div class="name">{{ firma.name }}</div>
+      <div class="zeilen">
+        {% for zeile in firma.adresszeilen %}{{ zeile }}{% if not forloop.last %} · {% endif %}{% endfor %}
+        {% if firma.email or firma.telefon %}<br>{{ firma.email }}{% if firma.email and firma.telefon %} · {% endif %}{{ firma.telefon }}{% endif %}
+        {% if firma.ust_id %}<br>USt-ID {{ firma.ust_id }}{% endif %}
+      </div>
+    </div>
+
+    {% block beleg_inhalt %}{% endblock %}
+
+  </div>
+</div>
+
+</body>
+</html>

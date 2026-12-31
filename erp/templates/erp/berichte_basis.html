@@ -1,0 +1,48 @@
+{% extends "erp/base.html" %}
+{% load i18n %}
+{% block titel %}{{ bericht_titel }} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<style>
+.berichtsfilter { padding: 14px 16px; margin-bottom: 16px; }
+.filterraster { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px 14px; }
+.mehr-filter { margin-top: 12px; }
+.mehr-filter summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--akzent); margin-bottom: 10px; }
+.haken { display: flex; gap: 7px; align-items: center; font-size: 13px !important; font-weight: 400 !important; color: var(--text) !important; }
+.filterknoepfe { margin-top: 14px; }
+.filterzeile-text { font-size: 12.5px; color: var(--text-leise); margin: -6px 0 14px; }
+.veraenderung { font-size: 12.5px; font-weight: 600; margin-top: 4px; }
+.veraenderung.plus { color: #1d6b3a; }
+.veraenderung.minus { color: #7a2f1d; }
+.berichtskarten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.berichtskarte { display: block; padding: 14px 16px; text-decoration: none; color: var(--text); }
+a.berichtskarte:hover { border-color: var(--akzent); color: var(--text); }
+.berichtskarte .nr { color: var(--text-leise); font-weight: 600; margin-right: 4px; }
+.berichtskarte .titel { font-weight: 700; }
+.berichtskarte .text { font-size: 12.5px; color: var(--text-leise); margin-top: 4px; }
+.berichtskarte.folgt { opacity: .6; }
+.pille-folgt { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; background: #f0f2f2; color: var(--text-leise); }
+.umschalter { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 14px; align-items: center; font-size: 13px; }
+.umschalter .gruppe { display: inline-flex; border: 1px solid var(--rand-stark); border-radius: 8px; overflow: hidden; }
+.umschalter a { padding: 6px 12px; text-decoration: none; color: var(--text-mittel); background: var(--flaeche); }
+.umschalter a + a { border-left: 1px solid var(--rand-stark); }
+.umschalter a.aktiv { background: var(--akzent); color: #fff; font-weight: 600; }
+.status.einmalig { background: #f0f2f2; }
+.unterueberschrift { margin: 22px 0 10px; }
+.seitenleiste { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--rand); font-size: 13px; }
+</style>
+
+<div class="seitenkopf">
+  <div>
+    {% if bericht_slug %}<p style="margin: 0 0 4px"><a href="{% url 'erp:berichte' %}?{{ filter_qs }}">← {% translate "Alle Berichte" %}</a></p>{% endif %}
+    <h1>{{ bericht_titel }}</h1>
+  </div>
+  <div class="knopfreihe">{% block berichtsknoepfe %}{% endblock %}</div>
+</div>
+
+{% include "erp/_berichtsfilter.html" %}
+<p class="filterzeile-text">{{ filter_beschreibung }}</p>
+{% block hinweis_produktfilter %}{% endblock %}
+
+{% block bericht %}{% endblock %}
+{% endblock %}

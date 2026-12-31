@@ -1,0 +1,67 @@
+{% extends "erp/base.html" %}
+{% load erp_format i18n %}
+{% block titel %}{% translate "Kundenkonto" %} {{ kunde.kundennummer }} – Swiftsuite{% endblock %}
+
+{% block inhalt %}
+<div class="seitenkopf">
+  <div>
+    <h1>{{ kunde.name_firma }}</h1>
+    <p>{% translate "Kundenkonto" %} {{ kunde.kundennummer }} · {% blocktranslate with tage=zahlungsziel %}Zahlungsziel {{ tage }} Tage{% endblocktranslate %}</p>
+  </div>
+  <div class="knopfreihe">
+    <a class="knopf" href="{% url 'erp:konten' %}">{% translate "Alle Konten" %}</a>
+    {% if perms.erp.add_saldenkorrektur %}<a class="knopf" href="{% url 'erp:saldenkorrektur_neu' %}?kunde={{ kunde.pk }}">{% translate "Saldo korrigieren" %}</a>{% endif %}
+    <a class="knopf haupt" href="?format=xlsx">{% translate "Als Excel herunterladen" %}</a>
+  </div>
+</div>
+
+{% for k in auszuege %}
+  <div class="kennzahlen">
+    <div class="kennzahl">
+      <div class="bezeichnung">{% translate "Aktueller Saldo" %}</div>
+      <div class="wert zahl">{{ k.saldo|geld:k.waehrung }} <span class="einheit">{{ k.waehrung }}</span></div>
+      <div class="klein leise">{% if k.saldo > 0 %}{% translate "Forderung" %}{% elif k.saldo < 0 %}{% translate "Guthaben des Kunden" %}{% else %}{% translate "ausgeglichen" %}{% endif %}</div>
+    </div>
+    <div class="kennzahl{% if k.ueberfaellig %} warnend{% endif %}">
+      <div class="bezeichnung">{% translate "davon überfällig" %}</div>
+      <div class="wert zahl">{{ k.ueberfaellig|geld:k.waehrung }} <span class="einheit">{{ k.waehrung }}</span></div>
+    </div>
+    <div class="kennzahl">
+      <div class="bezeichnung">{% translate "Nächste Fälligkeit" %}</div>
+      <div class="wert zahl">{{ k.naechste_faelligkeit|datum|default:"–" }}</div>
+    </div>
+  </div>
+
+  <section class="karte" style="margin-bottom: 22px" aria-label="{% translate 'Kontoauszug' %} {{ k.waehrung }}">
+    <div class="karte-polster"><h2>{% translate "Kontoauszug" %} {{ k.waehrung }}</h2></div>
+    <div class="tabellenrahmen">
+      <table class="liste">
+        <thead>
+          <tr>
+            <th scope="col">{% translate "Datum" %}</th>
+            <th scope="col">{% translate "Vorgang" %}</th>
+            <th scope="col">{% translate "Notiz" %}</th>
+            <th scope="col">{% translate "Fällig am" %}</th>
+            <th scope="col" class="rechts">{% translate "Betrag" %}</th>
+            <th scope="col" class="rechts">{% translate "Saldo" %}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in k.bewegungen reversed %}
+            <tr>
+              <td class="zahl leise">{{ b.datum|datum }}</td>
+              <td>{{ b.art_anzeige }}{% if b.beleg %} <a class="fett zahl" href="{{ b.url }}">{{ b.beleg }}</a>{% endif %}</td>
+              <td class="leise">{{ b.text }}</td>
+              <td class="zahl leise">{{ b.faellig|datum }}{% if b.ueberfaellig %} <span class="status ueberfaellig">{% translate "überfällig" %}</span>{% endif %}</td>
+              <td class="rechts zahl">{% if b.betrag > 0 %}+{% endif %}{{ b.betrag|geld:k.waehrung }}</td>
+              <td class="rechts zahl fett">{{ b.saldo|geld:k.waehrung }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="6" class="leise">{% translate "Noch keine Bewegungen. Das Konto beginnt bei 0." %}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endfor %}
+{% endblock %}

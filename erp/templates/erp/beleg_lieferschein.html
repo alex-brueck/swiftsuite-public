@@ -1,0 +1,87 @@
+{% extends "erp/beleg_basis.html" %}
+{% load erp_format i18n %}
+{% block beleg_titel %}{{ t.lieferschein }} {{ lieferung.lieferung_nr }}{% endblock %}
+{% block werkzeug_titel %}{{ t.lieferschein }} {{ lieferung.lieferung_nr }}{% endblock %}
+{% block werkzeug_hinweis %}· {{ lieferung.get_dokumentensprache_display }}{% if lieferung.ist_entwurf %} · {% translate "Entwurf" %}{% endif %}{% endblock %}
+
+{% block sprachwechsel %}
+  {% for code, bezeichnung in sprachen %}
+    {% if code != sprache %}
+      <a class="knopf" href="?sprache={{ code }}">{{ bezeichnung }}</a>
+    {% endif %}
+  {% endfor %}
+{% endblock %}
+
+{% block beleg_inhalt %}
+<h1 class="belegtitel">{{ t.lieferschein }}</h1>
+{% if lieferung.ist_entwurf %}
+  <div class="entwurfhinweis">{{ t.entwurf_hinweis }}</div>
+{% endif %}
+
+<div class="kopfdaten">
+  <div class="adresse">
+    <div class="feldname">{{ t.lieferadresse }}</div>
+    <div class="inhalt">
+      <strong>{{ lieferung.kunde.name_firma }}</strong><br>
+      {% if lieferung.kunde.kontaktperson %}{{ lieferung.kunde.kontaktperson }}<br>{% endif %}
+      {{ t.kundennummer }} {{ lieferung.kunde.kundennummer }}<br>
+      {% for zeile in lieferung.lieferadresse_zeilen %}{{ zeile }}<br>{% endfor %}
+      {% if lieferung.kunde.telefon %}{{ lieferung.kunde.telefon }}{% endif %}
+    </div>
+  </div>
+  <div class="meta">
+    <table class="meta">
+      <tbody>
+        <tr><td>{{ t.lieferscheinnummer }}</td><td class="wert">{{ lieferung.lieferung_nr }}</td></tr>
+        <tr><td>{{ t.lieferdatum }}</td><td class="wert">{{ lieferung.lieferdatum|date:"d.m.Y" }}</td></tr>
+        {% if lieferung.spediteur %}
+          <tr><td>{{ t.spediteur }}</td><td class="wert">{{ lieferung.spediteur }}</td></tr>
+        {% endif %}
+        {% if lieferung.sendungsreferenz %}
+          <tr><td>{{ t.sendungsreferenz }}</td><td class="wert">{{ lieferung.sendungsreferenz }}</td></tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<table class="posten">
+  <thead>
+    <tr>
+      <th style="width: 10mm">{{ t.pos }}</th>
+      <th>{{ t.artikel }}</th>
+      <th class="rechts mitte" style="width: 20mm">{{ t.menge }}</th>
+      <th class="mitte" style="width: 22mm">{{ t.einheit }}</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for position in positionen %}
+      <tr>
+        <td class="zahl">{{ position.position_nr }}</td>
+        <td>
+          <strong>{{ position|bezeichnung:sprache }}</strong>
+          <div class="zweitname">{{ position.sku }} · {{ position|nebenbezeichnung:sprache }}</div>
+          {% if position.notiz %}<div class="zweitname">{{ position.notiz }}</div>{% endif %}
+        </td>
+        <td class="rechts mitte zahl"><strong>{{ position.menge|anzahl }}</strong></td>
+        <td class="mitte">{{ position.einheit_anzeige }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<div class="kasten">
+  <strong>{{ t.summe_menge }}:</strong> {{ lieferung.menge_gesamt|anzahl }}
+  {% if lieferung.gewicht_netto %} · <strong>{{ t.gewicht_netto }}:</strong> {{ lieferung.gewicht_netto|gewicht }} kg{% endif %}
+  {% if lieferung.gewicht_brutto %} · <strong>{{ t.gewicht_brutto }}:</strong> {{ lieferung.gewicht_brutto|gewicht }} kg{% endif %}
+</div>
+
+{% if lieferung.notiz %}
+  <div class="fussnoten">{{ lieferung.notiz|linebreaksbr }}</div>
+{% endif %}
+
+<div class="unterschriften">
+  <div><div class="unterschriftlinie">{{ firma.name }}</div></div>
+  <div><div class="unterschriftlinie">{{ lieferung.kunde.name_firma }}</div></div>
+</div>
+{% endblock %}
