@@ -6,6 +6,8 @@ The project grew out of the real needs of a small German-Vietnamese trading comp
 
 > **Status (31 December 2026):** working prototype, in active development. A working demo is planned for January 2027.
 
+**[Product presentation (PDF, 12 slides)](docs/swiftsuite-presentation.pdf)** · [Roadmap](ROADMAP.md)
+
 ![Home page with the six main tasks](docs/screenshots/home.png)
 
 ## Features
